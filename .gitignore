@@ -1,0 +1,11 @@
+node_modules
+.env
+scratch
+screenshots
+*.tmp
+data/db.json
+!data/.gitkeep
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/gis-logo.png
+!public/uploads/gis-logo-light.png

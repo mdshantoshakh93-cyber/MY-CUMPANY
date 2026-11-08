@@ -1,0 +1,314 @@
+require('dotenv').config();
+const express = require('express');
+const path = require('path');
+const fs = require('fs');
+const multer = require('multer');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
+const sharp = require('sharp');
+const nodemailer = require('nodemailer');
+const store = require('./lib/db');
+const R = require('./lib/render');
+
+store.init();
+const db = () => store.get();
+const app = express();
+const PORT = process.env.PORT || 3000;
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '1mb' }));
+
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+/* ---------------- small helpers ---------------- */
+const hits = new Map();
+function limited(key, max, windowMs) {
+  const now = Date.now();
+  const arr = (hits.get(key) || []).filter((t) => now - t < windowMs);
+  if (arr.length >= max) { hits.set(key, arr); return true; }
+  arr.push(now); hits.set(key, arr); return false;
+}
+setInterval(() => hits.clear(), 60 * 60 * 1000).unref();
+
+const slugify = (s) => String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'item';
+const clean = (v) => {
+  if (typeof v === 'string') return v.slice(0, 20000);
+  if (typeof v === 'number' || typeof v === 'boolean') return v;
+  return v == null ? '' : String(v).slice(0, 20000);
+};
+const cleanObj = (o) => { const r = {}; for (const k of Object.keys(o || {})) { if (['id', 'createdAt'].includes(k)) continue; r[k] = clean(o[k]); } return r; };
+
+const COLLECTIONS = ['services', 'team', 'features', 'stats', 'portfolio', 'caseStudies', 'clients', 'pricing', 'testimonials', 'faqs', 'posts', 'media', 'jobs'];
+const SINGLETONS = ['settings', 'hero', 'about', 'terms'];
+const SLUG_COLS = { services: 'title', posts: 'title' };
+
+/* ---------------- email notification ---------------- */
+async function notifyNewLead(lead) {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const to = process.env.NOTIFY_EMAIL;
+  if (!host || !user || !pass || !to) return;
+
+  try {
+    const port = Number(process.env.SMTP_PORT) || 587;
+    const transporter = nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465,
+      auth: { user, pass }
+    });
+
+    const escHtml = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    await transporter.sendMail({
+      from: `"Growth IT Solution" <${user}>`,
+      to,
+      subject: `New Lead: [${String(lead.type || 'contact').toUpperCase()}] ${lead.name}`,
+      text: `New lead received on ${lead.createdAt}\n\nType: ${lead.type}\nName: ${lead.name}\nPhone: ${lead.phone || 'N/A'}\nEmail: ${lead.email || 'N/A'}\nService: ${lead.service || 'N/A'}\n\nMessage:\n${lead.message || 'None'}\n`,
+      html: `<h3>New Lead Received on Growth IT Solution</h3>
+        <p><b>Type:</b> ${escHtml(lead.type)}</p>
+        <p><b>Name:</b> ${escHtml(lead.name)}</p>
+        <p><b>Phone:</b> ${escHtml(lead.phone || 'N/A')}</p>
+        <p><b>Email:</b> ${escHtml(lead.email || 'N/A')}</p>
+        <p><b>Service:</b> ${escHtml(lead.service || 'N/A')}</p>
+        <p><b>Message:</b></p>
+        <blockquote style="background:#f4f4f5;padding:12px;border-left:4px solid #2563eb">${escHtml(lead.message || '').replace(/\n/g, '<br>')}</blockquote>`
+    });
+    console.log(`[Lead Notification] Email sent to ${to} for lead: ${lead.name}`);
+  } catch (err) {
+    console.error('[Lead Notification] Email error:', err.message);
+  }
+}
+
+/* ---------------- auth ---------------- */
+function getCookie(req, name) {
+  const m = (req.headers.cookie || '').split(';').map((s) => s.trim()).find((s) => s.startsWith(name + '='));
+  return m ? decodeURIComponent(m.slice(name.length + 1)) : null;
+}
+function auth(req, res, next) {
+  try {
+    const p = jwt.verify(getCookie(req, 'gits_token') || '', db().admin.secret);
+    if (p.u !== db().admin.username) throw new Error('bad user');
+    return next();
+  } catch (e) { return res.status(401).json({ error: 'Not logged in' }); }
+}
+
+app.post('/api/admin/login', (req, res) => {
+  if (limited('login:' + req.ip, 10, 15 * 60 * 1000)) return res.status(429).json({ error: 'Too many attempts. Try again in 15 minutes.' });
+  const { username, password } = req.body || {};
+  const a = db().admin;
+  if (username !== a.username || !bcrypt.compareSync(String(password || ''), a.hash)) return res.status(401).json({ error: 'Wrong username or password' });
+  const token = jwt.sign({ u: a.username }, a.secret, { expiresIn: '7d' });
+  res.setHeader('Set-Cookie', `gits_token=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${7 * 86400}${req.secure ? '; Secure' : ''}`);
+  res.json({ ok: true });
+});
+app.post('/api/admin/logout', (req, res) => { res.setHeader('Set-Cookie', 'gits_token=; HttpOnly; Path=/; Max-Age=0'); res.json({ ok: true }); });
+app.get('/api/admin/me', auth, (req, res) => res.json({ username: db().admin.username, mustChange: !!db().admin.mustChange }));
+app.post('/api/admin/account', auth, (req, res) => {
+  const { current, username, password } = req.body || {};
+  const a = db().admin;
+  if (!bcrypt.compareSync(String(current || ''), a.hash)) return res.status(400).json({ error: 'Current password is wrong' });
+  if (password) {
+    if (String(password).length < 8) return res.status(400).json({ error: 'New password must be at least 8 characters' });
+    a.hash = bcrypt.hashSync(String(password), 10); a.mustChange = false;
+  }
+  if (username && /^[\w.-]{3,40}$/.test(username)) a.username = username;
+  a.secret = crypto.randomBytes(32).toString('hex'); // logs out other sessions
+  store.save();
+  const token = jwt.sign({ u: a.username }, a.secret, { expiresIn: '7d' });
+  res.setHeader('Set-Cookie', `gits_token=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${7 * 86400}${req.secure ? '; Secure' : ''}`);
+  res.json({ ok: true });
+});
+
+/* ---------------- admin data API ---------------- */
+app.get('/api/admin/all', auth, (req, res) => {
+  const d = db(); const out = {};
+  [...COLLECTIONS, ...SINGLETONS, 'leads'].forEach((k) => { out[k] = d[k]; });
+  res.json(out);
+});
+
+app.get('/api/admin/backup', auth, (req, res) => {
+  const dbFile = path.join(__dirname, 'data', 'db.json');
+  if (fs.existsSync(dbFile)) {
+    const dateStr = new Date().toISOString().slice(0, 10);
+    res.download(dbFile, `growth-it-db-backup-${dateStr}.json`);
+  } else {
+    res.status(404).json({ error: 'Database file not found' });
+  }
+});
+
+app.get('/api/admin/s/:key', auth, (req, res) => {
+  if (!SINGLETONS.includes(req.params.key)) return res.status(404).json({ error: 'Unknown' });
+  res.json(db()[req.params.key]);
+});
+app.put('/api/admin/s/:key', auth, (req, res) => {
+  const k = req.params.key;
+  if (!SINGLETONS.includes(k)) return res.status(404).json({ error: 'Unknown' });
+  db()[k] = { ...db()[k], ...cleanObj(req.body) };
+  store.save(); res.json(db()[k]);
+});
+
+app.post('/api/admin/c/:col/reorder', auth, (req, res) => {
+  const col = req.params.col;
+  if (!COLLECTIONS.includes(col)) return res.status(404).json({ error: 'Unknown' });
+  const ids = Array.isArray(req.body.ids) ? req.body.ids : [];
+  ids.forEach((id, i) => { const it = db()[col].find((x) => x.id === id); if (it) it.order = i + 1; });
+  store.save(); res.json({ ok: true });
+});
+app.get('/api/admin/c/:col', auth, (req, res) => {
+  if (!COLLECTIONS.includes(req.params.col)) return res.status(404).json({ error: 'Unknown' });
+  res.json(db()[req.params.col]);
+});
+app.post('/api/admin/c/:col', auth, (req, res) => {
+  const col = req.params.col;
+  if (!COLLECTIONS.includes(col)) return res.status(404).json({ error: 'Unknown' });
+  const list = db()[col];
+  const item = { id: store.id(), createdAt: new Date().toISOString(), published: true, ...cleanObj(req.body) };
+  item.order = list.reduce((m, x) => Math.max(m, x.order || 0), 0) + 1;
+  if (SLUG_COLS[col]) {
+    let base = slugify(item.slug || item[SLUG_COLS[col]]); let slug = base; let i = 2;
+    while (list.some((x) => x.slug === slug)) slug = base + '-' + i++;
+    item.slug = slug;
+  }
+  list.push(item); store.save(); res.json(item);
+});
+app.put('/api/admin/c/:col/:id', auth, (req, res) => {
+  const col = req.params.col;
+  if (!COLLECTIONS.includes(col)) return res.status(404).json({ error: 'Unknown' });
+  const list = db()[col]; const it = list.find((x) => x.id === req.params.id);
+  if (!it) return res.status(404).json({ error: 'Not found' });
+  const upd = cleanObj(req.body);
+  if (SLUG_COLS[col]) {
+    const desired = upd.slug ? upd.slug : (upd[SLUG_COLS[col]] && upd[SLUG_COLS[col]] !== it[SLUG_COLS[col]] ? upd[SLUG_COLS[col]] : it.slug);
+    const base = slugify(desired || it.slug);
+    let slug = base; let i = 2;
+    while (list.some((x) => x.slug === slug && x.id !== it.id)) slug = base + '-' + i++;
+    upd.slug = slug;
+  }
+  Object.assign(it, upd); store.save(); res.json(it);
+});
+app.delete('/api/admin/c/:col/:id', auth, (req, res) => {
+  const col = req.params.col;
+  if (!COLLECTIONS.includes(col)) return res.status(404).json({ error: 'Unknown' });
+  db()[col] = db()[col].filter((x) => x.id !== req.params.id);
+  store.save(); res.json({ ok: true });
+});
+
+app.patch('/api/admin/leads/:id', auth, (req, res) => {
+  const l = db().leads.find((x) => x.id === req.params.id);
+  if (!l) return res.status(404).json({ error: 'Not found' });
+  if (['new', 'contacted', 'closed'].includes(req.body.status)) l.status = req.body.status;
+  store.save(); res.json(l);
+});
+app.delete('/api/admin/leads/:id', auth, (req, res) => {
+  db().leads = db().leads.filter((x) => x.id !== req.params.id);
+  store.save(); res.json({ ok: true });
+});
+
+/* ---------------- uploads ---------------- */
+const UP = path.join(__dirname, 'public', 'uploads');
+fs.mkdirSync(UP, { recursive: true });
+const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'application/pdf': '.pdf' };
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: UP,
+    filename: (req, file, cb) => cb(null, Date.now() + '-' + crypto.randomBytes(4).toString('hex') + ALLOWED[file.mimetype])
+  }),
+  limits: { fileSize: 8 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => (ALLOWED[file.mimetype] ? cb(null, true) : cb(new Error('Only JPG, PNG, WEBP, GIF or PDF files are allowed')))
+});
+app.post('/api/admin/upload', auth, (req, res) => {
+  upload.single('file')(req, res, async (err) => {
+    if (err) return res.status(400).json({ error: err.message });
+    if (!req.file) return res.status(400).json({ error: 'No file' });
+
+    // Optimize images (JPG, PNG, WEBP) to max 1600px width/height
+    const filePath = req.file.path;
+    const mime = req.file.mimetype;
+    if (['image/jpeg', 'image/png', 'image/webp'].includes(mime)) {
+      try {
+        const tmpOpt = filePath + '.opt';
+        await sharp(filePath)
+          .rotate()
+          .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+          .toFile(tmpOpt);
+        fs.unlinkSync(filePath);
+        fs.renameSync(tmpOpt, filePath);
+      } catch (optErr) {
+        console.warn('Image optimization skipped:', optErr.message);
+      }
+    }
+
+    res.json({ url: '/uploads/' + req.file.filename });
+  });
+});
+
+/* ---------------- public lead form ---------------- */
+app.post('/api/lead', (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true }); // honeypot
+  if (limited('lead:' + req.ip, 6, 10 * 60 * 1000)) return res.status(429).json({ error: 'Too many requests. Please try again later.' });
+  const name = String(b.name || '').trim().slice(0, 100);
+  const phone = String(b.phone || '').trim().slice(0, 40);
+  const email = String(b.email || '').trim().slice(0, 120);
+  if (!name || (!phone && !email)) return res.status(400).json({ error: 'Please enter your name and a phone number or email.' });
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
+  const newLead = {
+    id: store.id(), createdAt: new Date().toISOString(), status: 'new',
+    type: ['quote', 'consultation', 'contact'].includes(b.type) ? b.type : 'contact',
+    name, phone, email, service: String(b.service || '').slice(0, 100), message: String(b.message || '').slice(0, 3000)
+  };
+  db().leads.unshift(newLead);
+  db().leads = db().leads.slice(0, 2000);
+  store.save();
+  notifyNewLead(newLead);
+  res.json({ ok: true });
+});
+
+/* ---------------- static + public pages ---------------- */
+app.use('/admin', express.static(path.join(__dirname, 'public', 'admin'), { index: 'index.html' }));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', index: false }));
+
+app.get('/favicon.ico', (req, res) => {
+  const s = db().settings || {};
+  if (s.favicon) return res.redirect(s.favicon);
+  res.type('image/svg+xml').send(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${s.primaryColor || '#2563eb'}"/><text x="32" y="44" font-size="34" font-family="Arial" font-weight="700" text-anchor="middle" fill="#fff">${String(s.siteName || 'G').slice(0, 1).toUpperCase()}</text></svg>`);
+});
+
+const page = (fn) => (req, res) => { const out = fn(db(), req); res.status(out.status || 200).send(out.html); };
+app.get('/', page(R.home));
+app.get('/services', page(R.servicesPage));
+app.get('/team', page(R.teamPage));
+app.get('/team-members', (req, res) => res.redirect('/team'));
+app.get('/video-boost', (req, res) => { req.params.slug = 'video-boost'; page(R.serviceDetail)(req, res); });
+app.get('/celebrity-model-ad', (req, res) => { req.params.slug = 'celebrity-model-ad'; page(R.serviceDetail)(req, res); });
+app.get('/services/:slug', page(R.serviceDetail));
+app.get('/portfolio', page(R.portfolioPage));
+app.get('/case-studies', page(R.caseStudiesPage));
+app.get('/clients', page(R.clientsPage));
+app.get('/pricing', page(R.pricingPage));
+app.get('/about', page(R.aboutPage));
+app.get('/career', page(R.careerPage));
+app.get('/blog', page(R.blogPage));
+app.get('/blog/:slug', page(R.postPage));
+app.get('/media/:type', page(R.mediaPage));
+app.get('/contact', page(R.contactPage));
+app.get('/terms', page(R.termsPage));
+app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${(db().settings.siteUrl || process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '')}/sitemap.xml\n`));
+app.get('/sitemap.xml', (req, res) => res.type('application/xml').send(R.sitemap(db(), (db().settings.siteUrl || process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, ''))));
+app.use((req, res) => { const out = R.notFound(db()); res.status(404).send(out.html); });
+
+app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Server error' }); });
+
+app.listen(PORT, () => {
+  console.log(`\n  Growth IT Solution is running`);
+  console.log(`  Website : http://localhost:${PORT}`);
+  console.log(`  Admin   : http://localhost:${PORT}/admin\n`);
+});
