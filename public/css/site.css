@@ -17,6 +17,114 @@ p{margin:0 0 1em;color:#3b465c}
 .center{text-align:center;margin-top:36px}
 .sec{padding:clamp(56px,8vw,96px) 0}
 .soft{background:#f8fafc}
+
+/* Dark section styling (matching Photo 2 / Hero luxury dark theme) */
+.sec.dark{
+  position:relative;
+  overflow:hidden;
+  background-color:#050819;
+  background-image:
+    radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px),
+    radial-gradient(circle at 85% 25%,rgba(234,30,36,.22),transparent 52%),
+    radial-gradient(circle at 15% 85%,rgba(30,58,138,.30),transparent 50%);
+  background-size:28px 28px,100% 100%,100% 100%;
+  color:#fff;
+}
+.sec.dark h2,
+.sec.dark h3,
+.sec.dark .sec-head h2{color:#fff}
+.sec.dark p,
+.sec.dark .sec-head p{color:#9fb0dc}
+.sec.dark .eyebrow{color:#fff;background:rgba(234,30,36,.22);border:1px solid rgba(234,30,36,.42)}
+
+/* Dark cards inside .sec.dark */
+.sec.dark .card{background:rgba(10,16,40,.72);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 32px -10px rgba(0,0,0,.6);backdrop-filter:blur(14px);color:#cbd5e1}
+.sec.dark .card:hover{transform:translateY(-6px);border-color:rgba(234,30,36,.5);box-shadow:0 22px 48px -12px rgba(0,0,0,.75),0 0 25px rgba(234,30,36,.2)}
+.sec.dark .card h3,
+.sec.dark .card h4{color:#fff}
+.sec.dark .card p{color:#9fb0dc}
+
+/* Service cards inside .sec.dark */
+.sec.dark .service .num{color:rgba(234,30,36,.88);font-weight:900}
+.sec.dark .service:hover .num{color:#ea1e24}
+.sec.dark .service .more{color:#ea1e24}
+.sec.dark .service:hover .more{color:#ff4d4f}
+.sec.dark .service .more b{color:#ea1e24}
+
+/* Feature cards in dark section */
+.sec.dark .feat .dot{background:rgba(234,30,36,.22);color:#ff4d4f;border:1px solid rgba(234,30,36,.45)}
+
+/* Project cards in dark section */
+.sec.dark .project{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.12)}
+.sec.dark .pbody h3{color:#fff}
+.sec.dark .pbody p{color:#9fb0dc}
+.sec.dark .project .more{color:#ea1e24}
+.sec.dark .project .badge{background:#ea1e24;color:#fff}
+.sec.dark .btn-dark{background:#fff;color:#050819}
+.sec.dark .btn-dark:hover{background:#ea1e24;color:#fff}
+
+/* Testimonials quote cards in dark section */
+.sec.dark .quote{background:rgba(10,16,40,.72);border:1px solid rgba(255,255,255,.12);color:#cbd5e1}
+.sec.dark .quote blockquote{color:#e2e8f0}
+.sec.dark .quote figcaption b{color:#fff}
+.sec.dark .quote figcaption span{color:#9fb0dc}
+
+/* Blog post cards in dark section */
+.sec.dark .post{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.12)}
+.sec.dark .post h3 a{color:#fff}
+.sec.dark .post h3 a:hover{color:#ea1e24}
+.sec.dark .post p{color:#9fb0dc}
+.sec.dark .post-meta,
+.sec.dark .post .pbody .muted{color:#9fb0dc}
+
+/* FAQ in dark section */
+.sec.dark .faq{background:rgba(10,16,40,.72);border:1px solid rgba(255,255,255,.12);color:#e2e8f0}
+.sec.dark .faq summary{color:#fff}
+.sec.dark .faq summary:hover{color:#ea1e24}
+.sec.dark .faq p{color:#9fb0dc}
+
+/* Pricing in dark section */
+.sec.dark .plan{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.12)}
+.sec.dark .plan.popular{border-color:#ea1e24;box-shadow:0 0 32px rgba(234,30,36,.28)}
+.sec.dark .plan h3{color:#fff}
+.sec.dark .plan p{color:#9fb0dc}
+.sec.dark .price{color:#fff}
+.sec.dark .plan-feats li{color:#cbd5e1;border-color:rgba(255,255,255,.08)}
+.sec.dark .cur-toggle{background:rgba(10,16,40,.85);border:1px solid rgba(255,255,255,.15)}
+.sec.dark .cur-toggle button{color:#9fb0dc}
+.sec.dark .cur-toggle button.on{background:#ea1e24;color:#fff}
+
+/* Detail page elements in dark section */
+.sec.dark .detail-main h2,
+.sec.dark .detail-main h3{color:#fff}
+.sec.dark .detail-main p{color:#9fb0dc}
+.sec.dark .checks li{color:#e2e8f0}
+.sec.dark .checks li::before{background:rgba(234,30,36,.22);color:#ff4d4f}
+.sec.dark .tags span{background:rgba(234,30,36,.18);color:#ff8587;border:1px solid rgba(234,30,36,.35)}
+.sec.dark .side-card h3{color:#fff}
+.sec.dark .side-card p{color:#9fb0dc}
+.sec.dark .side-links a{color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,.08)}
+.sec.dark .side-links a:hover{color:#ea1e24}
+.sec.dark .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.sec.dark .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* Client logos & Case studies in dark section */
+.sec.dark .clients .client{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.12);color:#fff}
+.sec.dark .clients .client img{filter:brightness(1.1)}
+.sec.dark .case{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px}
+.sec.dark .case-body h3{color:#fff}
+.sec.dark .case-body .muted{color:#9fb0dc}
+.sec.dark .csr b{color:#ea1e24}
+.sec.dark .csr p{color:#cbd5e1}
+
+/* Portfolio Hub tabs & filters in dark section */
+.sec.dark .port-hub-tabs a{background:rgba(10,16,40,.8);border:1px solid rgba(255,255,255,.15);color:#cbd5e1}
+.sec.dark .port-hub-tabs a.on{background:#ea1e24;color:#fff;border-color:#ea1e24}
+.sec.dark .filters button{background:rgba(10,16,40,.8);border:1px solid rgba(255,255,255,.15);color:#cbd5e1}
+.sec.dark .filters button.on{background:#ea1e24;color:#fff;border-color:#ea1e24}
+.sec.dark .mv{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.12)}
+.sec.dark .mv h3{color:#fff}
+.sec.dark .mv p{color:#cbd5e1}
 .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,#fff);padding:6px 14px;border-radius:99px;margin-bottom:14px}
 .eyebrow.light{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
 .sec-head{max-width:720px;margin:0 auto 44px;text-align:center}
