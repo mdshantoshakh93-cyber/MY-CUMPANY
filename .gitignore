@@ -9,3 +9,4 @@ public/uploads/*
 !public/uploads/.gitkeep
 !public/uploads/gis-logo.png
 !public/uploads/gis-logo-light.png
+!public/uploads/celebrity-*.jpg

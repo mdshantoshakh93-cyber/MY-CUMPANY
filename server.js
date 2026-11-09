@@ -44,7 +44,7 @@ const clean = (v) => {
 };
 const cleanObj = (o) => { const r = {}; for (const k of Object.keys(o || {})) { if (['id', 'createdAt'].includes(k)) continue; r[k] = clean(o[k]); } return r; };
 
-const COLLECTIONS = ['services', 'team', 'features', 'stats', 'portfolio', 'caseStudies', 'clients', 'pricing', 'testimonials', 'faqs', 'posts', 'media', 'jobs'];
+const COLLECTIONS = ['services', 'celebrities', 'team', 'features', 'stats', 'portfolio', 'caseStudies', 'clients', 'pricing', 'testimonials', 'faqs', 'posts', 'media', 'jobs'];
 const SINGLETONS = ['settings', 'hero', 'about', 'terms'];
 const SLUG_COLS = { services: 'title', posts: 'title' };
 
@@ -289,6 +289,7 @@ app.get('/team', page(R.teamPage));
 app.get('/team-members', (req, res) => res.redirect('/team'));
 app.get('/video-boost', (req, res) => { req.params.slug = 'video-boost'; page(R.serviceDetail)(req, res); });
 app.get('/celebrity-model-ad', (req, res) => { req.params.slug = 'celebrity-model-ad'; page(R.serviceDetail)(req, res); });
+app.get('/celebrities', (req, res) => res.redirect('/celebrity-model-ad'));
 app.get('/services/:slug', page(R.serviceDetail));
 app.get('/portfolio', page(R.portfolioPage));
 app.get('/case-studies', page(R.caseStudiesPage));

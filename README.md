@@ -22,7 +22,7 @@ npm start
 ## Key Features & Improvements
 
 ### 1. Dynamic Content Architecture
-- **Everything is editable in `/admin`**: Settings, Home Hero, About Us, Team Members, Counters, Services, Features, Portfolio, Case Studies, Clients, Pricing, Testimonials, FAQ, Blog Posts, Media Center (Newsroom, Photos, Videos, Events), Careers, and Terms.
+- **Everything is editable in `/admin`**: Settings, Home Hero, About Us, Celebrity Models, Team Members, Counters, Services, Features, Portfolio, Case Studies, Clients, Pricing, Testimonials, FAQ, Blog Posts, Media Center (Newsroom, Photos, Videos, Events), Careers, and Terms.
 - **Dynamic Services & Navigation**: New services added via `/admin` automatically appear in the public Services dropdown (with sub-items) and generate their own dedicated detail page at `/services/:slug`.
 - **Navbar Organization**:
   - `Home`
@@ -32,7 +32,7 @@ npm start
   - `Pricing`
   - `About us ∨` (Who we are, Company Profile, Career)
   - `Video Boost` (clean, simple navigation button)
-  - `Celebrity Model Ad` (clean, simple navigation button)
+  - `Celebrity Model Ad` (dedicated showcase featuring celebrity roster, starting budgets, promo demo videos, and booking)
   - `Contact Us`
   - `Request a Quote` (primary CTA button)
 - **Portfolio & Media Hub Page (`/portfolio`)**:
@@ -40,7 +40,18 @@ npm start
   - Filterable portfolio project cards.
   - Dedicated showcase sections for Clients, Media Center updates, and Blog articles.
 
-### 2. Team Members Management
+### 2. Celebrity Models Management (`/celebrity-model-ad`)
+- **Dedicated Admin Section (`🌟 Celebrity Models`)**:
+  - Add, Edit, Delete, Hide/Show, and Reorder celebrity profiles.
+  - Fields for **Celebrity Name**, **Category / Title**, **Starting Budget / Price**, **Celebrity Photo** (file upload with sharp optimization), **Demo Video URL** (YouTube link), **Followers / Reach**, and **Bio / Experience**.
+- **Interactive Celebrity Cards**:
+  - High-resolution photoshoot portrait with hover zoom.
+  - Verified Star and Reach/Followers badges.
+  - Prominent **Starting Budget box** (e.g., `৳35,000`, `৳25,000`, `৳60,000`, `৳45,000`).
+  - One-click **"Watch Demo Ad"** button that opens their promotional ad demo in an instant video popup.
+  - **"Book Celebrity"** button pre-filling the quote dialog with the selected artist's details.
+
+### 3. Team Members Management
 - **Dedicated Admin Section (`👥 Team Members`)**:
   - Add, Edit, Delete, Hide/Show, and Reorder team members.
   - Fields for **Member Name**, **Role / Service they provide**, **Member Photo** (file upload with sharp optimization), **Bio / Experience**, **Services & Skills tags**, **LinkedIn**, **Facebook**, and **Email**.
