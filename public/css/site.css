@@ -274,29 +274,22 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .btn-outline-primary-sm{padding:6px 14px;font-size:.78rem;font-weight:700;border:1px solid var(--primary);color:var(--primary);background:transparent;border-radius:8px;cursor:pointer;transition:.2s;text-transform:uppercase;letter-spacing:.03em}
 .btn-outline-primary-sm:hover{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(234,30,36,.35)}
 
-/* celebrity model cards */
-.celeb-grid{align-items:stretch;margin-bottom:40px}
-.celeb-card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;padding:0;background:#fff;border:1px solid #e8edf7;box-shadow:0 10px 30px -15px rgba(11,18,32,.1);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
-.celeb-card:hover{transform:translateY(-8px);box-shadow:0 24px 50px -16px rgba(11,18,32,.22),0 0 25px rgba(234,30,36,.14);border-color:color-mix(in srgb,var(--primary) 40%,#e8edf7)}
-.celeb-photo-wrap{position:relative;width:100%;aspect-ratio:3/3.8;overflow:hidden;background:linear-gradient(135deg,#0a102b,#1b2447);display:grid;place-items:center}
-.celeb-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
-.celeb-card:hover .celeb-photo-wrap img{transform:scale(1.06)}
-.celeb-badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none;z-index:2}
-.celeb-star-badge{background:rgba(5,8,25,.88);color:#f59e0b;border:1px solid rgba(245,158,11,.4);font-size:.70rem;font-weight:700;padding:4px 9px;border-radius:99px;backdrop-filter:blur(8px);letter-spacing:.02em}
-.celeb-reach-badge{background:rgba(234,30,36,.92);color:#fff;font-size:.70rem;font-weight:800;padding:4px 9px;border-radius:99px;letter-spacing:.02em;box-shadow:0 4px 10px rgba(234,30,36,.4)}
-.celeb-play-float{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(234,30,36,.9);color:#fff;border:0;display:grid;place-items:center;font-size:1.1rem;cursor:pointer;opacity:.9;transition:transform .2s,opacity .2s,background .2s;box-shadow:0 10px 24px rgba(0,0,0,.6);z-index:3}
-.celeb-play-float:hover{transform:scale(1.14);background:#ea1e24;opacity:1}
-.celeb-play-float span{margin-left:3px}
-.celeb-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
-.celeb-role{display:inline-block;font-size:.73rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.celeb-name{font-size:1.24rem;font-weight:800;color:#0b1220;margin:0 0 8px;letter-spacing:-.01em}
-.celeb-bio{font-size:.88rem;color:#64748b;line-height:1.5;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.celeb-budget-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin-bottom:16px;display:flex;flex-direction:column;gap:2px}
-.budget-label{font-size:.70rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b}
-.budget-price{font-size:1.15rem;font-weight:900;color:#0b1220;letter-spacing:-.02em}
-.celeb-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto}
-.celeb-demo-btn{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;text-decoration:none}
-.demo-play-icon{color:var(--primary);font-size:.78rem}
+/* celebrity uniform cards */
+.celeb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch;margin-bottom:44px}
+.celeb-card{display:flex;flex-direction:column;height:100%;border-radius:20px;overflow:hidden;padding:0;background:#fff;border:1px solid #e2e8f0;box-shadow:0 8px 24px -10px rgba(11,18,32,.08);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.celeb-card:hover{transform:translateY(-8px);box-shadow:0 22px 46px -14px rgba(11,18,32,.18),0 0 20px rgba(234,30,36,.12);border-color:color-mix(in srgb,var(--primary) 40%,#e2e8f0)}
+.celeb-img-box{position:relative;width:100%;height:320px;min-height:320px;max-height:320px;overflow:hidden;background:#0d1530;display:block}
+.celeb-img-box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s ease}
+.celeb-card:hover .celeb-img-box img{transform:scale(1.06)}
+.celeb-content{padding:20px 18px 22px;display:flex;flex-direction:column;flex:1;text-align:center;background:#fff}
+.celeb-title{font-size:1.16rem;font-weight:800;color:#0b1220;margin:0 0 6px;letter-spacing:-.01em;min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.26}
+.celeb-price{font-size:1.36rem;font-weight:900;color:#ea1e24;margin:0 0 18px;letter-spacing:-.02em}
+.celeb-btns{display:flex;flex-direction:column;gap:10px;margin-top:auto;width:100%}
+.btn-celeb-watch{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;font-size:.84rem;font-weight:700;color:#ea1e24;background:#fff;border:1.5px solid #ea1e24;border-radius:10px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
+.btn-celeb-watch:hover{background:rgba(234,30,36,.06);color:#dc2626;box-shadow:0 4px 12px rgba(234,30,36,.15)}
+.celeb-play-icon{font-size:.78rem;color:#ea1e24}
+.btn-celeb-book{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:11px 14px;font-size:.88rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#ea1e24,#dc2626);border:0;border-radius:10px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-celeb-book:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(234,30,36,.42);color:#fff}
 .mv{padding:34px}
 .article h2{margin-top:1.6em}.article p{font-size:1.04rem;line-height:1.8}
 .cover{border-radius:20px;margin:18px 0 26px;width:100%}
@@ -370,6 +363,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   .dd.mega .col{margin-bottom:12px}
   .dd .col a:not(.dd-h){padding:8px 10px;color:#9fb0dc}
   .g4{grid-template-columns:repeat(2,1fr)}
+  .celeb-grid{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
@@ -384,6 +378,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 @media (max-width:600px){
   .side-tab{display:none}
   .g2,.g3,.g4{grid-template-columns:1fr}
+  .celeb-grid{grid-template-columns:1fr}
   .checks.two,.row2,.info-cards{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .job{flex-direction:column;align-items:flex-start}
