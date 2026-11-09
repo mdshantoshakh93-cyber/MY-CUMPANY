@@ -27,14 +27,11 @@ window.SCHEMA = {
     F('whoTitle', 'Page title'), F('title', 'Heading'), F('text', 'Description (blank line = new paragraph)', 'textarea', { rows: 8 }),
     F('bullets', 'Bullet points (one per line)', 'lines'), F('image', 'Image', 'image'), F('mission', 'Mission', 'textarea'), F('vision', 'Vision', 'textarea')
   ] },
-  celebrities: { label: 'Celebrity Models', icon: '🌟', title: 'name', sub: 'role', image: 'image', help: 'Celebrities, models and influencers available for promotional video ads and photoshoot campaigns.', fields: [
+  celebrities: { label: 'Celebrity Models', icon: '🌟', title: 'name', sub: 'budget', image: 'image', help: 'Celebrities, models and influencers available for promotional video ads and photoshoot campaigns.', fields: [
     F('name', 'Celebrity Name'),
-    F('role', 'Category / Title', 'text', { hint: 'e.g. Top Fashion & Commercial Model, TV Actor, Viral Influencer' }),
     F('budget', 'Starting Budget / Price', 'text', { hint: 'e.g. ৳35,000 or $350 (Starting from)' }),
     F('image', 'Celebrity Photo', 'image'),
     F('videoUrl', 'Demo Video URL (YouTube)', 'text', { hint: 'YouTube link showing their promotional video ad or demo' }),
-    F('followers', 'Followers / Reach', 'text', { hint: 'e.g. 1.2M+ Reach, Top Verified Artist' }),
-    F('bio', 'Bio / Experience', 'textarea', { rows: 3 }),
     PUB
   ] },
   team: { label: 'Team Members', icon: '👥', title: 'name', sub: 'role', image: 'image', help: 'Your company team members, their photos and the services they provide.', fields: [
