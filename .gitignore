@@ -3,6 +3,7 @@ node_modules
 scratch
 screenshots
 *.tmp
+*.zip
 data/db.json
 !data/.gitkeep
 public/uploads/*

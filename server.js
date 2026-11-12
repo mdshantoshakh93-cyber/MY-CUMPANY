@@ -10,6 +10,7 @@ const sharp = require('sharp');
 const nodemailer = require('nodemailer');
 const store = require('./lib/db');
 const R = require('./lib/render');
+const { createZipBuffer } = require('./lib/zip');
 
 store.init();
 const db = () => store.get();
@@ -141,6 +142,20 @@ app.get('/api/admin/backup', auth, (req, res) => {
     res.download(dbFile, `growth-it-db-backup-${dateStr}.json`);
   } else {
     res.status(404).json({ error: 'Database file not found' });
+  }
+});
+
+app.get('/api/admin/download-code', auth, (req, res) => {
+  try {
+    const dateStr = new Date().toISOString().slice(0, 10);
+    const { buffer } = createZipBuffer(__dirname);
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', `attachment; filename="growth-it-solution-code-${dateStr}.zip"`);
+    res.setHeader('Content-Length', buffer.length);
+    res.send(buffer);
+  } catch (err) {
+    console.error('[Download Code Error]', err);
+    res.status(500).json({ error: 'Failed to build zip archive' });
   }
 });
 

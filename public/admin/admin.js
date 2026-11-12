@@ -80,7 +80,7 @@
     var cards = '<div class="stat" data-go="leads"><strong>' + state.all.leads.length + '</strong><span>Total leads (' + newLeads() + ' new)</span></div>' +
       keys.map(function (k) { return '<div class="stat" data-go="' + k + '"><strong>' + state.all[k].length + '</strong><span>' + esc(S[k].label) + '</span></div>'; }).join('');
     var recent = state.all.leads.slice(0, 5).map(leadHtml).join('') || '<div class="empty">No leads yet. When someone fills a form on your website it appears here.</div>';
-    shell('Dashboard', '<div style="display:flex;gap:10px;align-items:center"><a class="btn sec" href="/api/admin/backup" download>⬇ Backup Database</a><a class="btn sec" href="/" target="_blank">View website ↗</a></div>',
+    shell('Dashboard', '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn" href="/api/admin/download-code" download>⬇ Download All Code (.zip)</a><a class="btn sec" href="/api/admin/backup" download>⬇ Backup Database</a><a class="btn sec" href="/" target="_blank">View website ↗</a></div>',
       '<div class="grid cards" style="margin-bottom:24px">' + cards + '</div><h3>Recent leads</h3>' + recent);
     bindLeads();
   }
