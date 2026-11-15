@@ -921,6 +921,99 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   .card{padding:22px}
   .modal-box{padding:26px 20px}
 }
+
+/* Mobile Professional 2-Column Services Grid (compact, no excessive scrolling) */
+@media (max-width:768px){
+  .grid.g3.services-grid,
+  .services-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,1fr)!important;
+    gap:12px!important;
+    align-items:stretch!important;
+  }
+  .services-grid .service{
+    padding:16px 14px 14px!important;
+    border-radius:18px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:100%!important;
+    box-shadow:0 12px 28px -10px rgba(0,0,0,.85),0 0 16px rgba(0,0,0,.4)!important;
+    background:linear-gradient(165deg,rgba(16,24,48,.88) 0%,rgba(8,13,28,.96) 100%)!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+  }
+  .services-grid .service .num{
+    font-size:1.85rem!important;
+    line-height:1!important;
+    margin-bottom:8px!important;
+    letter-spacing:-.02em!important;
+  }
+  .services-grid .service .num::after{
+    width:7px!important;
+    height:7px!important;
+    margin-left:8px!important;
+  }
+  .services-grid .service h3{
+    font-size:1.02rem!important;
+    font-weight:800!important;
+    line-height:1.24!important;
+    margin:0 0 6px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    min-height:2.5em!important;
+  }
+  .services-grid .service p{
+    font-size:.78rem!important;
+    line-height:1.42!important;
+    color:#9fb0dc!important;
+    margin:0 0 12px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    flex:1!important;
+  }
+  .services-grid .service .more{
+    font-size:.74rem!important;
+    font-weight:700!important;
+    padding:5px 12px!important;
+    border-radius:99px!important;
+    margin-top:auto!important;
+    gap:4px!important;
+    align-self:flex-start!important;
+  }
+  .services-grid .service .more b{
+    font-size:.85rem!important;
+  }
+}
+
+@media (max-width:400px){
+  .grid.g3.services-grid,
+  .services-grid{
+    gap:8px!important;
+  }
+  .services-grid .service{
+    padding:12px 10px 10px!important;
+    border-radius:14px!important;
+  }
+  .services-grid .service .num{
+    font-size:1.6rem!important;
+    margin-bottom:6px!important;
+  }
+  .services-grid .service h3{
+    font-size:.92rem!important;
+    min-height:2.4em!important;
+  }
+  .services-grid .service p{
+    font-size:.72rem!important;
+    line-height:1.35!important;
+  }
+  .services-grid .service .more{
+    font-size:.68rem!important;
+    padding:4px 8px!important;
+  }
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal,.js .celeb-card{opacity:1!important;transform:none!important;filter:none!important}
