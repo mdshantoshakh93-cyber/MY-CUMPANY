@@ -2030,6 +2030,151 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   }
 }
 
+/* ==========================================================
+   Career Opportunities - 3-Column Glassmorphism Job Cards
+   ========================================================== */
+.jobs-grid {
+  margin-top: 32px;
+  margin-bottom: 40px;
+}
+.job-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, rgba(14, 23, 52, 0.82) 0%, rgba(6, 11, 28, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 28px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.job-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(234, 30, 36, 0.45);
+  box-shadow: 0 20px 40px -15px rgba(234, 30, 36, 0.2), 0 0 25px rgba(37, 99, 235, 0.15);
+}
+.job-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.badge-role {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(234, 30, 36, 0.18);
+  color: #ff6b75;
+  border: 1px solid rgba(234, 30, 36, 0.3);
+}
+.badge-exp {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.18);
+  color: #60a5fa;
+  border: 1px solid rgba(37, 99, 235, 0.3);
+}
+.job-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 10px 0;
+  line-height: 1.35;
+}
+.job-loc-row {
+  display: flex;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.job-salary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: #34d399;
+  margin-bottom: 16px;
+}
+.job-salary-pill .sal-label {
+  color: #a7f3d0;
+  font-weight: 500;
+}
+.job-desc {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  margin: 0 0 16px 0;
+}
+.job-skills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.skill-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.job-card-footer {
+  margin-top: auto;
+}
+.btn-block {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.career-spontaneous {
+  margin-top: 48px;
+}
+.career-spont-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(234, 30, 36, 0.12) 0%, rgba(37, 99, 235, 0.12) 100%);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+}
+.career-spont-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.3rem;
+  color: #fff;
+}
+.career-spont-card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+@media (max-width: 768px) {
+  .career-spont-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal,.js .celeb-card{opacity:1!important;transform:none!important;filter:none!important}
