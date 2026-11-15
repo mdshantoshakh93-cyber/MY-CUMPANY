@@ -205,30 +205,4 @@
       $$('#pf .project').forEach(function (c) { c.classList.toggle('hide', f !== '*' && c.getAttribute('data-cat') !== f); });
     });
   });
-
-  /* subtle 3D tilt on cards (desktop only) */
-  if (window.matchMedia('(hover:hover) and (min-width:1141px)').matches && !window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    $$('.service,.feat,.project').forEach(function (c) {
-      c.addEventListener('mousemove', function (e) {
-        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        c.style.transform = 'translateY(-6px) perspective(800px) rotateX(' + (-y * 4) + 'deg) rotateY(' + (x * 5) + 'deg)';
-      });
-      c.addEventListener('mouseleave', function () { c.style.transform = ''; });
-    });
-
-    /* interactive 3D tilt on executive team cards */
-    $$('.team-card-3d').forEach(function (c) {
-      c.addEventListener('mouseenter', function () {
-        c.style.animationPlayState = 'paused';
-      });
-      c.addEventListener('mousemove', function (e) {
-        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        c.style.transform = 'translateY(-12px) perspective(1000px) rotateX(' + (-y * 10) + 'deg) rotateY(' + (x * 12) + 'deg) translateZ(22px)';
-      });
-      c.addEventListener('mouseleave', function () {
-        c.style.animationPlayState = 'running';
-        c.style.transform = '';
-      });
-    });
-  }
 })();
