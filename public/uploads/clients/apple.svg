@@ -1,0 +1,5 @@
+<svg width="240" height="70" viewBox="0 0 240 70" xmlns="http://www.w3.org/2000/svg">
+  <path d="M36 21 C37 19 39 18 40 18 C40 20 39 22 38 23 C37 24 35 25 34 25 C34 23 35 22 36 21 Z M42 34 C42 31 44 29 46 28 C45 26 43 25 40 25 C37 25 36 26 34 26 C32 26 30 25 28 25 C25 25 22 27 21 31 C19 36 21 44 25 49 C27 52 29 55 32 55 C34 55 35 54 37 54 C39 54 40 55 42 55 C45 55 47 52 49 49 C47 48 45 45 45 42 C45 38 48 35 49 34 C47 31 44 31 42 34 Z" fill="#ffffff"/>
+  <text x="65" y="44" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="22">Apple</text>
+  <text x="135" y="33" fill="#94a3b8" font-family="Arial, sans-serif" font-weight="bold" font-size="10">DEVELOPER</text>
+</svg>

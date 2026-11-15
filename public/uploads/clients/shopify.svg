@@ -1,0 +1,7 @@
+<svg width="240" height="70" viewBox="0 0 240 70" xmlns="http://www.w3.org/2000/svg">
+  <path d="M32 18 L26 23 L22 47 L44 51 L47 23 Z" fill="#95BF47"/>
+  <path d="M32 18 L41 23 L44 51 L35 50 L32 18 Z" fill="#5E8E3E"/>
+  <path d="M34 25 C34 25 35 21 32 21 C29 21 28 23 28 25 C28 30 38 31 38 36 C38 41 33 42 30 42 C27 42 25 40 25 40 L26 36 C26 36 28 38 31 38 C33 38 34 37 34 35 C34 31 25 30 25 25 C25 20 30 18 34 18 C38 18 40 20 40 20 Z" fill="#ffffff"/>
+  <text x="60" y="43" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="22">shopify</text>
+  <text x="145" y="32" fill="#95BF47" font-family="Arial, sans-serif" font-weight="bold" font-size="10">PLUS</text>
+</svg>
