@@ -19,9 +19,7 @@ window.SCHEMA = {
   ] },
   hero: { label: 'Home Hero', icon: '★', singleton: true, help: 'The big banner at the top of the home page.', fields: [
     F('eyebrow', 'Small top text'), F('title', 'Main headline', 'textarea'), F('subtitle', 'Sub headline', 'textarea'),
-    F('primaryBtn', 'Primary button text'), F('secondaryBtn', 'Second button text'),
-    F('videoUrl', 'YouTube video link (optional)'), F('videoText', 'Video button text'),
-    F('image', 'Hero image (optional)', 'image', { hint: 'Leave empty to show the animated dashboard graphic' })
+    F('primaryBtn', 'Primary button text'), F('secondaryBtn', 'Second button text')
   ] },
   about: { label: 'About Page', icon: 'ℹ', singleton: true, help: 'Text used on the home page and the About page.', fields: [
     F('whoTitle', 'Page title'), F('title', 'Heading'), F('text', 'Description (blank line = new paragraph)', 'textarea', { rows: 8 }),
