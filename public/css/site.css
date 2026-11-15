@@ -85,8 +85,14 @@ p{margin:0 0 1em;color:#9fb0dc}
 }
 
 /* Futuristic Glassmorphism Architecture with Continuous Light Sheen (PC & Phone) */
+.card-glass,
 .service,
-.service-glass{
+.service-glass,
+.celeb-card,
+.project,
+.feat,
+.post,
+.quote{
   position:relative;
   display:flex;
   flex-direction:column;
@@ -97,7 +103,6 @@ p{margin:0 0 1em;color:#9fb0dc}
   border-top:1px solid rgba(255,255,255,.36)!important;
   border-left:1px solid rgba(255,255,255,.24)!important;
   border-radius:24px;
-  padding:36px 30px;
   box-shadow:0 22px 50px -14px rgba(0,0,0,.88), 0 0 20px rgba(0,0,0,.4), inset 0 1.5px 2px rgba(255,255,255,.30)!important;
   color:#cbd5e1;
   overflow:hidden;
@@ -106,6 +111,10 @@ p{margin:0 0 1em;color:#9fb0dc}
   animation:glassBreathe 7s ease-in-out infinite;
   animation-delay:calc(var(--g-delay, 0s) * -1);
 }
+.service, .service-glass{padding:36px 30px;}
+.feat, .quote{padding:32px 28px;}
+.celeb-card, .project, .post{padding:0;}
+figure.card, .quote{margin:0!important;}
 
 /* Continuous Ambient Glass Breathing */
 @keyframes glassBreathe{
@@ -122,7 +131,13 @@ p{margin:0 0 1em;color:#9fb0dc}
 /* Display top specular glass glare */
 .card::before,
 .service::before,
-.service-glass::before{
+.service-glass::before,
+.card-glass::before,
+.celeb-card::before,
+.project::before,
+.feat::before,
+.post::before,
+.quote::before{
   content:'';
   position:absolute;
   top:0;
@@ -136,6 +151,7 @@ p{margin:0 0 1em;color:#9fb0dc}
 }
 
 /* Continuous Glass Light Sheen Sweep across surface (runs 24/7 on PC & Phone) */
+.card-glass-sheen,
 .service-glass-sheen{
   position:absolute;
   top:-60%;
@@ -193,7 +209,13 @@ p{margin:0 0 1em;color:#9fb0dc}
 }
 
 .card:hover,
-.service:hover{
+.service:hover,
+.card-glass:hover,
+.celeb-card:hover,
+.project:hover,
+.feat:hover,
+.post:hover,
+.quote:hover{
   transform:translateY(-8px) scale(1.02);
   background:linear-gradient(145deg,rgba(22,36,80,.88) 0%,rgba(10,18,44,.95) 100%)!important;
   border-color:rgba(234,30,36,.65)!important;
@@ -309,7 +331,6 @@ p{margin:0 0 1em;color:#9fb0dc}
 .sec.dark .feat .dot{background:rgba(234,30,36,.22);color:#ff4d4f;border:1px solid rgba(234,30,36,.45)}
 
 /* Project cards in dark section */
-.sec.dark .project{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.12)}
 .sec.dark .pbody h3{color:#fff}
 .sec.dark .pbody p{color:#9fb0dc}
 .sec.dark .project .more{color:#ea1e24}
@@ -318,13 +339,11 @@ p{margin:0 0 1em;color:#9fb0dc}
 .sec.dark .btn-dark:hover{background:#ea1e24;color:#fff}
 
 /* Testimonials quote cards in dark section */
-.sec.dark .quote{background:rgba(10,16,40,.72);border:1px solid rgba(255,255,255,.12);color:#cbd5e1}
 .sec.dark .quote blockquote{color:#e2e8f0}
 .sec.dark .quote figcaption b{color:#fff}
 .sec.dark .quote figcaption span{color:#9fb0dc}
 
 /* Blog post cards in dark section */
-.sec.dark .post{background:rgba(10,16,40,.75);border:1px solid rgba(255,255,255,.12)}
 .sec.dark .post h3 a{color:#fff}
 .sec.dark .post h3 a:hover{color:#ea1e24}
 .sec.dark .post p{color:#9fb0dc}
@@ -796,11 +815,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   border-radius:24px;
   overflow:hidden;
   padding:0;
-  background:linear-gradient(145deg,rgba(14,23,52,.78) 0%,rgba(6,11,28,.92) 100%);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 22px 50px -14px rgba(0,0,0,.85);
   position:relative;
-  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease,border-color .4s ease;
 }
 
 /* Elegant staggered entrance animation */
@@ -821,26 +836,8 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .celeb-card:hover{
   transition-delay:0ms!important;
   transform:translateY(-10px) scale(1.02)!important;
-  box-shadow:0 30px 65px -16px rgba(0,0,0,.92),0 0 32px rgba(234,30,36,.35);
-  border-color:rgba(234,30,36,.65);
-}
-
-/* Subtle luxury shimmer sheen on hover */
-.celeb-card::after{
-  content:'';
-  position:absolute;
-  top:0;
-  left:-140%;
-  width:100%;
-  height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
-  transform:skewX(-20deg);
-  pointer-events:none;
-  transition:left .75s ease;
-  z-index:4;
-}
-.celeb-card:hover::after{
-  left:140%;
+  box-shadow:0 30px 65px -16px rgba(0,0,0,.92),0 0 32px rgba(234,30,36,.35)!important;
+  border-color:rgba(234,30,36,.65)!important;
 }
 
 .celeb-img-box{position:relative;width:100%;height:320px;min-height:320px;max-height:320px;overflow:hidden;background:#0d1530;display:block}
@@ -856,18 +853,6 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .btn-celeb-book{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:11px 14px;font-size:.88rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#ea1e24,#dc2626);border:0;border-radius:10px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(234,30,36,.35)}
 .btn-celeb-book:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(234,30,36,.55);color:#fff}
 
-/* Celebrity card dark glassmorphic mode inside .sec.dark */
-.sec.dark .celeb-card{
-  background:linear-gradient(145deg,rgba(14,23,52,.78) 0%,rgba(6,11,28,.92) 100%);
-  border:1px solid rgba(255,255,255,0.14);
-  box-shadow:0 22px 50px -14px rgba(0,0,0,0.85);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-}
-.sec.dark .celeb-card:hover{
-  border-color:rgba(234,30,36,0.65);
-  box-shadow:0 30px 65px -16px rgba(0,0,0,0.92), 0 0 32px rgba(234,30,36,0.35);
-}
 .sec.dark .celeb-content{
   background:transparent;
 }
@@ -994,21 +979,48 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   .modal-box{padding:26px 20px}
 }
 
-/* Mobile Professional 2-Column Services Grid (compact, no excessive scrolling) */
+/* Mobile Professional 2-Column Architecture (Services, Celebrities, Portfolio, Features, Blog, Testimonials) */
 @media (max-width:768px){
-  .grid.g3.services-grid,
+  /* Unified 2-Column Mobile Grid for All Card Sections */
+  .grid.services-grid,
+  .grid.celeb-grid,
+  .grid.portfolio-grid,
+  .grid.features-grid,
+  .grid.blog-grid,
+  .grid.testimonials-grid,
   .services-grid,
+  .celeb-grid,
+  .portfolio-grid,
+  .features-grid,
+  .blog-grid,
+  .testimonials-grid,
   .grid:has(>.service),
-  .sec .grid:has(.service){
+  .grid:has(>.celeb-card),
+  .grid:has(>.project),
+  .grid:has(>.feat),
+  .grid:has(>.post),
+  .grid:has(>.quote),
+  .sec .grid:has(.service),
+  .sec .grid:has(.celeb-card),
+  .sec .grid:has(.project),
+  .sec .grid:has(.feat),
+  .sec .grid:has(.post),
+  .sec .grid:has(.quote){
     display:grid!important;
     grid-template-columns:repeat(2,1fr)!important;
     gap:10px!important;
     align-items:stretch!important;
+    margin-bottom:28px!important;
   }
+
+  /* Universal Mobile Glass Card Base */
   .services-grid .service,
-  .grid:has(>.service) .service,
-  .sec .grid:has(.service) .service{
-    padding:14px 12px 12px!important;
+  .celeb-grid .celeb-card,
+  .portfolio-grid .project,
+  .features-grid .feat,
+  .blog-grid .post,
+  .testimonials-grid .quote,
+  .card-glass{
     border-radius:16px!important;
     display:flex!important;
     flex-direction:column!important;
@@ -1025,6 +1037,12 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
     animation:glassBreathe 7s ease-in-out infinite!important;
     animation-delay:calc(var(--g-delay, 0s) * -1)!important;
   }
+
+  /* 1. Services Cards */
+  .services-grid .service,
+  .grid:has(>.service) .service{
+    padding:14px 12px 12px!important;
+  }
   .services-grid .service .num,
   .grid:has(>.service) .service .num{
     font-size:1.65rem!important;
@@ -1040,7 +1058,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   }
   .services-grid .service h3,
   .grid:has(>.service) .service h3{
-    font-size:.95rem!important;
+    font-size:.92rem!important;
     font-weight:800!important;
     line-height:1.22!important;
     margin:0 0 4px!important;
@@ -1049,10 +1067,11 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
     -webkit-box-orient:vertical!important;
     overflow:hidden!important;
     min-height:2.45em!important;
+    color:#fff!important;
   }
   .services-grid .service p,
   .grid:has(>.service) .service p{
-    font-size:.74rem!important;
+    font-size:.73rem!important;
     line-height:1.35!important;
     color:#9fb0dc!important;
     margin:0 0 8px!important;
@@ -1064,7 +1083,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   }
   .services-grid .service .more,
   .grid:has(>.service) .service .more{
-    font-size:.70rem!important;
+    font-size:.68rem!important;
     font-weight:700!important;
     padding:4px 10px!important;
     border-radius:99px!important;
@@ -1074,41 +1093,385 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   }
   .services-grid .service .more b,
   .grid:has(>.service) .service .more b{
-    font-size:.82rem!important;
+    font-size:.80rem!important;
+  }
+
+  /* 2. Celebrity & Model Ambassador Cards */
+  .celeb-grid .celeb-card,
+  .grid:has(>.celeb-card) .celeb-card{
+    padding:0!important;
+  }
+  .celeb-grid .celeb-img-box,
+  .grid:has(>.celeb-card) .celeb-img-box{
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:1/1.05!important;
+    overflow:hidden!important;
+    display:block!important;
+  }
+  .celeb-grid .celeb-img-box img,
+  .grid:has(>.celeb-card) .celeb-img-box img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:top center!important;
+  }
+  .celeb-grid .celeb-content,
+  .grid:has(>.celeb-card) .celeb-content{
+    padding:10px 8px 12px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    flex:1!important;
+    text-align:center!important;
+  }
+  .celeb-grid .celeb-title,
+  .grid:has(>.celeb-card) .celeb-title{
+    font-size:.88rem!important;
+    font-weight:800!important;
+    line-height:1.20!important;
+    margin:0 0 4px!important;
+    min-height:2.3em!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    color:#fff!important;
+  }
+  .celeb-grid .celeb-price,
+  .grid:has(>.celeb-card) .celeb-price{
+    font-size:1.0rem!important;
+    font-weight:900!important;
+    margin:0 0 8px!important;
+    color:#ff4d4f!important;
+    text-shadow:0 0 12px rgba(234,30,36,.4)!important;
+  }
+  .celeb-grid .celeb-btns,
+  .grid:has(>.celeb-card) .celeb-btns{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:6px!important;
+    margin-top:auto!important;
+    width:100%!important;
+  }
+  .celeb-grid .btn-celeb-watch,
+  .grid:has(>.celeb-card) .btn-celeb-watch{
+    padding:7px 6px!important;
+    font-size:.70rem!important;
+    font-weight:700!important;
+    border-radius:8px!important;
+    width:100%!important;
+    white-space:nowrap!important;
+    gap:4px!important;
+  }
+  .celeb-grid .btn-celeb-book,
+  .grid:has(>.celeb-card) .btn-celeb-book{
+    padding:7px 6px!important;
+    font-size:.72rem!important;
+    font-weight:800!important;
+    border-radius:8px!important;
+    width:100%!important;
+    white-space:nowrap!important;
+  }
+
+  /* 3. Portfolio Cards */
+  .portfolio-grid .project,
+  .grid:has(>.project) .project{
+    padding:0!important;
+  }
+  .portfolio-grid .thumb,
+  .grid:has(>.project) .thumb{
+    aspect-ratio:16/10!important;
+    width:100%!important;
+    overflow:hidden!important;
+    position:relative!important;
+  }
+  .portfolio-grid .thumb img,
+  .grid:has(>.project) .thumb img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+  }
+  .portfolio-grid .thumb .badge,
+  .grid:has(>.project) .thumb .badge{
+    font-size:.62rem!important;
+    padding:2px 6px!important;
+    top:6px!important;
+    left:6px!important;
+    border-radius:6px!important;
+    position:absolute!important;
+  }
+  .portfolio-grid .pbody,
+  .grid:has(>.project) .pbody{
+    padding:10px 10px 12px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    flex:1!important;
+  }
+  .portfolio-grid .pbody h3,
+  .grid:has(>.project) .pbody h3{
+    font-size:.88rem!important;
+    font-weight:800!important;
+    line-height:1.22!important;
+    margin:0 0 4px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    min-height:2.3em!important;
+    color:#fff!important;
+  }
+  .portfolio-grid .pbody p,
+  .grid:has(>.project) .pbody p{
+    font-size:.72rem!important;
+    line-height:1.35!important;
+    color:#9fb0dc!important;
+    margin:0 0 6px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    flex:1!important;
+  }
+  .portfolio-grid .pbody .more,
+  .grid:has(>.project) .pbody .more{
+    font-size:.68rem!important;
+    font-weight:700!important;
+    padding:3px 8px!important;
+    border-radius:99px!important;
+    background:rgba(234,30,36,.14)!important;
+    border:1px solid rgba(234,30,36,.36)!important;
+    color:#ff6b6b!important;
+    margin-top:auto!important;
+    align-self:flex-start!important;
+  }
+
+  /* 4. Features / Process Cards */
+  .features-grid .feat,
+  .grid:has(>.feat) .feat{
+    padding:14px 12px 12px!important;
+  }
+  .features-grid .feat .dot,
+  .grid:has(>.feat) .feat .dot{
+    width:28px!important;
+    height:28px!important;
+    min-width:28px!important;
+    border-radius:8px!important;
+    font-size:.80rem!important;
+    font-weight:900!important;
+    margin-bottom:8px!important;
+    display:grid!important;
+    place-items:center!important;
+  }
+  .features-grid .feat h3,
+  .grid:has(>.feat) .feat h3{
+    font-size:.88rem!important;
+    font-weight:800!important;
+    line-height:1.22!important;
+    margin:0 0 4px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    min-height:2.3em!important;
+    color:#fff!important;
+  }
+  .features-grid .feat p,
+  .grid:has(>.feat) .feat p{
+    font-size:.72rem!important;
+    line-height:1.35!important;
+    color:#9fb0dc!important;
+    margin:0!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:3!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+  }
+
+  /* 5. Blog Posts Cards */
+  .blog-grid .post,
+  .grid:has(>.post) .post{
+    padding:0!important;
+  }
+  .blog-grid .thumb,
+  .grid:has(>.post) .thumb{
+    aspect-ratio:16/10!important;
+    width:100%!important;
+    overflow:hidden!important;
+  }
+  .blog-grid .thumb img,
+  .grid:has(>.post) .thumb img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+  }
+  .blog-grid .pbody,
+  .grid:has(>.post) .pbody{
+    padding:10px 10px 12px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    flex:1!important;
+  }
+  .blog-grid .pbody .muted,
+  .grid:has(>.post) .pbody .muted{
+    font-size:.66rem!important;
+    margin-bottom:4px!important;
+    display:block!important;
+    color:#9fb0dc!important;
+  }
+  .blog-grid .pbody h3,
+  .grid:has(>.post) .pbody h3{
+    font-size:.88rem!important;
+    font-weight:800!important;
+    line-height:1.22!important;
+    margin:0 0 4px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    min-height:2.3em!important;
+    color:#fff!important;
+  }
+  .blog-grid .pbody p,
+  .grid:has(>.post) .pbody p{
+    font-size:.72rem!important;
+    line-height:1.35!important;
+    color:#9fb0dc!important;
+    margin:0 0 6px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    flex:1!important;
+  }
+  .blog-grid .pbody .more,
+  .grid:has(>.post) .pbody .more{
+    font-size:.68rem!important;
+    font-weight:700!important;
+    padding:3px 8px!important;
+    border-radius:99px!important;
+    background:rgba(234,30,36,.14)!important;
+    border:1px solid rgba(234,30,36,.36)!important;
+    color:#ff6b6b!important;
+    margin-top:auto!important;
+    align-self:flex-start!important;
+  }
+
+  /* 6. Testimonials Quote Cards */
+  .testimonials-grid .quote,
+  .grid:has(>.quote) .quote{
+    padding:14px 12px 12px!important;
+    margin:0!important;
+  }
+  .testimonials-grid .stars,
+  .grid:has(>.quote) .stars{
+    font-size:.75rem!important;
+    letter-spacing:1px!important;
+    margin-bottom:4px!important;
+    color:#f59e0b!important;
+  }
+  .testimonials-grid blockquote,
+  .grid:has(>.quote) blockquote{
+    font-size:.73rem!important;
+    line-height:1.35!important;
+    color:#e2e8f0!important;
+    margin:4px 0 8px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:3!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    flex:1!important;
+  }
+  .testimonials-grid figcaption,
+  .grid:has(>.quote) figcaption{
+    margin-top:auto!important;
+  }
+  .testimonials-grid figcaption b,
+  .grid:has(>.quote) figcaption b{
+    font-size:.80rem!important;
+    display:block!important;
+    color:#fff!important;
+  }
+  .testimonials-grid figcaption span,
+  .grid:has(>.quote) figcaption span{
+    font-size:.68rem!important;
+    color:#9fb0dc!important;
   }
 }
 
+/* Extra-compact for narrow screens (max-width: 400px) */
 @media (max-width:400px){
-  .grid.g3.services-grid,
+  .grid.services-grid,
+  .grid.celeb-grid,
+  .grid.portfolio-grid,
+  .grid.features-grid,
+  .grid.blog-grid,
+  .grid.testimonials-grid,
   .services-grid,
+  .celeb-grid,
+  .portfolio-grid,
+  .features-grid,
+  .blog-grid,
+  .testimonials-grid,
   .grid:has(>.service),
-  .sec .grid:has(.service){
+  .grid:has(>.celeb-card),
+  .grid:has(>.project),
+  .grid:has(>.feat),
+  .grid:has(>.post),
+  .grid:has(>.quote){
     gap:8px!important;
   }
   .services-grid .service,
-  .grid:has(>.service) .service{
-    padding:10px 8px 8px!important;
+  .celeb-grid .celeb-card,
+  .portfolio-grid .project,
+  .features-grid .feat,
+  .blog-grid .post,
+  .testimonials-grid .quote{
     border-radius:14px!important;
   }
-  .services-grid .service .num,
-  .grid:has(>.service) .service .num{
+  .services-grid .service,
+  .features-grid .feat,
+  .testimonials-grid .quote{
+    padding:10px 8px 8px!important;
+  }
+  .portfolio-grid .pbody,
+  .blog-grid .pbody{
+    padding:8px 8px 10px!important;
+  }
+  .celeb-grid .celeb-content{
+    padding:8px 6px 10px!important;
+  }
+  .services-grid .service .num{
     font-size:1.45rem!important;
     margin-bottom:4px!important;
   }
   .services-grid .service h3,
-  .grid:has(>.service) .service h3{
-    font-size:.88rem!important;
-    min-height:2.4em!important;
+  .celeb-grid .celeb-title,
+  .portfolio-grid .pbody h3,
+  .features-grid .feat h3,
+  .blog-grid .pbody h3{
+    font-size:.82rem!important;
+    min-height:2.3em!important;
   }
   .services-grid .service p,
-  .grid:has(>.service) .service p{
-    font-size:.70rem!important;
+  .portfolio-grid .pbody p,
+  .features-grid .feat p,
+  .blog-grid .pbody p,
+  .testimonials-grid blockquote{
+    font-size:.68rem!important;
     line-height:1.30!important;
   }
   .services-grid .service .more,
-  .grid:has(>.service) .service .more{
-    font-size:.65rem!important;
-    padding:3px 8px!important;
+  .portfolio-grid .pbody .more,
+  .blog-grid .pbody .more{
+    font-size:.62rem!important;
+    padding:3px 7px!important;
+  }
+  .celeb-grid .btn-celeb-watch,
+  .celeb-grid .btn-celeb-book{
+    font-size:.66rem!important;
+    padding:6px 4px!important;
   }
 }
 @media (prefers-reduced-motion:reduce){
