@@ -1,0 +1,1071 @@
+{
+  "settings": {
+    "siteName": "Growth IT Solution",
+    "tagline": "Engineering digital products that scale and convert",
+    "logoImage": "/uploads/gis-logo-light.png",
+    "favicon": "/uploads/gis-logo.png",
+    "siteUrl": "",
+    "phone": "01999281162",
+    "whatsapp": "8801999281162",
+    "email": "info@growthitsolution.com",
+    "address": "Your office address, Dhaka, Bangladesh",
+    "mapUrl": "",
+    "mapEmbed": "",
+    "facebook": "https://www.facebook.com/growthitsolution",
+    "linkedin": "",
+    "youtube": "https://youtube.com/@pradoxnexo?si=VhDsdgfXOn5Heorl",
+    "twitter": "",
+    "companyProfileUrl": "",
+    "careerUrl": "",
+    "footerAbout": "Growth IT Solution is a full-service IT company. We design, build and market digital products that help businesses grow.",
+    "primaryColor": "#ea1e24",
+    "accentColor": "#f97316",
+    "darkColor": "#050819",
+    "defaultCurrency": "USD",
+    "showWhatsApp": true,
+    "metaTitle": "Growth IT Solution | Web, Software & Digital Marketing Company",
+    "metaDescription": "Growth IT Solution builds professional websites, e-commerce stores, custom software, mobile apps and digital marketing campaigns for growing businesses.",
+    "ogImage": "",
+    "messenger": "https://m.me/growthitsolution"
+  },
+  "hero": {
+    "eyebrow": "Digital Products & Professional IT Services",
+    "title": "Helping Global Brands With Digital Products & Professional IT Services",
+    "subtitle": "From a single landing page to enterprise software, one team handles design, development, launch and growth.",
+    "primaryBtn": "Request a Quote →",
+    "secondaryBtn": "Free Consultation"
+  },
+  "about": {
+    "title": "Welcome to Growth IT Solution",
+    "text": "Growth IT Solution is a full-service technology company. We started with website design and development and grew into software, mobile apps, branding and digital marketing.\n\nOur team of strategists, designers and engineers turns ideas into fast, secure and beautiful products. We treat every client as a long-term partner and measure our success by the growth of your business.",
+    "bullets": "Full-service: design, development, software, apps, marketing\nTransparent pricing and on-time delivery\nStrategists, designers and developers in one team\nOngoing support after launch",
+    "image": "/uploads/about-showcase.svg",
+    "mission": "To help businesses grow with reliable, modern and affordable technology.",
+    "vision": "To become a trusted global technology partner for ambitious brands.",
+    "whoTitle": "Who we are"
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "content": "These terms govern the use of our website and services.\n\n## 1. Services\nThe scope, timeline and price of every project are agreed in writing before work starts.\n\n## 2. Payments\nPayments are made according to the milestones in the proposal. Work may pause if a payment is overdue.\n\n## 3. Ownership\nAfter full payment, the client owns the final deliverables created specifically for them.\n\n## 4. Contact\nFor any question about these terms, please contact us using the details on the contact page."
+  },
+  "stats": [
+    {
+      "id": "stat1",
+      "order": 1,
+      "published": true,
+      "label": "Completed Projects",
+      "value": 3100,
+      "suffix": "+"
+    },
+    {
+      "id": "stat2",
+      "order": 2,
+      "published": true,
+      "label": "Happy Clients",
+      "value": 2000,
+      "suffix": "+"
+    },
+    {
+      "id": "stat3",
+      "order": 3,
+      "published": true,
+      "label": "Team Members",
+      "value": 55,
+      "suffix": "+"
+    },
+    {
+      "id": "stat4",
+      "order": 4,
+      "published": true,
+      "label": "Corporate Companies",
+      "value": 690,
+      "suffix": "+"
+    }
+  ],
+  "services": [
+    {
+      "id": "seed5",
+      "order": 1,
+      "published": true,
+      "title": "Web Development",
+      "slug": "web-development",
+      "short": "Premium websites that engage your audience and turn visitors into customers.",
+      "description": "We design and build fast, secure and mobile-friendly websites that look great and convert.\n\nEvery site comes with an easy admin panel, SEO-ready structure and performance tuning, so you can manage content yourself and rank better on Google.",
+      "features": "Custom UI/UX design\nMobile responsive on every device\nSEO-friendly structure\nSecure hosting and SSL\nEasy admin panel\nFree support after launch",
+      "items": "E-Commerce Website\nCorporate Website\nNews Website\nTravel Agency Website\nEducational Website\nCustom Website",
+      "heroImage": "/uploads/web-dev-hero.jpg",
+      "demos": [
+        {
+          "id": "demo-1",
+          "name": "Apex Luxury E-Commerce",
+          "url": "https://apex-luxury.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-ecommerce.jpg"
+        },
+        {
+          "id": "demo-2",
+          "name": "TechNova Corporate Portal",
+          "url": "https://technova.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-corporate.jpg"
+        },
+        {
+          "id": "demo-3",
+          "name": "SilkRoute Fashion & Lifestyle",
+          "url": "https://silkroute.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-fashion.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seed6",
+      "order": 2,
+      "published": true,
+      "title": "Software Development",
+      "slug": "software-development",
+      "short": "Custom software that fits your workflow and automates boring manual work.",
+      "description": "We build business software around the way your team really works: from point of sale to full ERP.\n\nWe start with a short discovery phase, deliver in clear milestones and keep improving the product after launch.",
+      "features": "Requirement analysis and planning\nRole-based access and dashboards\nReports and exports\nIntegrations with your existing tools\nCloud or on-premise deployment\nTraining and documentation",
+      "items": "Point of Sales (POS)\nSchool Management Software\nERP Software\nCRM Software\nHR & Payroll Software\nCustom Software",
+      "heroImage": "/uploads/software-dev-hero.jpg",
+      "demos": [
+        {
+          "id": "demo-sw-1",
+          "name": "Apex Enterprise ERP Suite",
+          "url": "https://erp.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-erp.jpg"
+        },
+        {
+          "id": "demo-sw-2",
+          "name": "CloudPOS Retail & Restaurant System",
+          "url": "https://pos.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-pos.jpg"
+        },
+        {
+          "id": "demo-sw-3",
+          "name": "EduCore Smart Campus ERP",
+          "url": "https://school.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-school.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seed7",
+      "order": 3,
+      "published": true,
+      "title": "App Development",
+      "slug": "app-development",
+      "short": "Smooth, fast mobile apps for Android and iOS that keep your customers engaged.",
+      "description": "A dedicated mobile app puts your business in your customers' pockets.\n\nWe build native-feeling Android and iOS apps with clean design, push notifications and a secure back end.",
+      "features": "Android and iOS\nPush notifications\nPayment gateway integration\nAdmin dashboard\nApp store publishing help\nMaintenance and updates",
+      "items": "Android App\niOS App\nCross-platform App\nApp UI/UX Design",
+      "heroImage": "/uploads/app-dev-hero.jpg",
+      "demos": [
+        {
+          "id": "demo-app-1",
+          "name": "SwiftMart eCommerce Mobile App",
+          "url": "https://app-ecommerce.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-app-ecommerce.jpg"
+        },
+        {
+          "id": "demo-app-2",
+          "name": "FoodDrop Delivery & Rider App",
+          "url": "https://app-food.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-app-food.jpg"
+        },
+        {
+          "id": "demo-app-3",
+          "name": "HealthPulse Telemedicine App",
+          "url": "https://app-health.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-app-health.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seed8",
+      "order": 4,
+      "published": true,
+      "title": "Graphic Design",
+      "slug": "graphic-design",
+      "short": "Branding and creative graphics that make your business stand out.",
+      "description": "Strong branding is one of the best ways to attract customers.\n\nOur designers create logos, social media creatives, brochures and complete brand identities that look consistent everywhere.",
+      "features": "Logo and brand identity\nSocial media creatives\nBrochures and flyers\nBusiness cards and stationery\nPackaging design\nSource files included",
+      "items": "Logo Design\nBrand Identity\nSocial Media Design\nPrint Design",
+      "heroImage": "/uploads/graphic-design-hero.jpg",
+      "demos": [
+        {
+          "id": "demo-gd-1",
+          "name": "Apex Brand Identity & Visual Guidelines",
+          "url": "https://branding.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-brand-identity.jpg"
+        },
+        {
+          "id": "demo-gd-2",
+          "name": "Social Media Marketing Creative Kit",
+          "url": "https://social-creatives.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-social-creatives.jpg"
+        },
+        {
+          "id": "demo-gd-3",
+          "name": "Luxury Product Packaging & Print Mockup",
+          "url": "https://packaging.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-packaging.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seed9",
+      "order": 5,
+      "published": true,
+      "title": "Digital Marketing",
+      "slug": "digital-marketing",
+      "short": "SEO, social media and paid ads that bring the right customers to you.",
+      "description": "Digital marketing uses search, social media, email and ads to build awareness and drive real actions from your customers.\n\nWe plan campaigns around your goals, track every result and report in plain language.",
+      "features": "Search engine optimization (SEO)\nFacebook and Google ads\nSocial media management\nEmail marketing\nContent marketing\nMonthly performance reports",
+      "items": "SEO\nSocial Media Marketing\nGoogle & Facebook Ads\nEmail Marketing",
+      "heroImage": "/uploads/digital-marketing-hero.jpg",
+      "demos": [
+        {
+          "id": "demo-dm-1",
+          "name": "Multi-Channel Paid Ads ROAS Dashboard",
+          "url": "https://growth-case.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-marketing-roas.jpg"
+        },
+        {
+          "id": "demo-dm-2",
+          "name": "Search Console & Enterprise SEO Analytics",
+          "url": "https://seo-ranking.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-marketing-seo.jpg"
+        },
+        {
+          "id": "demo-dm-3",
+          "name": "Viral Social & Influencer Campaign Kit",
+          "url": "https://social-growth.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-marketing-social.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seed10",
+      "order": 6,
+      "published": true,
+      "title": "Corporate Solution",
+      "slug": "corporate-solution",
+      "short": "Business email, corporate websites and IT systems for growing companies.",
+      "description": "Companies need more than a website. We set up the complete digital base: professional email, domain and hosting, a corporate website and the software that runs daily operations.",
+      "features": "Business email setup\nDomain and hosting management\nCorporate website\nInternal software\nIT consultancy\nYearly maintenance plans",
+      "items": "Business Email\nDomain & Hosting\nIT Consultancy\nMaintenance Plans",
+      "heroImage": "/uploads/corporate-solution-hero.jpg",
+      "demos": [
+        {
+          "id": "demo-cs-1",
+          "name": "Enterprise Cloud & Dedicated Business Email Suite",
+          "url": "https://cloud-email.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-corp-email.jpg"
+        },
+        {
+          "id": "demo-cs-2",
+          "name": "Global Corporate Portal & Staff Intranet",
+          "url": "https://intranet.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-corp-portal.jpg"
+        },
+        {
+          "id": "demo-cs-3",
+          "name": "24/7 Managed Cloud Infrastructure & SLA Plans",
+          "url": "https://managed-it.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-corp-infra.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seed-video-boost",
+      "order": 7,
+      "published": true,
+      "title": "Video Boost",
+      "slug": "video-boost",
+      "short": "Targeted social media video boosting for Facebook, YouTube, TikTok and Instagram to maximize reach and sales.",
+      "description": "Accelerate your business growth with targeted video boosting and performance ad campaigns.\n\nOur certified media buyers build custom audiences, demographic targeting, and A/B tested ad creatives to ensure your promotional videos reach high-intent, paying customers with the lowest Cost Per Result (CPR). We optimize every dollar of your ad spend with conversion tracking, funnel retargeting, and daily performance monitoring.",
+      "features": "Laser-targeted audience demographic setup\nFacebook, YouTube, TikTok & Instagram boost\nLowest Cost Per Result (CPR) optimization\nMeta Pixel & Google conversion tracking\nA/B creative testing & thumbnail optimization\nDetailed performance & ROI analytics report",
+      "items": "Facebook Video Boosting\nYouTube In-Stream & Shorts Ads\nTikTok Viral Video Boost\nInstagram Reels Ad Campaign\nE-Commerce Video Retargeting\nHigh-Conversion Lead Generation",
+      "heroImage": "/uploads/video-boost-hero.jpg",
+      "demos": [
+        {
+          "id": "demo-vb-1",
+          "name": "Facebook & Instagram Reels Video Boost Campaign",
+          "url": "https://meta-video.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-video-meta.jpg"
+        },
+        {
+          "id": "demo-vb-2",
+          "name": "YouTube In-Stream & Shorts Viral Video Campaign",
+          "url": "https://youtube-boost.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-video-youtube.jpg"
+        },
+        {
+          "id": "demo-vb-3",
+          "name": "TikTok Viral Video Boosting & Spark Ads Campaign",
+          "url": "https://tiktok-boost.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-video-tiktok.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seed-celebrity-ad",
+      "order": 8,
+      "published": true,
+      "title": "Celebrity Model Ad",
+      "slug": "celebrity-model-ad",
+      "short": "Premium promotional video and photoshoot campaigns featuring top celebrities, influencers, and professional models.",
+      "description": "Elevate your brand authority and skyrocket consumer trust with professional celebrity endorsements and high-end model ad campaigns.\n\nFrom celebrity casting, scriptwriting, professional 4K cinema studio and outdoor video production, to high-fashion commercial photoshoots—Growth IT Solution handles the complete production cycle to deliver commercial ads that convert viewers into loyal customers.",
+      "features": "Top celebrity & popular influencer casting\nProfessional male & female commercial models\nFull scriptwriting & creative storyboard\nCinema-grade 4K video shoot & post-production\nHigh-fashion studio & outdoor photoshoots\nUsage rights & commercial licensing management",
+      "items": "Celebrity Video Endorsement\nTop Influencer Review & Unboxing\nProfessional Model Photoshoot\nTVC & Digital Commercial Video\nFashion & Apparel Brand Shoots\nHero Social Media Commercials",
+      "heroImage": "/uploads/celebrity-model-ad-hero.jpg",
+      "demos": [
+        {
+          "id": "demo-celeb-1",
+          "name": "Luxury Brand Cinema 4K TVC Commercial",
+          "url": "https://celebrity-tvc.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-celeb-tvc.jpg"
+        },
+        {
+          "id": "demo-celeb-2",
+          "name": "Celebrity Tech & Brand Ambassador Endorsement",
+          "url": "https://brand-ambassador.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-celeb-tech.jpg"
+        },
+        {
+          "id": "demo-celeb-3",
+          "name": "Fashion & Beauty Model Commercial Studio",
+          "url": "https://fashion-model.demo.growthitsolution.com",
+          "preview": "/uploads/demos/demo-celeb-cosmetics.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seed-google-ads-recovery",
+      "order": 9,
+      "published": true,
+      "title": "Google Ads Account Recovery",
+      "slug": "google-ads-account-recovery",
+      "short": "Worldwide suspension reinstatement for Circumventing Systems, Suspicious Payment, Misrepresentation, and Policy Violations.",
+      "description": "Is your Google Ads account suspended? Has your business lost critical daily leads and advertising revenue?\n\nGrowth IT Solution provides world-class, 100% white-hat Google Ads account suspension recovery and reinstatement services for businesses, agencies, and e-commerce stores worldwide. Our certified policy specialists perform deep diagnostic audits, resolve underlying website and billing compliance issues, write bulletproof executive appeal dossiers, and work directly through official Google Trust & Safety channels to get your account reinstated quickly and safely.",
+      "features": "Circumventing Systems policy violation resolution\nSuspicious payment activity & billing fix\nMisrepresentation & Merchant Center reinstatement\nMalware, hacked site & cloaking cleanup\nAdvertiser identity & business operations verification\nOfficial Google Policy Compliance Dossier & Appeals",
+      "items": "Circumventing Systems Fix\nSuspicious Payment Resolution\nMerchant Center Reinstatement\nMalware Site Cleanup & Appeal\nIdentity & Operations Verification\n24-72h Priority Audit & Appeal"
+    }
+  ],
+  "features": [
+    {
+      "id": "seed11",
+      "order": 9,
+      "published": true,
+      "title": "Fair Pricing",
+      "text": "We build a plan that matches your vision and your budget, with no hidden costs."
+    },
+    {
+      "id": "seed12",
+      "order": 8,
+      "published": true,
+      "title": "Seamless Updates",
+      "text": "Updates are handled smoothly, with no downtime and no loss of data."
+    },
+    {
+      "id": "seed13",
+      "order": 7,
+      "published": true,
+      "title": "Fast & SEO-Ready",
+      "text": "Sites load quickly, look great and are structured to rank on search engines."
+    },
+    {
+      "id": "seed14",
+      "order": 6,
+      "published": true,
+      "title": "Business Growth",
+      "text": "A high-quality website brings more traffic, more leads and more revenue."
+    },
+    {
+      "id": "seed15",
+      "order": 5,
+      "published": true,
+      "title": "Secure Hosting",
+      "text": "Reliable hosting with SSL, backups and secure coding practices."
+    },
+    {
+      "id": "seed16",
+      "order": 4,
+      "published": true,
+      "title": "Modern Technology",
+      "text": "We use up-to-date tools and frameworks so your product stays future-proof."
+    },
+    {
+      "id": "seed17",
+      "order": 3,
+      "published": true,
+      "title": "Mobile Responsive",
+      "text": "Every product adapts perfectly to phones, tablets and desktops."
+    },
+    {
+      "id": "seed18",
+      "order": 2,
+      "published": true,
+      "title": "Friendly Support",
+      "text": "A real team that answers quickly and keeps your project running."
+    }
+  ],
+  "team": [
+    {
+      "id": "team1",
+      "order": 1,
+      "published": true,
+      "department": "MANAGEMENT",
+      "name": "A.S.M SHAHRIAR RAHMAN",
+      "role": "FOUNDER & CHIEF EXECUTIVE OFFICER (CEO)",
+      "image": "/uploads/1794722941264-d5b8fa9e.jpg",
+      "bio": "Founder & Chief Executive Officer driving organizational vision, high-level business strategy, and global technology expansion.",
+      "skills": "Executive Leadership, Strategic Growth, Enterprise Architecture",
+      "linkedin": "https://linkedin.com",
+      "facebook": "",
+      "email": "info@growthitsolution.com"
+    },
+    {
+      "id": "team2",
+      "order": 2,
+      "published": true,
+      "department": "MANAGEMENT",
+      "name": "MUSTAFIZUR RAHMAN",
+      "role": "CO-FOUNDER & CHIEF OPERATING, TECHNOLOGY & GROWTH OFFICER (COTGO)",
+      "image": "/uploads/team-mustafizur.jpg",
+      "bio": "Co-Founder and COTGO steering operational excellence, cutting-edge technology infrastructure, and hyper-scale business growth.",
+      "skills": "Operational Strategy, Tech Leadership, Scalable Growth",
+      "linkedin": "https://linkedin.com",
+      "facebook": "",
+      "email": "info@growthitsolution.com"
+    },
+    {
+      "id": "team3",
+      "order": 3,
+      "published": true,
+      "department": "DEVELOPMENT",
+      "name": "ALFI SHARIN RIZVI",
+      "role": "HEAD OF ENGINEERING & SOFTWARE DEVELOPMENT",
+      "image": "/uploads/team-alfi.jpg",
+      "bio": "Head of Engineering directing core software architectures, robust engineering teams, and enterprise digital solutions.",
+      "skills": "Software Architecture, Full-Stack Engineering, Cloud Systems",
+      "linkedin": "https://linkedin.com",
+      "facebook": "",
+      "email": "info@growthitsolution.com"
+    },
+    {
+      "id": "team4",
+      "order": 4,
+      "published": true,
+      "department": "MANAGEMENT",
+      "name": "MD SHANTO SHEIKH",
+      "role": "CHIEF INFORMATION OFFICER (CIO)",
+      "image": "/uploads/1794722964847-e23c98ac.jpg",
+      "bio": "Chief Information Officer overseeing IT governance, mission-critical infrastructure, cybersecurity, and digital intelligence.",
+      "skills": "Information Systems, Cloud Infrastructure, IT Leadership",
+      "linkedin": "https://linkedin.com",
+      "facebook": "",
+      "email": "info@growthitsolution.com"
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "seed19",
+      "order": 7,
+      "published": true,
+      "title": "Furniture E-commerce Store",
+      "category": "E-commerce",
+      "image": "/uploads/demos/demo-ecommerce.jpg",
+      "url": "https://ecommerce.demo.growthitsolution.com",
+      "description": "High-converting modern e-commerce storefront with live payment gateway, product inventory sync, and seamless cart checkout."
+    },
+    {
+      "id": "seed20",
+      "order": 6,
+      "published": true,
+      "title": "Corporate Company Website",
+      "category": "Corporate",
+      "image": "/uploads/demos/demo-corporate.jpg",
+      "url": "https://corporate.demo.growthitsolution.com",
+      "description": "Global corporate branding website with dynamic client portal, service showcase, and executive inquiry forms."
+    },
+    {
+      "id": "seed21",
+      "order": 5,
+      "published": true,
+      "title": "Training Institute Portal",
+      "category": "Education",
+      "image": "/uploads/demos/demo-school.jpg",
+      "url": "https://school.demo.growthitsolution.com",
+      "description": "Comprehensive education portal with student admissions, online course registration, and automated fee collection."
+    },
+    {
+      "id": "seed22",
+      "order": 4,
+      "published": true,
+      "title": "Hospital Information Website",
+      "category": "Healthcare",
+      "image": "/uploads/demos/demo-app-health.jpg",
+      "url": "https://health.demo.growthitsolution.com",
+      "description": "Telehealth and hospital management portal with real-time doctor appointments, patient medical records, and digital prescriptions."
+    },
+    {
+      "id": "seed23",
+      "order": 3,
+      "published": true,
+      "title": "Restaurant POS System",
+      "category": "Software",
+      "image": "/uploads/demos/demo-pos.jpg",
+      "url": "https://pos.demo.growthitsolution.com",
+      "description": "Cloud-based touch POS and kitchen order display system with automated billing, split receipts, and multi-branch inventory."
+    },
+    {
+      "id": "seed24",
+      "order": 2,
+      "published": true,
+      "title": "Travel Agency Platform",
+      "category": "Travel",
+      "image": "/uploads/demos/demo-fashion.jpg",
+      "url": "https://travel.demo.growthitsolution.com",
+      "description": "End-to-end travel booking platform featuring real-time flight search, hotel reservations, and custom holiday package builder."
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "cs-1",
+      "order": 1,
+      "published": true,
+      "title": "Cloud ERP & Automated Inventory Transformation",
+      "client": "Apex Global Distribution",
+      "category": "Enterprise Software",
+      "image": "/uploads/demos/demo-erp.jpg",
+      "challenge": "The client managed warehouse inventories and regional shipments across 14 branches through fragmented manual spreadsheets, leading to frequent stockouts and 3-day billing reconciliation lags.",
+      "solution": "Engineered a custom cloud-based ERP with real-time multi-branch warehouse syncing, barcode scanning, automated purchase order generation, and role-based finance dashboards.",
+      "result": "Reduced inventory discrepancy by 98.4%, accelerated order fulfillment cycle by 65%, and eliminated billing reconciliation delays entirely."
+    },
+    {
+      "id": "cs-2",
+      "order": 2,
+      "published": true,
+      "title": "Direct-to-Consumer E-Commerce & ROAS Scaling",
+      "client": "SilkRoute Fashion & Apparel",
+      "category": "E-Commerce & Digital Marketing",
+      "image": "/uploads/demos/demo-ecommerce.jpg",
+      "challenge": "The brand suffered from 74% cart abandonment and sluggish mobile load speeds (4.8s) on legacy infrastructure, coupled with high customer acquisition costs.",
+      "solution": "Rebuilt the storefront into an ultra-fast headless web platform (0.8s load time) with 1-click checkout, automated cart recovery email/SMS, and full Meta Pixel conversion API tracking.",
+      "result": "Achieved 340% increase in monthly online revenue, lowered cart abandonment to 31%, and sustained an 8.4x ROAS on video advertising."
+    },
+    {
+      "id": "cs-3",
+      "order": 3,
+      "published": true,
+      "title": "Multi-Specialty Telehealth & Clinic Operations Suite",
+      "client": "CarePulse Healthcare Network",
+      "category": "Mobile & Web Application",
+      "image": "/uploads/demos/demo-app-health.jpg",
+      "challenge": "Patients faced long appointment queues and doctors had no unified system for digital prescriptions, patient history, and real-time video consults.",
+      "solution": "Developed cross-platform iOS & Android mobile apps integrated with a web doctor console, HIPAA-compliant encrypted video consultation, and instant SMS prescription delivery.",
+      "result": "Served 45,000+ patient consultations in the first 6 months with 99.2% patient satisfaction and cut patient wait times by 75%."
+    }
+  ],
+  "clients": [
+    {
+      "id": "client-1",
+      "order": 1,
+      "published": true,
+      "name": "Google Partner",
+      "image": "/uploads/clients/google.svg",
+      "url": "https://google.com"
+    },
+    {
+      "id": "client-2",
+      "order": 2,
+      "published": true,
+      "name": "Meta Business",
+      "image": "/uploads/clients/meta.svg",
+      "url": "https://meta.com"
+    },
+    {
+      "id": "client-3",
+      "order": 3,
+      "published": true,
+      "name": "Microsoft Cloud",
+      "image": "/uploads/clients/microsoft.svg",
+      "url": "https://microsoft.com"
+    },
+    {
+      "id": "client-4",
+      "order": 4,
+      "published": true,
+      "name": "Amazon AWS",
+      "image": "/uploads/clients/amazon.svg",
+      "url": "https://aws.amazon.com"
+    },
+    {
+      "id": "client-5",
+      "order": 5,
+      "published": true,
+      "name": "Shopify Plus",
+      "image": "/uploads/clients/shopify.svg",
+      "url": "https://shopify.com"
+    },
+    {
+      "id": "client-6",
+      "order": 6,
+      "published": true,
+      "name": "Apple Developer",
+      "image": "/uploads/clients/apple.svg",
+      "url": "https://apple.com"
+    },
+    {
+      "id": "client-7",
+      "order": 7,
+      "published": true,
+      "name": "Adobe Solution",
+      "image": "/uploads/clients/adobe.svg",
+      "url": "https://adobe.com"
+    },
+    {
+      "id": "client-8",
+      "order": 8,
+      "published": true,
+      "name": "Envato Elite",
+      "image": "/uploads/clients/envato.svg",
+      "url": "https://envato.com"
+    }
+  ],
+  "pricing": [
+    {
+      "id": "seed26",
+      "order": 5,
+      "published": true,
+      "name": "Starter",
+      "tag": "Landing page / small business",
+      "priceUSD": "$149",
+      "priceBDT": "৳14,999",
+      "period": "one-time",
+      "popular": false,
+      "features": "Up to 5 pages\nMobile responsive design\nContact form\nBasic SEO setup\n1 month free support",
+      "cta": "Get Started"
+    },
+    {
+      "id": "seed27",
+      "order": 4,
+      "published": true,
+      "name": "Business",
+      "tag": "Corporate website",
+      "priceUSD": "$399",
+      "priceBDT": "৳39,999",
+      "period": "one-time",
+      "popular": true,
+      "features": "Up to 12 pages\nCustom design\nAdmin panel (edit everything)\nBlog and gallery\nSEO optimization\n3 months free support",
+      "cta": "Get Started"
+    },
+    {
+      "id": "seed28",
+      "order": 3,
+      "published": true,
+      "name": "E-Commerce",
+      "tag": "Online store",
+      "priceUSD": "$799",
+      "priceBDT": "৳79,999",
+      "period": "one-time",
+      "popular": false,
+      "features": "Unlimited products\nPayment gateway integration\nOrders and customer management\nAdmin dashboard and reports\nSpeed and security tuning\n6 months free support",
+      "cta": "Get Started"
+    },
+    {
+      "id": "seed29",
+      "order": 2,
+      "published": true,
+      "name": "Custom Software",
+      "tag": "Apps, ERP, CRM, POS",
+      "priceUSD": "299",
+      "priceBDT": "Custom",
+      "period": "quote",
+      "popular": false,
+      "features": "Free requirement analysis\nDedicated project manager\nMilestone-based delivery\nTraining and documentation\nLong-term maintenance",
+      "cta": "Request a Quote"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-1",
+      "order": 1,
+      "published": true,
+      "name": "Tariqul Islam",
+      "role": "Managing Director, Apex Retail",
+      "rating": 5,
+      "text": "Growth IT Solution built our complete multi-vendor e-commerce platform and corporate branding. Their celebrity influencer campaign delivered a 320% increase in sales within the first month. Exceptional team!"
+    },
+    {
+      "id": "test-2",
+      "order": 2,
+      "published": true,
+      "name": "Farzana Rahman",
+      "role": "Marketing Head, SilkRoute Fashion",
+      "rating": 5,
+      "text": "The celebrity model ad campaign and 4K cinema commercial they produced exceeded all our expectations. Samiha Akter's promo ad brought massive engagement across Facebook and Instagram."
+    },
+    {
+      "id": "test-3",
+      "order": 3,
+      "published": true,
+      "name": "Tanvir Ahmed",
+      "role": "Founder & CEO, TechNova Software",
+      "rating": 5,
+      "text": "From custom enterprise software development to UI/UX design, Growth IT Solution delivered clean architecture, transparent milestone updates, and prompt 24/7 technical support."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "seed31",
+      "order": 8,
+      "published": true,
+      "q": "What services do you provide?",
+      "a": "We provide web development, software development, mobile apps, graphic design, digital marketing and corporate IT solutions."
+    },
+    {
+      "id": "seed32",
+      "order": 7,
+      "published": true,
+      "q": "How long does a project take?",
+      "a": "A typical business website takes 1-3 weeks. Larger software projects are planned in milestones and we give you a clear timeline before we start."
+    },
+    {
+      "id": "seed33",
+      "order": 6,
+      "published": true,
+      "q": "Can you help me with a domain and hosting?",
+      "a": "Yes. We can buy and configure the domain and hosting for you, or connect your existing ones."
+    },
+    {
+      "id": "seed34",
+      "order": 5,
+      "published": true,
+      "q": "Will I be able to edit the website myself?",
+      "a": "Yes. Every website comes with an easy admin panel where you can change text, images, prices, products and more without coding."
+    },
+    {
+      "id": "seed35",
+      "order": 4,
+      "published": true,
+      "q": "What if I do not like the design?",
+      "a": "Tell us what you want changed and we will revise it until it matches your needs. Revisions are part of the process."
+    },
+    {
+      "id": "seed36",
+      "order": 3,
+      "published": true,
+      "q": "Do you offer support after launch?",
+      "a": "Yes. Every package includes free support for a period, and we offer affordable maintenance plans after that."
+    },
+    {
+      "id": "seed37",
+      "order": 2,
+      "published": true,
+      "q": "How do I get a quote?",
+      "a": "Click \"Request a Quote\" or use the contact page. Tell us about your idea and we will reply within 24 hours."
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-1",
+      "order": 1,
+      "published": true,
+      "title": "5 Things Every Business Website Needs in 2026",
+      "slug": "business-website-essentials",
+      "date": "2026-11-12",
+      "author": "Growth IT Solution",
+      "tags": "Web, Growth",
+      "image": "/uploads/demos/demo-corporate.jpg",
+      "excerpt": "A good website is more than a nice design. Here are the five essentials that turn casual visitors into high-paying customers.",
+      "content": "A website is often the first impression a customer has of your business. These five things make the difference.\n\n## 1. Fast loading speed\nMost visitors leave if a page takes more than 2 seconds to load. Optimise images and use enterprise cloud hosting.\n\n## 2. Mobile-first responsive design\nMore than 70% of visits come from phones, so your site must feel fast, touch-friendly, and flawless on small screens.\n\n## 3. Clear call to action\nTell visitors exactly what to do next: call, WhatsApp, order or request an instant quote.\n\n## 4. Technical SEO Architecture\nClean semantic tags, schema structured data, and fast Core Web Vitals help people find you at the top of Google.\n\n## 5. Intuitive admin panel\nYou should be able to update content, services, and prices yourself without waiting for a developer."
+    },
+    {
+      "id": "post-2",
+      "order": 2,
+      "published": true,
+      "title": "How to Choose Between a Website and a Mobile App",
+      "slug": "website-or-mobile-app",
+      "date": "2026-11-05",
+      "author": "Growth IT Solution",
+      "tags": "Apps, Strategy",
+      "image": "/uploads/demos/demo-app-ecommerce.jpg",
+      "excerpt": "Not sure whether your business needs a responsive website, a mobile app, or both? This strategic guide helps you decide.",
+      "content": "Both websites and apps are valuable assets, but they solve different business needs.\n\n## Start with a website\nA website works on every device, is easy to find on search engines, and has lower development and maintenance costs. Most businesses should start here.\n\n## Add an app when\nYou need push notifications, offline functionality, camera or sensor access, or daily repeat usage—such as delivery, ride-sharing, booking, or e-learning platforms.\n\n## Need both?\nA hybrid or cross-platform Flutter/React Native app sharing a unified backend with your web portal offers maximum efficiency."
+    },
+    {
+      "id": "post-3",
+      "order": 3,
+      "published": true,
+      "title": "Maximizing ROAS: The Modern Playbook for Social Video Ads",
+      "slug": "social-video-ads-roas-playbook",
+      "date": "2026-10-28",
+      "author": "Growth IT Solution",
+      "tags": "Marketing, ROI",
+      "image": "/uploads/demos/demo-marketing-roas.jpg",
+      "excerpt": "Discover how data-driven audience hooks, creative A/B testing, and conversion API tracking deliver 8x+ ROAS on Meta, YouTube, and TikTok.",
+      "content": "In 2026, standard boost campaigns are no longer enough to scale profitable sales. Here is the modern media buying playbook that top brands rely on.\n\n## 1. The 3-Second Hook Rule\nViewers decide whether to stay within the first 3 seconds. Front-load your core value proposition and problem statement immediately.\n\n## 2. Platform-Native Formats\nReels and TikTok demand 9:16 vertical storytelling, while YouTube In-Stream benefits from cinematic 16:9 narrative arcs.\n\n## 3. Server-Side Conversion API\nWith privacy updates and cookie depreciation, browser-only tracking loses up to 40% of conversion data. Server-side Meta and Google tracking recovers accurate attribution.\n\n## 4. Rapid Creative Testing\nTest multiple hooks against the same core offer. Double down budget on the clear winner to scale ROAS safely."
+    }
+  ],
+  "media": [
+    {
+      "id": "media-news-1",
+      "order": 1,
+      "published": true,
+      "type": "newsroom",
+      "title": "Growth IT Solution Expands Global Operations with Next-Gen Cloud Engineering Hub",
+      "date": "2026-11-10",
+      "image": "/uploads/demos/demo-corp-infra.jpg",
+      "url": "https://growthitsolution.com/blog",
+      "description": "Growth IT Solution officially inaugurated its enterprise cloud operations center, delivering 24/7 managed infrastructure, cybersecurity incident defense, and high-performance server clusters for global clients."
+    },
+    {
+      "id": "media-news-2",
+      "order": 2,
+      "published": true,
+      "type": "newsroom",
+      "title": "Milestone: Empowering 250+ High-Growth E-Commerce Brands Worldwide",
+      "date": "2026-10-24",
+      "image": "/uploads/demos/demo-marketing-roas.jpg",
+      "url": "https://growthitsolution.com/portfolio",
+      "description": "Celebrating over 250 successful digital store launches and multi-million dollar performance ad campaigns across Southeast Asia, North America, and Europe with record-breaking client ROI."
+    },
+    {
+      "id": "media-news-3",
+      "order": 3,
+      "published": true,
+      "type": "newsroom",
+      "title": "Growth IT Solution Unveils Exclusive 4K TVC & Celebrity Ambassador Studio",
+      "date": "2026-10-05",
+      "image": "/uploads/demos/demo-celeb-tvc.jpg",
+      "url": "https://growthitsolution.com/celebrity-model-ad",
+      "description": "Partnering with top commercial actors, fashion models, and mega-influencers to offer cinema-grade promotional TVCs, outdoor billboard campaigns, and high-conversion social ad productions."
+    },
+    {
+      "id": "media-photo-1",
+      "order": 1,
+      "published": true,
+      "type": "photo-gallery",
+      "title": "Annual Tech Innovation Summit & Engineering Meetup",
+      "date": "2026-11-02",
+      "image": "/uploads/demos/demo-corp-portal.jpg",
+      "url": "",
+      "description": "Our development and strategy teams gathered to share breakthrough UI/UX architectures."
+    },
+    {
+      "id": "media-photo-2",
+      "order": 2,
+      "published": true,
+      "type": "photo-gallery",
+      "title": "Cinema Commercial Production On-Set Shoot",
+      "date": "2026-10-18",
+      "image": "/uploads/demos/demo-celeb-cosmetics.jpg",
+      "url": "",
+      "description": "Behind the scenes of our 4K video shoot featuring leading commercial models."
+    },
+    {
+      "id": "media-photo-3",
+      "order": 3,
+      "published": true,
+      "type": "photo-gallery",
+      "title": "Creative Brand Identity Studio Workshop",
+      "date": "2026-09-28",
+      "image": "/uploads/demos/demo-brand-identity.jpg",
+      "url": "",
+      "description": "Brainstorming and prototyping typography and packaging kits for premier enterprise clients."
+    },
+    {
+      "id": "media-vid-1",
+      "order": 1,
+      "published": true,
+      "type": "video-gallery",
+      "title": "Growth IT Solution: Driving Business Digital Transformation",
+      "date": "2026-11-05",
+      "image": "/uploads/demos/demo-video-meta.jpg",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "description": "A cinematic look into our engineering process, software scalability, and client results."
+    },
+    {
+      "id": "media-vid-2",
+      "order": 2,
+      "published": true,
+      "type": "video-gallery",
+      "title": "High-ROAS Digital Marketing & Ad Scaling Masterclass",
+      "date": "2026-10-20",
+      "image": "/uploads/demos/demo-video-youtube.jpg",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "description": "Proven strategies for scaling Meta, YouTube, and TikTok video ad campaigns profitably."
+    },
+    {
+      "id": "media-vid-3",
+      "order": 3,
+      "published": true,
+      "type": "video-gallery",
+      "title": "Behind The Scenes: Luxury Brand 4K Commercial Shoot",
+      "date": "2026-09-30",
+      "image": "/uploads/demos/demo-celeb-tech.jpg",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "description": "Exclusive backstage access to our cinema studio setup, lighting rigs, and director cuts."
+    },
+    {
+      "id": "media-event-1",
+      "order": 1,
+      "published": true,
+      "type": "events",
+      "title": "Global E-Commerce & Retail Tech Expo 2026",
+      "date": "2026-11-25",
+      "image": "/uploads/demos/demo-ecommerce.jpg",
+      "url": "https://growthitsolution.com/portfolio",
+      "description": "Join our leadership and enterprise engineers as we keynote on scalable headless commerce."
+    },
+    {
+      "id": "media-event-2",
+      "order": 2,
+      "published": true,
+      "type": "events",
+      "title": "Google & Meta Policy Compliance Workshop for Marketers",
+      "date": "2026-12-05",
+      "image": "/uploads/demos/demo-marketing-seo.jpg",
+      "url": "https://growthitsolution.com/google-ads-recovery",
+      "description": "Executive workshop on avoiding account suspensions, complying with trust policies, and scaling ad accounts."
+    },
+    {
+      "id": "media-event-3",
+      "order": 3,
+      "published": true,
+      "type": "events",
+      "title": "Annual Client Gala & Digital Innovation Awards",
+      "date": "2026-12-20",
+      "image": "/uploads/demos/demo-corporate.jpg",
+      "url": "https://growthitsolution.com/clients",
+      "description": "Honoring our enterprise clients and high-growth partners in a grand celebration of excellence."
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-1",
+      "order": 1,
+      "published": true,
+      "title": "Senior Full-Stack Engineer",
+      "department": "Engineering",
+      "experience": "3+ Years Exp",
+      "jobType": "Full-time · Hybrid",
+      "location": "Dhanmondi, Dhaka",
+      "salary": "৳ 70,000 – ৳ 120,000 / mo",
+      "tags": "Node.js, React, PostgreSQL, Docker, AWS",
+      "description": "Lead backend API development and scalable microservices. Build modern full-stack architectures for high-traffic enterprise platforms and SaaS products.",
+      "applyEmail": "career@growthitsolution.com"
+    },
+    {
+      "id": "job-2",
+      "order": 2,
+      "published": true,
+      "title": "Performance Marketing & Media Buyer",
+      "department": "Marketing",
+      "experience": "2+ Years Exp",
+      "jobType": "Full-time · On-site",
+      "location": "Dhanmondi, Dhaka",
+      "salary": "৳ 45,000 – ৳ 85,000 / mo + Commission",
+      "tags": "Meta Ads, Google Ads, TikTok Ads, CAPI, ROAS Scaling",
+      "description": "Manage high-budget client campaigns on Meta, Google and TikTok. Optimize funnel conversions, lead generation, and ROAS with data-driven analytics.",
+      "applyEmail": "career@growthitsolution.com"
+    },
+    {
+      "id": "job-3",
+      "order": 3,
+      "published": true,
+      "title": "Lead UI/UX & Product Designer",
+      "department": "Creative Studio",
+      "experience": "2+ Years Exp",
+      "jobType": "Full-time · On-site",
+      "location": "Dhanmondi, Dhaka",
+      "salary": "৳ 50,000 – ৳ 90,000 / mo",
+      "tags": "Figma, Design Systems, Wireframing, 3D Assets, Prototyping",
+      "description": "Create intuitive UI architectures, design systems, and responsive user flows for enterprise clients and digital consumer applications.",
+      "applyEmail": "career@growthitsolution.com"
+    }
+  ],
+  "leads": [
+    {
+      "id": "9140cdf185",
+      "createdAt": "2026-11-08T04:50:06.071Z",
+      "status": "contacted",
+      "type": "quote",
+      "name": "Jane Doe",
+      "phone": "01711111111",
+      "email": "jane@example.com",
+      "service": "Web Development",
+      "message": "I want a modern business website"
+    }
+  ],
+  "admin": {
+    "username": "admin",
+    "hash": "$2b$10$RAls6jVNK5oIRAHXlyfxAeqeyltFuMsUcKcJuvQhe26d6cwehBGtG",
+    "secret": "19519f0ff51129847d6a81f7b27ffc602a56edbb203d3a9e4aa3d450a1a1a17c",
+    "mustChange": true
+  },
+  "celebrities": [
+    {
+      "id": "celeb1",
+      "order": 1,
+      "published": true,
+      "name": "Samiha Akter (Riana)",
+      "role": "Top Fashion & Commercial Model",
+      "budget": "৳35,000",
+      "image": "/uploads/celebrity-1.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "followers": "850K+ Followers",
+      "bio": "Specializes in high-fashion apparel, luxury cosmetic brand endorsements, and dynamic digital commercial shoots."
+    },
+    {
+      "id": "celeb2",
+      "order": 2,
+      "published": true,
+      "name": "Tanvir Hossen",
+      "role": "Viral Digital Influencer & Actor",
+      "budget": "৳25,000",
+      "image": "/uploads/celebrity-2.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "followers": "1.4M+ Followers",
+      "bio": "Engaging youth icon with millions of views across Facebook and TikTok, perfect for tech gadgets, food, and e-commerce campaigns."
+    },
+    {
+      "id": "celeb3",
+      "order": 3,
+      "published": true,
+      "name": "Kazi Asaduzzaman",
+      "role": "Senior Drama Actor & Brand Ambassador",
+      "budget": "৳60,000",
+      "image": "/uploads/celebrity-3.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "followers": "Trusted National Icon",
+      "bio": "Over 20 years in television drama and cinema. Best suited for corporate trust, financial institutions, real estate, and healthcare brands."
+    },
+    {
+      "id": "celeb4",
+      "order": 4,
+      "published": true,
+      "name": "Mehnaz Kabir",
+      "role": "Prime TV Actress & Event Showstopper",
+      "budget": "৳45,000",
+      "image": "/uploads/celebrity-4.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "followers": "2.1M+ Reach",
+      "bio": "Nationally renowned television actress and presenter. Delivers high credibility and mass appeal for brand launch TVCs and social commercials."
+    },
+    {
+      "id": "9e6dc09206",
+      "createdAt": "2026-11-09T10:28:32.658Z",
+      "published": true,
+      "name": "shanto rohoman",
+      "role": "Viral Digital Influencer & Actor",
+      "budget": "21,000",
+      "image": "/uploads/1794220058299-122a0f56.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=_kLL3DBeLUM",
+      "followers": "2.1m",
+      "bio": "",
+      "order": 5
+    }
+  ]
+}

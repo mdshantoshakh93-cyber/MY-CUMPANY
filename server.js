@@ -229,7 +229,7 @@ app.delete('/api/admin/leads/:id', auth, (req, res) => {
 
 /* ---------------- uploads ---------------- */
 const UP = path.join(__dirname, 'public', 'uploads');
-fs.mkdirSync(UP, { recursive: true });
+try { fs.mkdirSync(UP, { recursive: true }); } catch (e) {}
 const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'application/pdf': '.pdf' };
 const upload = multer({
   storage: multer.diskStorage({
@@ -335,8 +335,12 @@ app.use((req, res) => { const out = R.notFound(db()); res.status(404).send(out.h
 
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Server error' }); });
 
-app.listen(PORT, () => {
-  console.log(`\n  Growth IT Solution is running`);
-  console.log(`  Website : http://localhost:${PORT}`);
-  console.log(`  Admin   : http://localhost:${PORT}/admin\n`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n  Growth IT Solution is running`);
+    console.log(`  Website : http://localhost:${PORT}`);
+    console.log(`  Admin   : http://localhost:${PORT}/admin\n`);
+  });
+}
+
+module.exports = app;
