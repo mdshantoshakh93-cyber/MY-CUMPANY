@@ -309,7 +309,7 @@ app.get('/services/:slug', page(R.serviceDetail));
 app.get('/portfolio', page(R.portfolioPage));
 app.get('/case-studies', page(R.caseStudiesPage));
 app.get('/clients', page(R.clientsPage));
-app.get('/pricing', page(R.pricingPage));
+app.get('/pricing', (req, res) => res.redirect(301, '/contact'));
 app.get('/about', page(R.aboutPage));
 app.get('/career', page(R.careerPage));
 app.get('/blog', page(R.blogPage));

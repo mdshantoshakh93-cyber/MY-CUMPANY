@@ -85,7 +85,7 @@ window.SCHEMA = {
 window.MENU = [
   ['dashboard', 'Dashboard', '⌂'], ['leads', 'Leads / Messages', '✉'],
   ['_', 'Website content'],
-  ['settings'], ['hero'], ['about'], ['celebrities', 'Celebrity Models', '🌟'], ['team', 'Team Members', '👥'], ['stats'], ['services'], ['features'], ['portfolio'], ['caseStudies'], ['clients'], ['pricing'], ['testimonials'], ['faqs'],
+  ['settings'], ['hero'], ['about'], ['celebrities', 'Celebrity Models', '🌟'], ['team', 'Team Members', '👥'], ['stats'], ['services'], ['features'], ['portfolio'], ['caseStudies'], ['clients'], ['testimonials'], ['faqs'],
   ['_', 'Blog & Media'], ['posts'], ['media'], ['jobs'], ['terms'],
   ['_', 'Account'], ['account', 'Password & Login', '🔒']
 ];
