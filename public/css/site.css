@@ -925,93 +925,110 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 /* Mobile Professional 2-Column Services Grid (compact, no excessive scrolling) */
 @media (max-width:768px){
   .grid.g3.services-grid,
-  .services-grid{
+  .services-grid,
+  .grid:has(>.service),
+  .sec .grid:has(.service){
     display:grid!important;
     grid-template-columns:repeat(2,1fr)!important;
-    gap:12px!important;
+    gap:10px!important;
     align-items:stretch!important;
   }
-  .services-grid .service{
-    padding:16px 14px 14px!important;
-    border-radius:18px!important;
+  .services-grid .service,
+  .grid:has(>.service) .service,
+  .sec .grid:has(.service) .service{
+    padding:12px 10px 10px!important;
+    border-radius:16px!important;
     display:flex!important;
     flex-direction:column!important;
     min-height:100%!important;
-    box-shadow:0 12px 28px -10px rgba(0,0,0,.85),0 0 16px rgba(0,0,0,.4)!important;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.4)!important;
     background:linear-gradient(165deg,rgba(16,24,48,.88) 0%,rgba(8,13,28,.96) 100%)!important;
     border:1px solid rgba(255,255,255,.12)!important;
   }
-  .services-grid .service .num{
-    font-size:1.85rem!important;
+  .services-grid .service .num,
+  .grid:has(>.service) .service .num{
+    font-size:1.65rem!important;
     line-height:1!important;
-    margin-bottom:8px!important;
+    margin-bottom:6px!important;
     letter-spacing:-.02em!important;
   }
-  .services-grid .service .num::after{
-    width:7px!important;
-    height:7px!important;
-    margin-left:8px!important;
+  .services-grid .service .num::after,
+  .grid:has(>.service) .service .num::after{
+    width:6px!important;
+    height:6px!important;
+    margin-left:6px!important;
   }
-  .services-grid .service h3{
-    font-size:1.02rem!important;
+  .services-grid .service h3,
+  .grid:has(>.service) .service h3{
+    font-size:.95rem!important;
     font-weight:800!important;
-    line-height:1.24!important;
-    margin:0 0 6px!important;
+    line-height:1.22!important;
+    margin:0 0 4px!important;
     display:-webkit-box!important;
     -webkit-line-clamp:2!important;
     -webkit-box-orient:vertical!important;
     overflow:hidden!important;
-    min-height:2.5em!important;
+    min-height:2.45em!important;
   }
-  .services-grid .service p{
-    font-size:.78rem!important;
-    line-height:1.42!important;
+  .services-grid .service p,
+  .grid:has(>.service) .service p{
+    font-size:.74rem!important;
+    line-height:1.35!important;
     color:#9fb0dc!important;
-    margin:0 0 12px!important;
+    margin:0 0 8px!important;
     display:-webkit-box!important;
     -webkit-line-clamp:2!important;
     -webkit-box-orient:vertical!important;
     overflow:hidden!important;
     flex:1!important;
   }
-  .services-grid .service .more{
-    font-size:.74rem!important;
+  .services-grid .service .more,
+  .grid:has(>.service) .service .more{
+    font-size:.70rem!important;
     font-weight:700!important;
-    padding:5px 12px!important;
+    padding:4px 10px!important;
     border-radius:99px!important;
     margin-top:auto!important;
     gap:4px!important;
     align-self:flex-start!important;
   }
-  .services-grid .service .more b{
-    font-size:.85rem!important;
+  .services-grid .service .more b,
+  .grid:has(>.service) .service .more b{
+    font-size:.82rem!important;
   }
 }
 
 @media (max-width:400px){
   .grid.g3.services-grid,
-  .services-grid{
+  .services-grid,
+  .grid:has(>.service),
+  .sec .grid:has(.service){
     gap:8px!important;
   }
-  .services-grid .service{
-    padding:12px 10px 10px!important;
+  .services-grid .service,
+  .grid:has(>.service) .service{
+    padding:10px 8px 8px!important;
     border-radius:14px!important;
   }
-  .services-grid .service .num{
-    font-size:1.6rem!important;
-    margin-bottom:6px!important;
+  .services-grid .service .num,
+  .grid:has(>.service) .service .num{
+    font-size:1.45rem!important;
+    margin-bottom:4px!important;
   }
-  .services-grid .service h3{
-    font-size:.92rem!important;
+  .services-grid .service h3,
+  .grid:has(>.service) .service h3{
+    font-size:.88rem!important;
     min-height:2.4em!important;
   }
-  .services-grid .service p{
-    font-size:.72rem!important;
-    line-height:1.35!important;
+  .services-grid .service p,
+  .grid:has(>.service) .service p{
+    font-size:.70rem!important;
+    line-height:1.30!important;
   }
-  .services-grid .service .more{
-    font-size:.68rem!important;
-    padding:4px 8px!important;
+  .services-grid .service .more,
+  .grid:has(>.service) .service .more{
+    font-size:.65rem!important;
+    padding:3px 8px!important;
   }
 }
 @media (prefers-reduced-motion:reduce){

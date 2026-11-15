@@ -289,7 +289,15 @@ app.post('/api/lead', (req, res) => {
 
 /* ---------------- static + public pages ---------------- */
 app.use('/admin', express.static(path.join(__dirname, 'public', 'admin'), { index: 'index.html' }));
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', index: false }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: 0,
+  index: false,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.css') || filePath.endsWith('.js') || filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    }
+  }
+}));
 
 app.get('/favicon.ico', (req, res) => {
   const s = db().settings || {};
