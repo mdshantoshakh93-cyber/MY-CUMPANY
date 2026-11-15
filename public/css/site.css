@@ -1569,6 +1569,147 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   }
 }
 
+/* Google Ads Violation Diagnostic Cards */
+.gads-vcard{
+  display:flex!important;
+  flex-direction:column!important;
+  position:relative!important;
+  border-radius:18px!important;
+  padding:22px 20px!important;
+  background:rgba(14,23,52,.5)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.35)!important;
+  backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+}
+.gads-vcard-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+.gads-vcard-icon{
+  width:44px;
+  height:44px;
+  min-width:44px;
+  border-radius:12px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.55rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+.gads-vcard-code{
+  display:inline-flex;
+  align-items:center;
+  background:rgba(234,30,36,.14);
+  color:#ff6b6b;
+  border:1px solid rgba(234,30,36,.32);
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  padding:4px 10px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+.gads-vcard-title{
+  color:#fff!important;
+  font-size:1.05rem!important;
+  font-weight:800!important;
+  line-height:1.32!important;
+  margin:0 0 10px!important;
+}
+.gads-vcard-desc{
+  color:#9fb0dc!important;
+  font-size:.83rem!important;
+  line-height:1.45!important;
+  margin:0 0 16px!important;
+}
+.gads-vcard-fix{
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.gads-vcard-fix-lbl{
+  font-size:.75rem;
+  color:#fff;
+  display:block;
+  margin-bottom:4px;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.gads-vcard-fix-txt{
+  font-size:.77rem;
+  color:#cbd5e1;
+  line-height:1.38;
+  display:block;
+}
+
+@media (max-width:768px){
+  .gads-vcard{
+    padding:12px 10px 10px!important;
+    border-radius:14px!important;
+  }
+  .gads-vcard-top{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:8px!important;
+    margin-bottom:10px!important;
+  }
+  .gads-vcard-icon{
+    width:34px!important;
+    height:34px!important;
+    min-width:34px!important;
+    border-radius:8px!important;
+    font-size:1.25rem!important;
+  }
+  .gads-vcard-code{
+    font-size:.62rem!important;
+    padding:2px 7px!important;
+    line-height:1.2!important;
+    border-radius:6px!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    white-space:nowrap!important;
+    display:inline-block!important;
+  }
+  .gads-vcard-title{
+    font-size:.84rem!important;
+    line-height:1.25!important;
+    margin:0 0 6px!important;
+    min-height:auto!important;
+  }
+  .gads-vcard-desc{
+    font-size:.70rem!important;
+    line-height:1.32!important;
+    margin:0 0 10px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:3!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+  }
+  .gads-vcard-fix{
+    padding-top:8px!important;
+  }
+  .gads-vcard-fix-lbl{
+    font-size:.68rem!important;
+    margin-bottom:2px!important;
+  }
+  .gads-vcard-fix-txt{
+    font-size:.68rem!important;
+    line-height:1.28!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:4!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal,.js .celeb-card{opacity:1!important;transform:none!important;filter:none!important}
