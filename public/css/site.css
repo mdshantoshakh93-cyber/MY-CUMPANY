@@ -1710,6 +1710,62 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   }
 }
 
+/* Hero Banner with Custom Background Image */
+.page-hero.with-hero-img{
+  position:relative;
+  overflow:hidden;
+  background-color:#050819;
+  background-image:
+    linear-gradient(90deg, rgba(5,8,25,.97) 0%, rgba(5,8,25,.90) 30%, rgba(5,8,25,.55) 55%, rgba(5,8,25,.18) 80%, rgba(5,8,25,.08) 100%),
+    radial-gradient(circle at 80% 50%, rgba(234,30,36,.14), transparent 60%),
+    var(--page-hero-img);
+  background-position:right center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  min-height:280px;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.page-hero.with-hero-img .container{
+  position:relative;
+  z-index:2;
+  width:100%;
+}
+.page-hero.with-hero-img h1{
+  font-size:clamp(2rem, 4.2vw, 3.2rem);
+  font-weight:900;
+  letter-spacing:-.02em;
+  margin:0 0 10px;
+  color:#fff;
+  text-shadow:0 2px 20px rgba(0,0,0,.85);
+}
+.page-hero.with-hero-img p{
+  max-width:560px;
+  font-size:1.06rem;
+  line-height:1.55;
+  color:#c3cde6;
+  text-shadow:0 1px 12px rgba(0,0,0,.85);
+}
+.page-hero.with-hero-img .crumbs{
+  text-shadow:0 1px 8px rgba(0,0,0,.85);
+}
+
+@media (max-width:768px){
+  .page-hero.with-hero-img{
+    min-height:240px;
+    background-image:
+      linear-gradient(180deg, rgba(5,8,25,.92) 0%, rgba(5,8,25,.82) 55%, rgba(5,8,25,.75) 100%),
+      var(--page-hero-img);
+    background-position:center 30%;
+    background-size:cover;
+    padding:50px 0 40px;
+  }
+  .page-hero.with-hero-img p{
+    font-size:.95rem;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal,.js .celeb-card{opacity:1!important;transform:none!important;filter:none!important}
