@@ -33,6 +33,7 @@ window.SCHEMA = {
     PUB
   ] },
   team: { label: 'Team Members', icon: '👥', title: 'name', sub: 'role', image: 'image', help: 'Your company team members, their photos and the services they provide.', fields: [
+    F('department', 'Department / Category', 'text', { hint: 'e.g. MANAGEMENT, DEVELOPMENT' }),
     F('name', 'Member Name'),
     F('role', 'Role / Service they provide', 'text', { hint: 'e.g. Lead Software Architect, UI/UX Designer, Digital Marketing Expert' }),
     F('image', 'Member Photo', 'image'),

@@ -215,5 +215,20 @@
       });
       c.addEventListener('mouseleave', function () { c.style.transform = ''; });
     });
+
+    /* interactive 3D tilt on executive team cards */
+    $$('.team-card-3d').forEach(function (c) {
+      c.addEventListener('mouseenter', function () {
+        c.style.animationPlayState = 'paused';
+      });
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = 'translateY(-12px) perspective(1000px) rotateX(' + (-y * 10) + 'deg) rotateY(' + (x * 12) + 'deg) translateZ(22px)';
+      });
+      c.addEventListener('mouseleave', function () {
+        c.style.animationPlayState = 'running';
+        c.style.transform = '';
+      });
+    });
   }
 })();
