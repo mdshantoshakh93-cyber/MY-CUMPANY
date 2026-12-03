@@ -296,7 +296,7 @@ app.post('/api/admin/upload', auth, (req, res) => {
 });
 
 /* ---------------- public lead form ---------------- */
-app.post('/api/lead', (req, res) => {
+app.post('/api/lead', async (req, res) => {
   const b = req.body || {};
   if (b.website) return res.json({ ok: true }); // honeypot
   if (limited('lead:' + req.ip, 6, 10 * 60 * 1000)) return res.status(429).json({ error: 'Too many requests. Please try again later.' });
@@ -305,15 +305,18 @@ app.post('/api/lead', (req, res) => {
   const email = String(b.email || '').trim().slice(0, 120);
   if (!name || (!phone && !email)) return res.status(400).json({ error: 'Please enter your name and a phone number or email.' });
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
+
+  await store.sync();
   const newLead = {
     id: store.id(), createdAt: new Date().toISOString(), status: 'new',
-    type: ['quote', 'consultation', 'contact', 'review'].includes(b.type) ? b.type : 'contact',
+    type: ['quote', 'consultation', 'contact', 'message', 'review'].includes(b.type) ? b.type : 'contact',
     name, phone, email, service: String(b.service || '').slice(0, 100), message: String(b.message || '').slice(0, 3000)
   };
   db().leads.unshift(newLead);
   db().leads = db().leads.slice(0, 2000);
-  store.save().catch(() => {});
-  notifyNewLead(newLead);
+  await store.save();
+  try { await Promise.race([notifyNewLead(newLead), new Promise((r) => setTimeout(r, 2500))]); } catch (e) {}
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.json({ ok: true });
 });
 

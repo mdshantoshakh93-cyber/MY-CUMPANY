@@ -52,7 +52,7 @@
     app.innerHTML = '<div class="layout"><aside class="side' + (state.menuOpen ? ' open' : '') + '">' + sidebar() + '</aside><main class="main">' +
       '<div class="top"><div style="display:flex;gap:10px;align-items:center"><button class="btn sec menu-btn" type="button" data-menu>☰</button><h2>' + esc(title) + '</h2></div><div class="acts">' + (acts || '') + '</div></div>' +
       (state.me && state.me.mustChange ? '<div class="banner">Security: you are still using the default password. Go to <span data-go="account" style="text-decoration:underline;cursor:pointer;font-weight:800">"Password & Login"</span> and change it now.</div>' : '') +
-      (state.me && state.me.persistence === 'ephemeral' ? '<div class="banner" style="background:#fef3c7;border-color:#f59e0b;color:#78350f"><strong>Vercel Notice (Temporary Storage):</strong> Changes saved here stay in temporary memory only and will NOT update the Home page across Vercel servers until you connect <b>Upstash Redis</b> (Vercel Storage tab) or add <b>GITHUB_TOKEN</b> in Vercel Environment Variables &amp; Redeploy.</div>' : '') +
+      (state.me && state.me.persistence === 'ephemeral' ? '<div class="banner" style="background:#fef3c7;border-color:#f59e0b;color:#78350f"><strong>Vercel Notice (Temporary Storage):</strong> Changes &amp; message requests stay in temporary memory unless you connect <b>Upstash Redis</b> (Vercel Storage tab) or add <b>GITHUB_TOKEN</b> in Vercel Environment Variables &amp; Redeploy.</div>' : '') +
       content + '</main></div>';
   }
   document.addEventListener('click', function (e) {
@@ -60,7 +60,12 @@
     if (g) {
       var v = g.getAttribute('data-go'); state.menuOpen = false;
       if (v === 'logout') { api('POST', '/api/admin/logout').then(function () { state.me = null; renderLogin(); }); return; }
-      state.view = v; render(); window.scrollTo(0, 0); return;
+      state.view = v;
+      if (v === 'leads' || v === 'dashboard') {
+        load().then(function () { render(); window.scrollTo(0, 0); }).catch(function () { render(); });
+        return;
+      }
+      render(); window.scrollTo(0, 0); return;
     }
     if (e.target.closest('[data-menu]')) { state.menuOpen = !state.menuOpen; document.querySelector('.side').classList.toggle('open', state.menuOpen); }
   });
@@ -238,8 +243,12 @@
   }
   function leads() {
     var L = state.all.leads;
-    shell('Leads / Messages', '<button class="btn sec" type="button" id="csv">Export CSV</button>', L.length ? L.map(leadHtml).join('') : '<div class="empty">No leads yet. Quote, consultation and contact forms from your website appear here.</div>');
+    shell('Leads / Messages', '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="refresh-leads">↻ Refresh</button><button class="btn sec" type="button" id="csv">Export CSV</button></div>', L.length ? L.map(leadHtml).join('') : '<div class="empty">No leads yet. Quote, consultation and contact forms from your website appear here.</div>');
     bindLeads();
+    document.getElementById('refresh-leads').onclick = function () {
+      var b = this; b.disabled = true;
+      load().then(function () { render(); toast('Updated messages list'); }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+    };
     document.getElementById('csv').onclick = function () {
       var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
       var csv = ['Date,Type,Status,Name,Phone,Email,Service,Message'].concat(L.map(function (l) { return [l.createdAt, l.type, l.status, l.name, l.phone, l.email, l.service, l.message].map(q).join(','); })).join('\n');

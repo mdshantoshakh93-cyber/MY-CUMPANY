@@ -180,7 +180,27 @@
             msg.className = 'form-msg ok';
             msg.textContent = data.type === 'review'
               ? 'Thank you! Your verified review has been submitted for approval.'
-              : 'Thank you! We received your request and will contact you within 24 hours.';
+              : 'Thank you! We received your request and will contact you within 24 hours. ';
+            if (data.type !== 'review') {
+              var waBtn = d.querySelector('.float-btns a.wa');
+              if (waBtn && waBtn.href) {
+                var baseWa = waBtn.href.split('?')[0];
+                var waText = 'Hello Growth IT Solution! New ' + (data.type || 'project') + ' request:\n'
+                  + 'Name: ' + (data.name || '') + '\n'
+                  + (data.phone ? 'Phone: ' + data.phone + '\n' : '')
+                  + (data.email ? 'Email: ' + data.email + '\n' : '')
+                  + (data.service ? 'Service: ' + data.service + '\n' : '')
+                  + (data.message ? 'Details: ' + data.message : '');
+                var link = d.createElement('a');
+                link.href = baseWa + '?text=' + encodeURIComponent(waText);
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.textContent = 'Chat on WhatsApp Now →';
+                link.style.cssText = 'display:inline-block;margin-top:8px;padding:7px 14px;border-radius:99px;background:#16a34a;color:#fff;font-weight:700;font-size:.84rem;text-decoration:none;';
+                msg.appendChild(d.createElement('br'));
+                msg.appendChild(link);
+              }
+            }
             f.reset();
           }
           else { msg.className = 'form-msg err'; msg.textContent = res.j.error || 'Something went wrong. Please try again.'; }
