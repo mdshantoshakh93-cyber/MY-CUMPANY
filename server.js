@@ -318,7 +318,13 @@ app.post('/api/lead', (req, res) => {
 });
 
 /* ---------------- static + public pages ---------------- */
-app.use('/admin', express.static(path.join(__dirname, 'public', 'admin'), { index: 'index.html' }));
+app.use('/admin', express.static(path.join(__dirname, 'public', 'admin'), {
+  index: 'index.html',
+  maxAge: 0,
+  setHeaders: (res) => {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  }
+}));
 app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: 0,
   index: false,

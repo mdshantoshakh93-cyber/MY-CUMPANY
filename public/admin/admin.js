@@ -52,7 +52,7 @@
     app.innerHTML = '<div class="layout"><aside class="side' + (state.menuOpen ? ' open' : '') + '">' + sidebar() + '</aside><main class="main">' +
       '<div class="top"><div style="display:flex;gap:10px;align-items:center"><button class="btn sec menu-btn" type="button" data-menu>☰</button><h2>' + esc(title) + '</h2></div><div class="acts">' + (acts || '') + '</div></div>' +
       (state.me && state.me.mustChange ? '<div class="banner">Security: you are still using the default password. Go to "Password & Login" and change it now.</div>' : '') +
-      (state.me && state.me.persistence === 'ephemeral' ? '<div class="banner">Vercel Temporary Storage Mode: To make edits in /admin update Home & Portfolio permanently across all Vercel servers, add <b>KV_REST_API_URL</b> + <b>KV_REST_API_TOKEN</b> (Upstash Redis) or <b>GITHUB_TOKEN</b> in Vercel Project Environment Variables.</div>' : '') +
+      (state.me && state.me.persistence === 'ephemeral' ? '<div class="banner" style="background:#fef3c7;border-color:#f59e0b;color:#78350f"><strong>Vercel Notice (Temporary Storage):</strong> Changes saved here stay in temporary memory only and will NOT update the Home page across Vercel servers until you connect <b>Upstash Redis</b> (Vercel Storage tab) or add <b>GITHUB_TOKEN</b> in Vercel Environment Variables &amp; Redeploy.</div>' : '') +
       content + '</main></div>';
   }
   document.addEventListener('click', function (e) {
@@ -139,9 +139,16 @@
     shell(sc.label, '<button class="btn" type="button" id="save">Save changes</button>',
       (sc.help ? '<p class="help">' + esc(sc.help) + '</p>' : '') + '<div class="card" id="fm">' + formHtml(sc.fields, state.all[key]) + '</div>');
     var fm = document.getElementById('fm'); bindFields(fm);
+    function savedToast() {
+      if (state.me && state.me.persistence === 'ephemeral') {
+        toast('Saved to temp server only! Add Upstash Redis or GITHUB_TOKEN in Vercel so Homepage updates.', true);
+      } else {
+        toast('Saved. Changes are live.');
+      }
+    }
     document.getElementById('save').onclick = function () {
       this.disabled = true; var b = this;
-      api('PUT', '/api/admin/s/' + key, readForm(fm, sc.fields)).then(function (r) { state.all[key] = r; toast('Saved. Changes are live.'); }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+      api('PUT', '/api/admin/s/' + key, readForm(fm, sc.fields)).then(function (r) { state.all[key] = r; savedToast(); }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
     };
   }
 
@@ -202,7 +209,14 @@
       var b = this; b.disabled = true;
       var body = readForm(ef, sc.fields);
       (item ? api('PUT', '/api/admin/c/' + key + '/' + id, body) : api('POST', '/api/admin/c/' + key, body))
-        .then(function () { return load(); }).then(function () { close(); render(); toast('Saved. Changes are live.'); })
+        .then(function () { return load(); }).then(function () {
+          close(); render();
+          if (state.me && state.me.persistence === 'ephemeral') {
+            toast('Saved to temp server only! Connect Upstash Redis or GITHUB_TOKEN in Vercel to sync Homepage.', true);
+          } else {
+            toast('Saved. Changes are live.');
+          }
+        })
         .catch(function (e) { toast(e.message, true); b.disabled = false; });
     };
   }
