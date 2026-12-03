@@ -1182,7 +1182,7 @@
       "published": true,
       "name": "Samiha Akter (Riana)",
       "role": "Top Fashion & Commercial Model",
-      "budget": "৳30,000",
+      "budget": "৳10,000",
       "image": "/uploads/celebrity-1.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "850K+ Followers",
@@ -1210,13 +1210,13 @@
       "published": true,
       "name": "Kazi Asaduzzaman",
       "role": "Senior Drama Actor & Brand Ambassador",
-      "budget": "",
+      "budget": "৳80,000",
       "image": "/uploads/celebrity-3.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "Trusted National Icon",
       "bio": "Over 20 years in television drama and cinema. Best suited for corporate trust, financial institutions, real estate, and healthcare brands.",
-      "originalBudget": "৳80,000",
-      "discountBadge": "25% OFF"
+      "originalBudget": "৳50,000",
+      "discountBadge": ""
     },
     {
       "id": "celeb4",

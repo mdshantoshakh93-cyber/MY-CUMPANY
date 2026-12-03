@@ -234,10 +234,23 @@
     var sc = S[key];
     var item = id ? state.all[key].find(function (x) { return x.id === id; }) : null;
     var bg = document.createElement('div'); bg.className = 'drawer-bg';
+    var extraBtn = key === 'celebrities' ? '<button class="btn sec" type="button" id="eco" title="Remove discount badge & regular strike-through price">No Offer (Clear Discount)</button>' : '';
     bg.innerHTML = '<div class="drawer"><h3>' + (item ? 'Edit' : 'Add') + ' · ' + esc(sc.label) + '</h3><div id="ef">' + formHtml(sc.fields, item) + '</div>' +
-      '<div class="bar"><button class="btn" type="button" id="es">Save</button><button class="btn sec" type="button" id="ec">Cancel</button></div></div>';
+      '<div class="bar"><button class="btn" type="button" id="es">Save</button>' + extraBtn + '<button class="btn sec" type="button" id="ec">Cancel</button></div></div>';
     document.body.appendChild(bg);
     var ef = bg.querySelector('#ef'); bindFields(ef);
+    var eco = bg.querySelector('#eco');
+    if (eco) {
+      eco.onclick = function () {
+        var bIn = ef.querySelector('[name="budget"]');
+        var oIn = ef.querySelector('[name="originalBudget"]');
+        var dIn = ef.querySelector('[name="discountBadge"]');
+        if (bIn && !bIn.value.trim() && oIn && oIn.value.trim()) bIn.value = oIn.value.trim();
+        if (oIn) oIn.value = '';
+        if (dIn) dIn.value = '';
+        toast('Discount cleared — click Save to update website.');
+      };
+    }
     function close() { bg.remove(); }
     bg.onclick = function (e) { if (e.target === bg) close(); };
     bg.querySelector('#ec').onclick = close;

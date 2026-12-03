@@ -27,9 +27,9 @@ window.SCHEMA = {
   ] },
   celebrities: { label: 'Celebrity Models', icon: '🌟', title: 'name', sub: 'budget', image: 'image', help: 'Celebrities, models and influencers available for promotional video ads and photoshoot campaigns.', fields: [
     F('name', 'Celebrity Name'),
-    F('budget', 'Current / Discounted Price', 'text', { hint: 'e.g. ৳35,000 or $350 (Offer price shown boldly)' }),
-    F('originalBudget', 'Regular Price Before Discount (Optional)', 'text', { hint: 'e.g. ৳50,000 — crossed out automatically to show discount' }),
-    F('discountBadge', 'Discount Badge Text (Optional)', 'text', { hint: 'e.g. 30% OFF, HOT DEAL, SPECIAL OFFER' }),
+    F('budget', 'Offer / Current Price', 'text', { hint: 'e.g. ৳30,000 — Price shown boldly on website (what client pays right now)' }),
+    F('originalBudget', 'Regular Price Before Discount (Leave blank = No Offer)', 'text', { hint: 'e.g. ৳50,000 — Crossed out only when different from Current Price' }),
+    F('discountBadge', 'Discount Badge / % (Leave blank = No Badge)', 'text', { hint: 'e.g. 10% OFF or SPECIAL OFFER — Clear this to hide the offer badge' }),
     F('image', 'Celebrity Photo', 'image'),
     F('videoUrl', 'Demo Video (Upload HD Video or Paste Link)', 'video', { hint: 'Upload an HD MP4/WebM/MOV video directly or paste a YouTube / MP4 link' }),
     PUB

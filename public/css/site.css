@@ -859,10 +859,12 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   border-color:rgba(234,30,36,.65)!important;
 }
 
+.celeb-badge-bar{display:flex;align-items:center;justify-content:flex-start;height:52px;min-height:52px;padding:12px 16px 10px;box-sizing:border-box;position:relative;z-index:3}
+.celeb-grid:not(:has(.celeb-discount-badge)) .celeb-badge-bar.is-empty{display:none}
 .celeb-img-box{position:relative;width:100%;height:320px;min-height:320px;max-height:320px;overflow:hidden;background:#0d1530;display:block}
 .celeb-img-box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .65s cubic-bezier(.16,1,.3,1)}
 .celeb-card:hover .celeb-img-box img{transform:scale(1.08)}
-.celeb-discount-badge{position:absolute;top:14px;right:14px;z-index:3;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#ea1e24 0%,#ff4d4f 100%);color:#fff;font-size:.74rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 6px 18px rgba(234,30,36,.45);border:1px solid rgba(255,255,255,.22)}
+.celeb-discount-badge{position:static;display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#ea1e24 0%,#ff4d4f 100%);color:#fff;font-size:.74rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 4px 14px rgba(234,30,36,.42);border:1px solid rgba(255,255,255,.22)}
 .celeb-content{padding:20px 18px 22px;display:flex;flex-direction:column;flex:1;text-align:center;background:transparent;position:relative;z-index:2}
 .celeb-title{font-size:1.16rem;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.01em;min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.26}
 .celeb-price-wrap{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
@@ -1196,11 +1198,16 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
     overflow:hidden!important;
     color:#fff!important;
   }
+  .celeb-grid .celeb-badge-bar,
+  .grid:has(>.celeb-card) .celeb-badge-bar{
+    height:38px!important;
+    min-height:38px!important;
+    padding:8px 8px 6px!important;
+  }
   .celeb-grid .celeb-discount-badge,
   .grid:has(>.celeb-card) .celeb-discount-badge{
-    top:8px!important;
-    right:8px!important;
-    padding:4px 8px!important;
+    position:static!important;
+    padding:3px 9px!important;
     font-size:.62rem!important;
   }
   .celeb-grid .celeb-price-wrap,
