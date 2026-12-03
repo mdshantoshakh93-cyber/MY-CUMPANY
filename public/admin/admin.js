@@ -52,6 +52,7 @@
     app.innerHTML = '<div class="layout"><aside class="side' + (state.menuOpen ? ' open' : '') + '">' + sidebar() + '</aside><main class="main">' +
       '<div class="top"><div style="display:flex;gap:10px;align-items:center"><button class="btn sec menu-btn" type="button" data-menu>☰</button><h2>' + esc(title) + '</h2></div><div class="acts">' + (acts || '') + '</div></div>' +
       (state.me && state.me.mustChange ? '<div class="banner">Security: you are still using the default password. Go to "Password & Login" and change it now.</div>' : '') +
+      (state.me && state.me.persistence === 'ephemeral' ? '<div class="banner">Vercel Temporary Storage Mode: To make edits in /admin update Home & Portfolio permanently across all Vercel servers, add <b>KV_REST_API_URL</b> + <b>KV_REST_API_TOKEN</b> (Upstash Redis) or <b>GITHUB_TOKEN</b> in Vercel Project Environment Variables.</div>' : '') +
       content + '</main></div>';
   }
   document.addEventListener('click', function (e) {

@@ -93,16 +93,19 @@ function getCookie(req, name) {
   const m = (req.headers.cookie || '').split(';').map((s) => s.trim()).find((s) => s.startsWith(name + '='));
   return m ? decodeURIComponent(m.slice(name.length + 1)) : null;
 }
-function auth(req, res, next) {
+async function auth(req, res, next) {
   try {
+    await store.sync();
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const p = jwt.verify(getCookie(req, 'gits_token') || '', db().admin.secret);
     if (p.u !== db().admin.username) throw new Error('bad user');
     return next();
   } catch (e) { return res.status(401).json({ error: 'Not logged in' }); }
 }
 
-app.post('/api/admin/login', (req, res) => {
+app.post('/api/admin/login', async (req, res) => {
   if (limited('login:' + req.ip, 10, 15 * 60 * 1000)) return res.status(429).json({ error: 'Too many attempts. Try again in 15 minutes.' });
+  await store.sync();
   const { username, password } = req.body || {};
   const a = db().admin;
   if (username !== a.username || !bcrypt.compareSync(String(password || ''), a.hash)) return res.status(401).json({ error: 'Wrong username or password' });
@@ -111,8 +114,8 @@ app.post('/api/admin/login', (req, res) => {
   res.json({ ok: true });
 });
 app.post('/api/admin/logout', (req, res) => { res.setHeader('Set-Cookie', 'gits_token=; HttpOnly; Path=/; Max-Age=0'); res.json({ ok: true }); });
-app.get('/api/admin/me', auth, (req, res) => res.json({ username: db().admin.username, mustChange: !!db().admin.mustChange }));
-app.post('/api/admin/account', auth, (req, res) => {
+app.get('/api/admin/me', auth, (req, res) => res.json({ username: db().admin.username, mustChange: !!db().admin.mustChange, persistence: store.mode() }));
+app.post('/api/admin/account', auth, async (req, res) => {
   const { current, username, password } = req.body || {};
   const a = db().admin;
   if (!bcrypt.compareSync(String(current || ''), a.hash)) return res.status(400).json({ error: 'Current password is wrong' });
@@ -122,7 +125,7 @@ app.post('/api/admin/account', auth, (req, res) => {
   }
   if (username && /^[\w.-]{3,40}$/.test(username)) a.username = username;
   a.secret = crypto.randomBytes(32).toString('hex'); // logs out other sessions
-  store.save();
+  await store.save();
   const token = jwt.sign({ u: a.username }, a.secret, { expiresIn: '7d' });
   res.setHeader('Set-Cookie', `gits_token=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${7 * 86400}${req.secure ? '; Secure' : ''}`);
   res.json({ ok: true });
@@ -160,25 +163,25 @@ app.get('/api/admin/s/:key', auth, (req, res) => {
   if (!SINGLETONS.includes(req.params.key)) return res.status(404).json({ error: 'Unknown' });
   res.json(db()[req.params.key]);
 });
-app.put('/api/admin/s/:key', auth, (req, res) => {
+app.put('/api/admin/s/:key', auth, async (req, res) => {
   const k = req.params.key;
   if (!SINGLETONS.includes(k)) return res.status(404).json({ error: 'Unknown' });
   db()[k] = { ...db()[k], ...cleanObj(req.body) };
-  store.save(); res.json(db()[k]);
+  await store.save(); res.json(db()[k]);
 });
 
-app.post('/api/admin/c/:col/reorder', auth, (req, res) => {
+app.post('/api/admin/c/:col/reorder', auth, async (req, res) => {
   const col = req.params.col;
   if (!COLLECTIONS.includes(col)) return res.status(404).json({ error: 'Unknown' });
   const ids = Array.isArray(req.body.ids) ? req.body.ids : [];
   ids.forEach((id, i) => { const it = db()[col].find((x) => x.id === id); if (it) it.order = i + 1; });
-  store.save(); res.json({ ok: true });
+  await store.save(); res.json({ ok: true });
 });
 app.get('/api/admin/c/:col', auth, (req, res) => {
   if (!COLLECTIONS.includes(req.params.col)) return res.status(404).json({ error: 'Unknown' });
   res.json(db()[req.params.col]);
 });
-app.post('/api/admin/c/:col', auth, (req, res) => {
+app.post('/api/admin/c/:col', auth, async (req, res) => {
   const col = req.params.col;
   if (!COLLECTIONS.includes(col)) return res.status(404).json({ error: 'Unknown' });
   const list = db()[col];
@@ -189,9 +192,9 @@ app.post('/api/admin/c/:col', auth, (req, res) => {
     while (list.some((x) => x.slug === slug)) slug = base + '-' + i++;
     item.slug = slug;
   }
-  list.push(item); store.save(); res.json(item);
+  list.push(item); await store.save(); res.json(item);
 });
-app.put('/api/admin/c/:col/:id', auth, (req, res) => {
+app.put('/api/admin/c/:col/:id', auth, async (req, res) => {
   const col = req.params.col;
   if (!COLLECTIONS.includes(col)) return res.status(404).json({ error: 'Unknown' });
   const list = db()[col]; const it = list.find((x) => x.id === req.params.id);
@@ -204,24 +207,24 @@ app.put('/api/admin/c/:col/:id', auth, (req, res) => {
     while (list.some((x) => x.slug === slug && x.id !== it.id)) slug = base + '-' + i++;
     upd.slug = slug;
   }
-  Object.assign(it, upd); store.save(); res.json(it);
+  Object.assign(it, upd); await store.save(); res.json(it);
 });
-app.delete('/api/admin/c/:col/:id', auth, (req, res) => {
+app.delete('/api/admin/c/:col/:id', auth, async (req, res) => {
   const col = req.params.col;
   if (!COLLECTIONS.includes(col)) return res.status(404).json({ error: 'Unknown' });
   db()[col] = db()[col].filter((x) => x.id !== req.params.id);
-  store.save(); res.json({ ok: true });
+  await store.save(); res.json({ ok: true });
 });
 
-app.patch('/api/admin/leads/:id', auth, (req, res) => {
+app.patch('/api/admin/leads/:id', auth, async (req, res) => {
   const l = db().leads.find((x) => x.id === req.params.id);
   if (!l) return res.status(404).json({ error: 'Not found' });
   if (['new', 'contacted', 'closed'].includes(req.body.status)) l.status = req.body.status;
-  store.save(); res.json(l);
+  await store.save(); res.json(l);
 });
-app.delete('/api/admin/leads/:id', auth, (req, res) => {
+app.delete('/api/admin/leads/:id', auth, async (req, res) => {
   db().leads = db().leads.filter((x) => x.id !== req.params.id);
-  store.save(); res.json({ ok: true });
+  await store.save(); res.json({ ok: true });
 });
 
 /* ---------------- uploads ---------------- */
@@ -309,7 +312,7 @@ app.post('/api/lead', (req, res) => {
   };
   db().leads.unshift(newLead);
   db().leads = db().leads.slice(0, 2000);
-  store.save();
+  store.save().catch(() => {});
   notifyNewLead(newLead);
   res.json({ ok: true });
 });
@@ -332,7 +335,14 @@ app.get('/favicon.ico', (req, res) => {
   res.type('image/svg+xml').send(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${s.primaryColor || '#2563eb'}"/><text x="32" y="44" font-size="34" font-family="Arial" font-weight="700" text-anchor="middle" fill="#fff">${String(s.siteName || 'G').slice(0, 1).toUpperCase()}</text></svg>`);
 });
 
-const page = (fn) => (req, res) => { const out = fn(db(), req); res.status(out.status || 200).send(out.html); };
+const page = (fn) => async (req, res, next) => {
+  try {
+    await store.sync();
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    const out = fn(db(), req);
+    res.status(out.status || 200).send(out.html);
+  } catch (e) { next(e); }
+};
 app.get('/', page(R.home));
 app.get('/services', page(R.servicesPage));
 app.get('/team', page(R.teamPage));
