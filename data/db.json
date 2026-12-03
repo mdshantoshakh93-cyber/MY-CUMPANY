@@ -694,6 +694,8 @@
       "published": true,
       "name": "Tariqul Islam",
       "role": "Managing Director, Apex Retail",
+      "platform": "Facebook",
+      "category": "E-Commerce & Branding",
       "rating": 5,
       "text": "Growth IT Solution built our complete multi-vendor e-commerce platform and corporate branding. Their celebrity influencer campaign delivered a 320% increase in sales within the first month. Exceptional team!"
     },
@@ -703,6 +705,8 @@
       "published": true,
       "name": "Farzana Rahman",
       "role": "Marketing Head, SilkRoute Fashion",
+      "platform": "Google",
+      "category": "Celebrity Model Ad & TVC",
       "rating": 5,
       "text": "The celebrity model ad campaign and 4K cinema commercial they produced exceeded all our expectations. Samiha Akter's promo ad brought massive engagement across Facebook and Instagram."
     },
@@ -712,8 +716,54 @@
       "published": true,
       "name": "Tanvir Ahmed",
       "role": "Founder & CEO, TechNova Software",
+      "platform": "Google",
+      "category": "Enterprise Software & UI/UX",
       "rating": 5,
       "text": "From custom enterprise software development to UI/UX design, Growth IT Solution delivered clean architecture, transparent milestone updates, and prompt 24/7 technical support."
+    },
+    {
+      "id": "test-4",
+      "order": 4,
+      "published": true,
+      "name": "Mahmudul Hasan",
+      "role": "Google Local Guide",
+      "platform": "Google",
+      "category": "Google Ads Account Recovery",
+      "rating": 5,
+      "text": "Our Google Ads account was suspended for Circumventing Systems before peak season. Their policy team audited our billing & Merchant Center, submitted the appeal, and reinstated it in just 5 days!"
+    },
+    {
+      "id": "test-5",
+      "order": 5,
+      "published": true,
+      "name": "Nusrat Jahan",
+      "role": "Facebook Customer · LuxeBeauty",
+      "platform": "Facebook",
+      "category": "Video Boost & Meta Ads",
+      "rating": 5,
+      "text": "Best agency in Bangladesh for high-ROAS video boosting! They set up our Meta CAPI tracking properly and cut our cost per purchase in half while scaling daily orders."
+    },
+    {
+      "id": "test-6",
+      "order": 6,
+      "published": true,
+      "name": "Rakibul Islam",
+      "role": "COO, MedCare Diagnostics",
+      "platform": "Google",
+      "category": "Flutter Mobile App & API",
+      "rating": 5,
+      "text": "They engineered our patient portal and Android/iOS booking app with zero downtime. Real-time appointment sync and automated SMS reminders transformed our clinic operations."
+    },
+    {
+      "id": "test-7",
+      "order": 7,
+      "published": true,
+      "name": "Sajjad Hossain",
+      "role": "Facebook Customer · UrbanTech",
+      "platform": "Facebook",
+      "category": "Corporate Web & SEO",
+      "rating": 5,
+      "text": "One of the most reliable IT partners we have worked with. Instant communication, fast page speed optimization, and continuous after-launch support whenever we need updates."
     }
   ],
   "faqs": [

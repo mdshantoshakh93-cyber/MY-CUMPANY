@@ -176,7 +176,13 @@
       fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          if (res.ok) { msg.className = 'form-msg ok'; msg.textContent = 'Thank you! We received your request and will contact you within 24 hours.'; f.reset(); }
+          if (res.ok) {
+            msg.className = 'form-msg ok';
+            msg.textContent = data.type === 'review'
+              ? 'Thank you! Your verified review has been submitted for approval.'
+              : 'Thank you! We received your request and will contact you within 24 hours.';
+            f.reset();
+          }
           else { msg.className = 'form-msg err'; msg.textContent = res.j.error || 'Something went wrong. Please try again.'; }
         })
         .catch(function () { msg.className = 'form-msg err'; msg.textContent = 'Network error. Please call us or try again.'; })
@@ -364,5 +370,18 @@
 
     renderConstellation();
     requestAnimationFrame(tick);
+  }
+
+  /* verified client reviews chain pause toggle */
+  var revMarquee = $('[data-reviews-marquee]');
+  var revToggle = $('[data-reviews-toggle]');
+  if (revMarquee && revToggle) {
+    var revPaused = false;
+    revToggle.addEventListener('click', function () {
+      revPaused = !revPaused;
+      revMarquee.classList.toggle('is-paused', revPaused);
+      revToggle.textContent = revPaused ? 'Play Chain' : 'Pause Chain';
+      revToggle.setAttribute('aria-label', revPaused ? 'Play scrolling client reviews' : 'Pause scrolling client reviews');
+    });
   }
 })();

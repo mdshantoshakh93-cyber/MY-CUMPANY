@@ -277,7 +277,7 @@ app.post('/api/lead', (req, res) => {
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
   const newLead = {
     id: store.id(), createdAt: new Date().toISOString(), status: 'new',
-    type: ['quote', 'consultation', 'contact'].includes(b.type) ? b.type : 'contact',
+    type: ['quote', 'consultation', 'contact', 'review'].includes(b.type) ? b.type : 'contact',
     name, phone, email, service: String(b.service || '').slice(0, 100), message: String(b.message || '').slice(0, 3000)
   };
   db().leads.unshift(newLead);
