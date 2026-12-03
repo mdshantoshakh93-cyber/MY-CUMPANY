@@ -51,7 +51,7 @@
   function shell(title, acts, content) {
     app.innerHTML = '<div class="layout"><aside class="side' + (state.menuOpen ? ' open' : '') + '">' + sidebar() + '</aside><main class="main">' +
       '<div class="top"><div style="display:flex;gap:10px;align-items:center"><button class="btn sec menu-btn" type="button" data-menu>☰</button><h2>' + esc(title) + '</h2></div><div class="acts">' + (acts || '') + '</div></div>' +
-      (state.me && state.me.mustChange ? '<div class="banner">Security: you are still using the default password. Go to "Password & Login" and change it now.</div>' : '') +
+      (state.me && state.me.mustChange ? '<div class="banner">Security: you are still using the default password. Go to <span data-go="account" style="text-decoration:underline;cursor:pointer;font-weight:800">"Password & Login"</span> and change it now.</div>' : '') +
       (state.me && state.me.persistence === 'ephemeral' ? '<div class="banner" style="background:#fef3c7;border-color:#f59e0b;color:#78350f"><strong>Vercel Notice (Temporary Storage):</strong> Changes saved here stay in temporary memory only and will NOT update the Home page across Vercel servers until you connect <b>Upstash Redis</b> (Vercel Storage tab) or add <b>GITHUB_TOKEN</b> in Vercel Environment Variables &amp; Redeploy.</div>' : '') +
       content + '</main></div>';
   }
