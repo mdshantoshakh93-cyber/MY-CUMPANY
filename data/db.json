@@ -470,7 +470,7 @@
   "portfolio": [
     {
       "id": "seed24",
-      "order": 1,
+      "order": 8,
       "published": true,
       "title": "Travel Agency Platform",
       "category": "Travel",
@@ -480,17 +480,17 @@
     },
     {
       "id": "seed23",
-      "order": 2,
+      "order": 3,
       "published": true,
       "title": "Restaurant POS System",
       "category": "Software",
-      "image": "/uploads/demos/demo-pos.jpg",
-      "url": "https://pos.demo.growthitsolution.com",
-      "description": "Cloud-based touch POS and kitchen order display system with automated billing, split receipts, and multi-branch inventory."
+      "image": "/uploads/1796286170684-85b8a957.png",
+      "url": "https://paharerbazar.com",
+      "description": "Paharer Bazar is an eCommerce platform offering authentic Pahari products, organic rice, natural spices, honey, traditional foods, handicrafts, and more from the beautiful hills of Bangladesh. Shop authentic hill products with convenient online ordering and delivery."
     },
     {
       "id": "seed22",
-      "order": 3,
+      "order": 5,
       "published": true,
       "title": "Hospital Information Website",
       "category": "Healthcare",
@@ -510,7 +510,7 @@
     },
     {
       "id": "seed20",
-      "order": 5,
+      "order": 7,
       "published": true,
       "title": "Corporate Company Website",
       "category": "Corporate",
@@ -520,17 +520,17 @@
     },
     {
       "id": "seed19",
-      "order": 6,
+      "order": 1,
       "published": true,
       "title": "Furniture E-commerce Store",
       "category": "E-commerce",
-      "image": "/uploads/demos/demo-ecommerce.jpg",
+      "image": "/uploads/1796286958009-f4e212f0.png",
       "url": "https://ecommerce.demo.growthitsolution.com",
       "description": "High-converting modern e-commerce storefront with live payment gateway, product inventory sync, and seamless cart checkout."
     },
     {
       "id": "pf-travel-2",
-      "order": 7,
+      "order": 2,
       "published": true,
       "title": "Global Visa & Passport Portal",
       "category": "Travel",
@@ -540,7 +540,7 @@
     },
     {
       "id": "pf-travel-3",
-      "order": 8,
+      "order": 6,
       "published": true,
       "title": "Umrah, Hajj & Group Tour Website",
       "category": "Travel",
@@ -1186,7 +1186,9 @@
       "image": "/uploads/celebrity-1.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "850K+ Followers",
-      "bio": "Specializes in high-fashion apparel, luxury cosmetic brand endorsements, and dynamic digital commercial shoots."
+      "bio": "Specializes in high-fashion apparel, luxury cosmetic brand endorsements, and dynamic digital commercial shoots.",
+      "originalBudget": "৳50,000",
+      "discountBadge": "30% OFF"
     },
     {
       "id": "celeb2",
@@ -1198,7 +1200,9 @@
       "image": "/uploads/celebrity-2.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "1.4M+ Followers",
-      "bio": "Engaging youth icon with millions of views across Facebook and TikTok, perfect for tech gadgets, food, and e-commerce campaigns."
+      "bio": "Engaging youth icon with millions of views across Facebook and TikTok, perfect for tech gadgets, food, and e-commerce campaigns.",
+      "originalBudget": "৳35,000",
+      "discountBadge": "28% OFF"
     },
     {
       "id": "celeb3",
@@ -1210,7 +1214,9 @@
       "image": "/uploads/celebrity-3.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "Trusted National Icon",
-      "bio": "Over 20 years in television drama and cinema. Best suited for corporate trust, financial institutions, real estate, and healthcare brands."
+      "bio": "Over 20 years in television drama and cinema. Best suited for corporate trust, financial institutions, real estate, and healthcare brands.",
+      "originalBudget": "৳80,000",
+      "discountBadge": "25% OFF"
     },
     {
       "id": "celeb4",
@@ -1222,7 +1228,9 @@
       "image": "/uploads/celebrity-4.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "2.1M+ Reach",
-      "bio": "Nationally renowned television actress and presenter. Delivers high credibility and mass appeal for brand launch TVCs and social commercials."
+      "bio": "Nationally renowned television actress and presenter. Delivers high credibility and mass appeal for brand launch TVCs and social commercials.",
+      "originalBudget": "৳60,000",
+      "discountBadge": "25% OFF"
     },
     {
       "id": "9e6dc09206",
@@ -1235,7 +1243,9 @@
       "videoUrl": "https://www.youtube.com/watch?v=_kLL3DBeLUM",
       "followers": "2.1m",
       "bio": "",
-      "order": 5
+      "order": 5,
+      "originalBudget": "৳30,000",
+      "discountBadge": "30% OFF"
     }
   ]
 }

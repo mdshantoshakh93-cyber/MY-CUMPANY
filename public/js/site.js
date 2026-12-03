@@ -103,6 +103,7 @@
   }
   function closeModals() {
     $$('.modal.open').forEach(function (m) {
+      m.querySelectorAll('video').forEach(function (vid) { try { vid.pause(); } catch (err) {} });
       m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
       if (m.classList.contains('dyn')) setTimeout(function () { m.remove(); }, 300);
     });
@@ -130,14 +131,41 @@
     /* video popup */
     var v = e.target.closest('[data-video]');
     if (v) {
-      var id = v.getAttribute('data-video');
+      var id = v.getAttribute('data-video') || '';
+      var vtype = v.getAttribute('data-video-type') || '';
       lastActiveElement = d.activeElement;
       var m2 = d.createElement('div');
       m2.className = 'modal dyn';
       m2.setAttribute('role', 'dialog');
       m2.setAttribute('aria-modal', 'true');
       m2.setAttribute('aria-label', 'Video player');
-      m2.innerHTML = '<div class="modal-box video"><button class="modal-x" type="button" data-close aria-label="Close video">×</button><iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe></div>';
+      var box = d.createElement('div');
+      box.className = 'modal-box video';
+      var closeBtn = d.createElement('button');
+      closeBtn.className = 'modal-x';
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('data-close', '');
+      closeBtn.setAttribute('aria-label', 'Close video');
+      closeBtn.textContent = '×';
+      box.appendChild(closeBtn);
+      if (vtype === 'file' || !/^[A-Za-z0-9_-]{11}$/.test(id)) {
+        var videoEl = d.createElement('video');
+        videoEl.src = id;
+        videoEl.controls = true;
+        videoEl.autoplay = true;
+        videoEl.playsInline = true;
+        videoEl.setAttribute('playsinline', '');
+        videoEl.preload = 'auto';
+        box.appendChild(videoEl);
+      } else {
+        var iframe = d.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&vq=hd1080';
+        iframe.allow = 'autoplay; encrypted-media; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.title = 'Video';
+        box.appendChild(iframe);
+      }
+      m2.appendChild(box);
       d.body.appendChild(m2); requestAnimationFrame(function () { m2.classList.add('open'); }); d.body.style.overflow = 'hidden';
       return;
     }

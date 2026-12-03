@@ -94,7 +94,7 @@
   /* ---------- fields ---------- */
   function fieldHtml(f, val) {
     var v = val == null ? (f.default != null ? f.default : '') : val;
-    var full = (f.type === 'textarea' || f.type === 'lines' || f.type === 'image' || f.type === 'file') ? ' full' : '';
+    var full = (f.type === 'textarea' || f.type === 'lines' || f.type === 'image' || f.type === 'file' || f.type === 'video') ? ' full' : '';
     var hint = f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '';
     if (f.type === 'checkbox') return '<label class="check' + full + '"><input type="checkbox" name="' + f.name + '"' + (v === true || v === 'true' ? ' checked' : '') + '>' + esc(f.label) + '</label>';
     var inner;
@@ -103,9 +103,18 @@
     else if (f.type === 'number') inner = '<input type="number" name="' + f.name + '" value="' + esc(v) + '" step="any">';
     else if (f.type === 'date') inner = '<input type="date" name="' + f.name + '" value="' + esc(v) + '">';
     else if (f.type === 'color') inner = '<div class="colorf"><input type="color" value="' + esc(v || '#2563eb') + '" data-colorpick><input type="text" name="' + f.name + '" value="' + esc(v) + '"></div>';
-    else if (f.type === 'image' || f.type === 'file') {
-      inner = '<div class="imgf"><div class="row"><input type="text" name="' + f.name + '" value="' + esc(v) + '" placeholder="Upload a file or paste a link"><label class="btn sec sm" style="margin:0;cursor:pointer">Upload<input type="file" hidden data-upload="' + f.type + '" accept="' + (f.type === 'image' ? 'image/jpeg,image/png,image/webp,image/gif' : 'application/pdf,image/jpeg,image/png,image/webp,image/gif') + '"></label><button type="button" class="btn danger sm" data-clear>✕</button></div>' +
-        (f.type === 'image' && v ? '<img src="' + esc(v) + '" alt="">' : '') + '</div>';
+    else if (f.type === 'image' || f.type === 'file' || f.type === 'video') {
+      var acceptAttr = f.type === 'image'
+        ? 'image/jpeg,image/png,image/webp,image/gif'
+        : (f.type === 'video'
+          ? 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov'
+          : 'application/pdf,image/jpeg,image/png,image/webp,image/gif');
+      var btnLbl = f.type === 'video' ? 'Upload HD Video' : 'Upload';
+      var phTxt = f.type === 'video' ? 'Upload HD MP4/WebM/MOV video or paste link' : 'Upload a file or paste a link';
+      var isDirectVid = f.type === 'video' && v && (/^\/uploads\/|^data:video\/|\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(v));
+      inner = '<div class="imgf"><div class="row"><input type="text" name="' + f.name + '" value="' + esc(v) + '" placeholder="' + phTxt + '"><label class="btn sec sm" style="margin:0;cursor:pointer">' + btnLbl + '<input type="file" hidden data-upload="' + f.type + '" accept="' + acceptAttr + '"></label><button type="button" class="btn danger sm" data-clear>✕</button></div>' +
+        (f.type === 'image' && v ? '<img src="' + esc(v) + '" alt="">' : '') +
+        (isDirectVid ? '<video src="' + esc(v) + '" controls preload="metadata" style="max-width:260px;max-height:150px;border-radius:10px;margin-top:8px;background:#000"></video>' : '') + '</div>';
     } else inner = '<input type="text" name="' + f.name + '" value="' + esc(v) + '">';
     return '<label class="' + full.trim() + '">' + esc(f.label) + hint + inner + '</label>';
   }
@@ -125,16 +134,38 @@
       inp.onchange = function () {
         var file = inp.files[0]; if (!file) return;
         var fd = new FormData(); fd.append('file', file);
-        toast('Uploading...');
-        fetch('/api/admin/upload', { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); })
+        var upType = inp.getAttribute('data-upload');
+        toast(upType === 'video' ? 'Uploading HD video...' : 'Uploading...');
+        fetch('/api/admin/upload', { method: 'POST', body: fd, credentials: 'same-origin' })
+          .then(function (r) {
+            return r.text().then(function (txt) {
+              var j = {};
+              try { j = JSON.parse(txt); } catch (e) {}
+              if (!r.ok) throw new Error(j.error || (r.status === 413 ? 'Video exceeds Vercel 4.5MB limit. Upload via localhost:3000/admin & push, or connect Vercel Blob.' : 'Upload failed (' + r.status + ')'));
+              return j;
+            });
+          })
           .then(function (j) {
             var box = inp.closest('.imgf'); box.querySelector('input[type=text]').value = j.url;
-            var im = box.querySelector('img'); if (inp.getAttribute('data-upload') === 'image') { if (!im) { im = document.createElement('img'); box.appendChild(im); } im.src = j.url; }
-            toast('Uploaded & optimized');
+            if (upType === 'image') {
+              var im = box.querySelector('img');
+              if (!im) { im = document.createElement('img'); box.appendChild(im); }
+              im.src = j.url;
+            } else if (upType === 'video') {
+              var vid = box.querySelector('video');
+              if (!vid) {
+                vid = document.createElement('video');
+                vid.controls = true; vid.preload = 'metadata';
+                vid.style.cssText = 'max-width:260px;max-height:150px;border-radius:10px;margin-top:8px;background:#000';
+                box.appendChild(vid);
+              }
+              vid.src = j.url;
+            }
+            toast(upType === 'video' ? 'HD Video uploaded successfully!' : 'Uploaded & optimized');
           }).catch(function (er) { toast(er.message, true); });
       };
     });
-    root.querySelectorAll('[data-clear]').forEach(function (b) { b.onclick = function () { var box = b.closest('.imgf'); box.querySelector('input[type=text]').value = ''; var im = box.querySelector('img'); if (im) im.remove(); }; });
+    root.querySelectorAll('[data-clear]').forEach(function (b) { b.onclick = function () { var box = b.closest('.imgf'); box.querySelector('input[type=text]').value = ''; var im = box.querySelector('img'); if (im) im.remove(); var vid = box.querySelector('video'); if (vid) vid.remove(); }; });
     root.querySelectorAll('[data-colorpick]').forEach(function (c) { c.oninput = function () { c.nextElementSibling.value = c.value; }; });
   }
 

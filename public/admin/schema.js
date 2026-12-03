@@ -27,9 +27,11 @@ window.SCHEMA = {
   ] },
   celebrities: { label: 'Celebrity Models', icon: '🌟', title: 'name', sub: 'budget', image: 'image', help: 'Celebrities, models and influencers available for promotional video ads and photoshoot campaigns.', fields: [
     F('name', 'Celebrity Name'),
-    F('budget', 'Starting Budget / Price', 'text', { hint: 'e.g. ৳35,000 or $350 (Starting from)' }),
+    F('budget', 'Current / Discounted Price', 'text', { hint: 'e.g. ৳35,000 or $350 (Offer price shown boldly)' }),
+    F('originalBudget', 'Regular Price Before Discount (Optional)', 'text', { hint: 'e.g. ৳50,000 — crossed out automatically to show discount' }),
+    F('discountBadge', 'Discount Badge Text (Optional)', 'text', { hint: 'e.g. 30% OFF, HOT DEAL, SPECIAL OFFER' }),
     F('image', 'Celebrity Photo', 'image'),
-    F('videoUrl', 'Demo Video URL (YouTube)', 'text', { hint: 'YouTube link showing their promotional video ad or demo' }),
+    F('videoUrl', 'Demo Video (Upload HD Video or Paste Link)', 'video', { hint: 'Upload an HD MP4/WebM/MOV video directly or paste a YouTube / MP4 link' }),
     PUB
   ] },
   team: { label: 'Team Members', icon: '👥', title: 'name', sub: 'role', image: 'image', help: 'Your company team members, their photos and the services they provide.', fields: [

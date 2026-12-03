@@ -862,9 +862,12 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .celeb-img-box{position:relative;width:100%;height:320px;min-height:320px;max-height:320px;overflow:hidden;background:#0d1530;display:block}
 .celeb-img-box img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .65s cubic-bezier(.16,1,.3,1)}
 .celeb-card:hover .celeb-img-box img{transform:scale(1.08)}
+.celeb-discount-badge{position:absolute;top:14px;right:14px;z-index:3;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#ea1e24 0%,#ff4d4f 100%);color:#fff;font-size:.74rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 6px 18px rgba(234,30,36,.45);border:1px solid rgba(255,255,255,.22)}
 .celeb-content{padding:20px 18px 22px;display:flex;flex-direction:column;flex:1;text-align:center;background:transparent;position:relative;z-index:2}
 .celeb-title{font-size:1.16rem;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.01em;min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.26}
-.celeb-price{font-size:1.36rem;font-weight:900;color:#ff4d4f;margin:0 0 18px;letter-spacing:-.02em;text-shadow:0 0 16px rgba(234,30,36,.4)}
+.celeb-price-wrap{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.celeb-old-price{font-size:.98rem;font-weight:600;color:#94a3b8;text-decoration:line-through;text-decoration-color:rgba(248,113,113,.8);text-decoration-thickness:2px}
+.celeb-price{font-size:1.36rem;font-weight:900;color:#ff4d4f;margin:0;letter-spacing:-.02em;text-shadow:0 0 16px rgba(234,30,36,.4)}
 .celeb-btns{display:flex;flex-direction:column;gap:10px;margin-top:auto;width:100%}
 .btn-celeb-watch{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;font-size:.84rem;font-weight:700;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.28);border-radius:10px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,box-shadow .2s,border-color .2s}
 .btn-celeb-watch:hover{background:rgba(234,30,36,.22);border-color:#ea1e24;color:#ff6b6b;box-shadow:0 4px 16px rgba(234,30,36,.3)}
@@ -928,7 +931,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .modal-box{position:relative;background:linear-gradient(145deg,rgba(15,24,55,.96),rgba(7,12,30,.98));border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:24px;padding:34px;width:min(520px,100%);max-height:94vh;overflow:auto;transform:translateY(20px) scale(.97);transition:.3s;box-shadow:0 25px 60px rgba(0,0,0,.9),0 0 40px rgba(234,30,36,.2)}
 .modal.open .modal-box{transform:none}
 .modal-box.video{width:min(900px,100%);padding:0;background:#000;aspect-ratio:16/9}
-.modal-box.video iframe{width:100%;height:100%;border:0;border-radius:24px}
+.modal-box.video iframe,.modal-box.video video{width:100%;height:100%;border:0;border-radius:24px;display:block;object-fit:contain;background:#000}
 .modal-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.4rem;cursor:pointer;line-height:1;z-index:2;transition:background .2s}
 .modal-x:hover{background:rgba(234,30,36,.8)}
 .modal-box.video .modal-x{top:-46px;right:0;background:rgba(255,255,255,.15)}
@@ -1187,11 +1190,27 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
     overflow:hidden!important;
     color:#fff!important;
   }
+  .celeb-grid .celeb-discount-badge,
+  .grid:has(>.celeb-card) .celeb-discount-badge{
+    top:8px!important;
+    right:8px!important;
+    padding:4px 8px!important;
+    font-size:.62rem!important;
+  }
+  .celeb-grid .celeb-price-wrap,
+  .grid:has(>.celeb-card) .celeb-price-wrap{
+    margin:0 0 8px!important;
+    gap:6px!important;
+  }
+  .celeb-grid .celeb-old-price,
+  .grid:has(>.celeb-card) .celeb-old-price{
+    font-size:.78rem!important;
+  }
   .celeb-grid .celeb-price,
   .grid:has(>.celeb-card) .celeb-price{
     font-size:1.0rem!important;
     font-weight:900!important;
-    margin:0 0 8px!important;
+    margin:0!important;
     color:#ff4d4f!important;
     text-shadow:0 0 12px rgba(234,30,36,.4)!important;
   }

@@ -230,11 +230,15 @@ app.delete('/api/admin/leads/:id', auth, async (req, res) => {
 /* ---------------- uploads ---------------- */
 const UP = path.join(__dirname, 'public', 'uploads');
 try { fs.mkdirSync(UP, { recursive: true }); } catch (e) {}
-const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'application/pdf': '.pdf' };
+const ALLOWED = {
+  'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif',
+  'application/pdf': '.pdf',
+  'video/mp4': '.mp4', 'video/webm': '.webm', 'video/quicktime': '.mov', 'video/x-m4v': '.m4v'
+};
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 8 * 1024 * 1024 },
-  fileFilter: (req, file, cb) => (ALLOWED[file.mimetype] ? cb(null, true) : cb(new Error('Only JPG, PNG, WEBP, GIF or PDF files are allowed')))
+  limits: { fileSize: 100 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => (ALLOWED[file.mimetype] ? cb(null, true) : cb(new Error('Only JPG, PNG, WEBP, GIF, PDF, MP4, WEBM or MOV files are allowed')))
 });
 app.post('/api/admin/upload', auth, (req, res) => {
   upload.single('file')(req, res, async (err) => {
@@ -243,16 +247,17 @@ app.post('/api/admin/upload', auth, (req, res) => {
 
     const mime = req.file.mimetype;
     const isRasterImg = ['image/jpeg', 'image/png', 'image/webp'].includes(mime);
+    const isVideo = mime.startsWith('video/');
     let outBuffer = req.file.buffer;
 
-    // Optimize images (JPG, PNG, WEBP) to max 1600px (1000px WebP on serverless)
+    // Optimize images (JPG, PNG, WEBP) to max 1600px (preserve original HD quality for video)
     if (isRasterImg) {
       try {
-        if (process.env.VERCEL) {
+        if (process.env.VERCEL && !process.env.BLOB_READ_WRITE_TOKEN) {
           outBuffer = await sharp(req.file.buffer)
             .rotate()
             .resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true })
-            .webp({ quality: 80 })
+            .webp({ quality: 82 })
             .toBuffer();
         } else {
           outBuffer = await sharp(req.file.buffer)
@@ -265,11 +270,33 @@ app.post('/api/admin/upload', auth, (req, res) => {
       }
     }
 
-    // Try saving locally to public/uploads when writable; fall back to inline Data URL on read-only hosts (Vercel)
+    const filename = Date.now() + '-' + crypto.randomBytes(4).toString('hex') + ALLOWED[mime];
+
+    // If Vercel Blob Storage token is configured, upload directly to Vercel Blob CDN (preserves full HD)
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      try {
+        const blobRes = await fetch(`https://blob.vercel-storage.com/${filename}`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}`,
+            'x-content-type': mime,
+            'x-api-version': '7'
+          },
+          body: outBuffer
+        });
+        if (blobRes.ok) {
+          const blobData = await blobRes.json();
+          return res.json({ url: blobData.url });
+        }
+      } catch (blobErr) {
+        console.warn('Vercel Blob upload failed:', blobErr.message);
+      }
+    }
+
+    // Try saving locally to public/uploads when writable (preserves full HD MP4/WebM/MOV)
     if (!process.env.VERCEL) {
       try {
         fs.mkdirSync(UP, { recursive: true });
-        const filename = Date.now() + '-' + crypto.randomBytes(4).toString('hex') + ALLOWED[mime];
         fs.writeFileSync(path.join(UP, filename), outBuffer);
         return res.json({ url: '/uploads/' + filename });
       } catch (writeErr) {
@@ -277,19 +304,17 @@ app.post('/api/admin/upload', auth, (req, res) => {
       }
     }
 
-    // Read-only / Vercel fallback: compress raster image to compact WebP Data URL if not already
-    if (isRasterImg && !process.env.VERCEL) {
-      try {
-        outBuffer = await sharp(req.file.buffer)
-          .rotate()
-          .resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true })
-          .webp({ quality: 80 })
-          .toBuffer();
-      } catch (e) {}
+    // Serverless inline Data URL fallback when no Blob token is configured
+    if (isVideo) {
+      if (outBuffer.length > 1200000) {
+        return res.status(400).json({ error: 'HD video is too large for Vercel without Blob storage. Connect Vercel Blob (BLOB_READ_WRITE_TOKEN) or upload via http://localhost:3000/admin & push.' });
+      }
+      return res.json({ url: `data:${mime};base64,${outBuffer.toString('base64')}`, serverless: true });
     }
+
     const outMime = isRasterImg ? 'image/webp' : mime;
-    if (outBuffer.length > 1000000) {
-      return res.status(400).json({ error: 'File is too large for serverless inline upload (max 1 MB after compression).' });
+    if (outBuffer.length > 1200000) {
+      return res.status(400).json({ error: 'File is too large for serverless inline upload (max 1.2 MB after compression).' });
     }
     res.json({ url: `data:${outMime};base64,${outBuffer.toString('base64')}`, serverless: true });
   });
