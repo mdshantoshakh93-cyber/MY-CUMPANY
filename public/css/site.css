@@ -304,10 +304,48 @@ figure.card, .quote{margin:0!important;}
 /* Feature cards in dark section */
 .sec.dark .feat .dot{background:rgba(234,30,36,.22);color:#ff4d4f;border:1px solid rgba(234,30,36,.45)}
 
-/* Project cards in dark section */
+/* Project & Blog cards action buttons */
 .sec.dark .pbody h3{color:#fff}
 .sec.dark .pbody p{color:#9fb0dc}
-.sec.dark .project .more{color:#ea1e24}
+.sec.dark .project .more,
+.sec.dark .post .more,
+.project .more.btn-live-site{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:.88rem;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(135deg,rgba(234,30,36,.24) 0%,rgba(234,30,36,.10) 100%);
+  border:1px solid rgba(234,30,36,.48);
+  padding:10px 18px;
+  border-radius:12px;
+  margin-top:auto;
+  width:fit-content;
+  position:relative;
+  z-index:2;
+  cursor:pointer;
+  box-shadow:0 6px 18px -6px rgba(234,30,36,.35);
+  transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease,gap .25s ease;
+}
+.sec.dark .project .more:hover,
+.sec.dark .project .more:focus-visible,
+.sec.dark .post:hover .more,
+.sec.dark .post .more:focus-visible,
+.project .more.btn-live-site:hover,
+.project .more.btn-live-site:focus-visible{
+  background:linear-gradient(135deg,#ea1e24 0%,#dc2626 100%);
+  color:#fff;
+  border-color:#ff4d4f;
+  box-shadow:0 10px 26px -6px rgba(234,30,36,.65);
+  transform:translateY(-2px);
+  gap:11px;
+}
+.project .more.btn-live-site svg{
+  flex-shrink:0;
+  opacity:.92;
+}
 .sec.dark .project .badge{background:#ea1e24;color:#fff}
 .sec.dark .btn-dark{background:#fff;color:#050819}
 .sec.dark .btn-dark:hover{background:#ea1e24;color:#fff}
@@ -1238,15 +1276,16 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   }
   .portfolio-grid .pbody .more,
   .grid:has(>.project) .pbody .more{
-    font-size:.68rem!important;
+    font-size:.74rem!important;
     font-weight:700!important;
-    padding:3px 8px!important;
-    border-radius:99px!important;
-    background:rgba(234,30,36,.14)!important;
-    border:1px solid rgba(234,30,36,.36)!important;
-    color:#ff6b6b!important;
+    padding:7px 12px!important;
+    border-radius:10px!important;
+    background:linear-gradient(135deg,rgba(234,30,36,.24),rgba(234,30,36,.10))!important;
+    border:1px solid rgba(234,30,36,.48)!important;
+    color:#fff!important;
     margin-top:auto!important;
     align-self:flex-start!important;
+    gap:6px!important;
   }
 
   /* 4. Features / Process Cards */
@@ -1467,8 +1506,8 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   .services-grid .service .more,
   .portfolio-grid .pbody .more,
   .blog-grid .pbody .more{
-    font-size:.62rem!important;
-    padding:3px 7px!important;
+    font-size:.72rem!important;
+    padding:6px 10px!important;
   }
   .celeb-grid .btn-celeb-watch,
   .celeb-grid .btn-celeb-book{
