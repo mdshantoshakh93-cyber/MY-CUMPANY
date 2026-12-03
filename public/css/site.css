@@ -994,6 +994,12 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .js .card.reveal.in{transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .3s,box-shadow .3s,border-color .3s}
 
 /* responsive */
+@media (max-width:1360px) and (min-width:1241px){
+  .nav{gap:6px}
+  .nav>ul>li>a{padding:5px 6px;font-size:.71rem}
+  .nav-cta{padding:8px 12px;font-size:.72rem}
+  .logo img{height:30px}
+}
 @media (max-width:1240px){
   .burger{display:flex}
   .nav{position:fixed;top:76px;left:0;width:100vw;height:calc(100vh - 76px);background:#070c20;color:#fff;flex-direction:column;align-items:stretch;padding:22px;gap:14px;overflow-y:auto;overflow-x:hidden;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;box-shadow:0 10px 40px rgba(0,0,0,.5);border-top:1px solid rgba(255,255,255,.08);z-index:100}
@@ -1587,16 +1593,18 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   max-width:760px;
   margin:0 auto;
 }
+.page-hero .btn-row,.gads-hero .btn-row{justify-content:center;align-items:center;gap:16px}
 .btn-whatsapp{
   background:linear-gradient(135deg,#25D366,#1ebd59);
   color:#fff!important;
   font-weight:800;
   border:0;
-  box-shadow:0 6px 20px rgba(37,211,102,.35);
+  box-shadow:0 8px 24px rgba(37,211,102,.35);
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  border-radius:12px;
+  justify-content:center;
+  gap:9px;
+  border-radius:999px;
   transition:transform .2s,box-shadow .2s;
 }
 .btn-whatsapp:hover{
