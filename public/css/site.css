@@ -561,7 +561,9 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .filters button,.filters a{font:inherit;font-weight:600;font-size:.9rem;padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(14,23,52,.8);cursor:pointer;transition:.2s;color:#cbd5e1}
 .filters button:hover,.filters a:hover{border-color:var(--primary);color:#fff}
 .filters .on{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 0 16px rgba(234,30,36,.4)}
-.project.hide{display:none}
+.project.hide,
+.sec .project.hide,
+.sec.dark .project.hide{display:none!important}
 
 /* pricing */
 .cur-toggle{display:flex;width:max-content;margin:0 auto 34px;background:rgba(14,23,52,.85);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:4px}

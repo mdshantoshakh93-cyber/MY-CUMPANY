@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091522" />
+      <stop offset="100%" stop-color="#0f2938" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgv)" />
+  <circle cx="660" cy="140" r="150" fill="#10b981" opacity="0.14" />
+  <rect x="34" y="28" width="732" height="444" rx="18" fill="#0d1d2e" stroke="#ffffff" stroke-opacity="0.1" />
+  <text x="64" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#10b981" letter-spacing="1.5">VISA PROCESSING &amp; TRACKER PORTAL</text>
+  <text x="64" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Instant E-Visa &amp; Passport Tracking</text>
+  <rect x="64" y="142" width="320" height="130" rx="14" fill="#132a42" stroke="#10b981" stroke-opacity="0.35" />
+  <text x="86" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#94a3b8">VISA APPLICATION #VS-8492</text>
+  <text x="86" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#ffffff">Schengen Business Visa</text>
+  <rect x="86" y="224" width="134" height="28" rx="14" fill="#10b981" fill-opacity="0.2" />
+  <text x="153" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle">✓ Approved in 4 Days</text>
+  <rect x="412" y="142" width="320" height="130" rx="14" fill="#132a42" stroke="#ffffff" stroke-opacity="0.1" />
+  <text x="434" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#94a3b8">LIVE FLIGHT &amp; HOTEL SYNC</text>
+  <text x="434" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#ffffff">1,420+ Active Clients</text>
+  <text x="434" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#38bdf8">Auto PDF Voucher + SMS Alerts</text>
+  <!-- Bottom Table -->
+  <rect x="64" y="294" width="668" height="150" rx="12" fill="#0a1624" stroke="#ffffff" stroke-opacity="0.08" />
+  <text x="86" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#94a3b8">COUNTRY</text>
+  <text x="270" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#94a3b8">PROCESSING TIME</text>
+  <text x="470" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#94a3b8">APPROVAL RATE</text>
+  <line x1="86" y1="342" x2="710" y2="342" stroke="#ffffff" stroke-opacity="0.08" />
+  <text x="86" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">United Arab Emirates (E-Visa)</text>
+  <text x="270" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#cbd5e1">48 Hours</text>
+  <text x="470" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#34d399">99.4%</text>
+  <text x="86" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Singapore &amp; Malaysia Tourist</text>
+  <text x="270" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#cbd5e1">3 – 5 Working Days</text>
+  <text x="470" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#34d399">98.8%</text>
+</svg>

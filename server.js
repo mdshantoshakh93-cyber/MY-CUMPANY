@@ -356,6 +356,7 @@ app.get('/celebrity-model-ad', (req, res) => { req.params.slug = 'celebrity-mode
 app.get('/celebrities', (req, res) => res.redirect('/celebrity-model-ad'));
 app.get('/services/:slug', page(R.serviceDetail));
 app.get('/portfolio', page(R.portfolioPage));
+app.get('/portfolio/:cat', page(R.portfolioPage));
 app.get('/case-studies', page(R.caseStudiesPage));
 app.get('/clients', page(R.clientsPage));
 app.get('/pricing', (req, res) => res.redirect(301, '/contact'));

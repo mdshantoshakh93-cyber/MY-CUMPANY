@@ -469,48 +469,18 @@
   ],
   "portfolio": [
     {
-      "id": "seed19",
-      "order": 7,
+      "id": "seed24",
+      "order": 1,
       "published": true,
-      "title": "Furniture E-commerce Store",
-      "category": "E-commerce",
-      "image": "/uploads/demos/demo-ecommerce.jpg",
-      "url": "https://ecommerce.demo.growthitsolution.com",
-      "description": "High-converting modern e-commerce storefront with live payment gateway, product inventory sync, and seamless cart checkout."
-    },
-    {
-      "id": "seed20",
-      "order": 6,
-      "published": true,
-      "title": "Corporate Company Website",
-      "category": "Corporate",
-      "image": "/uploads/demos/demo-corporate.jpg",
-      "url": "https://corporate.demo.growthitsolution.com",
-      "description": "Global corporate branding website with dynamic client portal, service showcase, and executive inquiry forms."
-    },
-    {
-      "id": "seed21",
-      "order": 5,
-      "published": true,
-      "title": "Training Institute Portal",
-      "category": "Education",
-      "image": "/uploads/demos/demo-school.jpg",
-      "url": "https://school.demo.growthitsolution.com",
-      "description": "Comprehensive education portal with student admissions, online course registration, and automated fee collection."
-    },
-    {
-      "id": "seed22",
-      "order": 4,
-      "published": true,
-      "title": "Hospital Information Website",
-      "category": "Healthcare",
-      "image": "/uploads/demos/demo-app-health.jpg",
-      "url": "https://health.demo.growthitsolution.com",
-      "description": "Telehealth and hospital management portal with real-time doctor appointments, patient medical records, and digital prescriptions."
+      "title": "Travel Agency Platform",
+      "category": "Travel",
+      "image": "/uploads/demos/demo-travel-portal.svg",
+      "url": "https://travel.demo.growthitsolution.com",
+      "description": "End-to-end travel booking platform featuring real-time flight search, hotel reservations, and custom holiday package builder."
     },
     {
       "id": "seed23",
-      "order": 3,
+      "order": 2,
       "published": true,
       "title": "Restaurant POS System",
       "category": "Software",
@@ -519,14 +489,164 @@
       "description": "Cloud-based touch POS and kitchen order display system with automated billing, split receipts, and multi-branch inventory."
     },
     {
-      "id": "seed24",
-      "order": 2,
+      "id": "seed22",
+      "order": 3,
       "published": true,
-      "title": "Travel Agency Platform",
+      "title": "Hospital Information Website",
+      "category": "Healthcare",
+      "image": "/uploads/demos/demo-app-health.jpg",
+      "url": "https://health.demo.growthitsolution.com",
+      "description": "Telehealth and hospital management portal with real-time doctor appointments, patient medical records, and digital prescriptions."
+    },
+    {
+      "id": "seed21",
+      "order": 4,
+      "published": true,
+      "title": "Training Institute Portal",
+      "category": "Education",
+      "image": "/uploads/demos/demo-school.jpg",
+      "url": "https://school.demo.growthitsolution.com",
+      "description": "Comprehensive education portal with student admissions, online course registration, and automated fee collection."
+    },
+    {
+      "id": "seed20",
+      "order": 5,
+      "published": true,
+      "title": "Corporate Company Website",
+      "category": "Corporate",
+      "image": "/uploads/demos/demo-corporate.jpg",
+      "url": "https://corporate.demo.growthitsolution.com",
+      "description": "Global corporate branding website with dynamic client portal, service showcase, and executive inquiry forms."
+    },
+    {
+      "id": "seed19",
+      "order": 6,
+      "published": true,
+      "title": "Furniture E-commerce Store",
+      "category": "E-commerce",
+      "image": "/uploads/demos/demo-ecommerce.jpg",
+      "url": "https://ecommerce.demo.growthitsolution.com",
+      "description": "High-converting modern e-commerce storefront with live payment gateway, product inventory sync, and seamless cart checkout."
+    },
+    {
+      "id": "pf-travel-2",
+      "order": 7,
+      "published": true,
+      "title": "Global Visa & Passport Portal",
       "category": "Travel",
+      "image": "/uploads/demos/demo-travel-visa.svg",
+      "url": "https://visa.demo.growthitsolution.com",
+      "description": "Automated visa application intake, live passport tracking dashboard, document checklist portal, and SMS status alerts."
+    },
+    {
+      "id": "pf-travel-3",
+      "order": 8,
+      "published": true,
+      "title": "Umrah, Hajj & Group Tour Website",
+      "category": "Travel",
+      "image": "/uploads/demos/demo-travel-tours.svg",
+      "url": "https://tours.demo.growthitsolution.com",
+      "description": "Dynamic tour & pilgrim booking portal with tiered package comparisons, hotel distance maps, and online seat reservations."
+    },
+    {
+      "id": "pf-soft-2",
+      "order": 9,
+      "published": true,
+      "title": "Enterprise Cloud ERP & Inventory",
+      "category": "Software",
+      "image": "/uploads/demos/demo-erp.jpg",
+      "url": "https://erp.demo.growthitsolution.com",
+      "description": "Multi-warehouse supply chain ERP with GST/VAT invoicing, vendor ledger tracking, and real-time profit analytics."
+    },
+    {
+      "id": "pf-soft-3",
+      "order": 10,
+      "published": true,
+      "title": "SaaS Marketing & ROAS Tracker",
+      "category": "Software",
+      "image": "/uploads/demos/demo-marketing-roas.jpg",
+      "url": "https://analytics.demo.growthitsolution.com",
+      "description": "Custom agency SaaS platform aggregating Meta, Google, and TikTok ad spend with live attribution and automated client reports."
+    },
+    {
+      "id": "pf-health-2",
+      "order": 11,
+      "published": true,
+      "title": "Diagnostic Lab & Report Portal",
+      "category": "Healthcare",
+      "image": "/uploads/demos/demo-corp-portal.jpg",
+      "url": "https://diagnostics.demo.growthitsolution.com",
+      "description": "Online test booking, home sample collection scheduling, and encrypted PDF pathology report download portal."
+    },
+    {
+      "id": "pf-health-3",
+      "order": 12,
+      "published": true,
+      "title": "Online Pharmacy & Medicine App",
+      "category": "Healthcare",
+      "image": "/uploads/demos/demo-app-food.jpg",
+      "url": "https://pharmacy.demo.growthitsolution.com",
+      "description": "Prescription upload, recurring medicine refill reminders, and express 45-minute delivery tracking web & mobile app."
+    },
+    {
+      "id": "pf-edu-2",
+      "order": 13,
+      "published": true,
+      "title": "Interactive LMS & Live Class Portal",
+      "category": "Education",
+      "image": "/uploads/demos/demo-corp-infra.jpg",
+      "url": "https://lms.demo.growthitsolution.com",
+      "description": "Full-featured learning management system with Zoom integration, automated MCQ exams, and verified digital certificates."
+    },
+    {
+      "id": "pf-edu-3",
+      "order": 14,
+      "published": true,
+      "title": "University Admission & Consultancy Hub",
+      "category": "Education",
+      "image": "/uploads/demos/demo-marketing-seo.jpg",
+      "url": "https://studyabroad.demo.growthitsolution.com",
+      "description": "Global study abroad agency platform with university finder filters, IELTS mock test portal, and student CRM pipeline."
+    },
+    {
+      "id": "pf-corp-2",
+      "order": 15,
+      "published": true,
+      "title": "Enterprise Cloud Infrastructure HQ",
+      "category": "Corporate",
+      "image": "/uploads/demos/demo-corp-email.jpg",
+      "url": "https://cloud.demo.growthitsolution.com",
+      "description": "Corporate IT systems showcase with SLA uptime monitors, B2B tender inquiry forms, and investor relations documentation."
+    },
+    {
+      "id": "pf-corp-3",
+      "order": 16,
+      "published": true,
+      "title": "Executive Brand Identity & Digital Hub",
+      "category": "Corporate",
+      "image": "/uploads/demos/demo-brand-identity.jpg",
+      "url": "https://brand.demo.growthitsolution.com",
+      "description": "Bespoke multinational group website with multi-subsidiary navigation, press kit downloads, and career portal."
+    },
+    {
+      "id": "pf-ecom-2",
+      "order": 17,
+      "published": true,
+      "title": "Luxury Fashion & Apparel Boutique",
+      "category": "E-commerce",
       "image": "/uploads/demos/demo-fashion.jpg",
-      "url": "https://travel.demo.growthitsolution.com",
-      "description": "End-to-end travel booking platform featuring real-time flight search, hotel reservations, and custom holiday package builder."
+      "url": "https://fashion.demo.growthitsolution.com",
+      "description": "Editorial luxury storefront with quick-size lookbooks, wishlist sync, bKash/Nagad/SSLCommerz checkout, and courier tracking."
+    },
+    {
+      "id": "pf-ecom-3",
+      "order": 18,
+      "published": true,
+      "title": "Mobile Flash-Sale Marketplace App",
+      "category": "E-commerce",
+      "image": "/uploads/demos/demo-app-ecommerce.jpg",
+      "url": "https://mart.demo.growthitsolution.com",
+      "description": "High-speed multi-vendor marketplace with 3D product previews, live flash deals, and omnichannel order management."
     }
   ],
   "caseStudies": [

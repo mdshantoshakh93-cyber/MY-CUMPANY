@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140c24" />
+      <stop offset="100%" stop-color="#0b1530" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgt)" />
+  <circle cx="150" cy="120" r="150" fill="#f59e0b" opacity="0.14" />
+  <rect x="40" y="30" width="720" height="440" rx="18" fill="#101836" stroke="#ffffff" stroke-opacity="0.1" />
+  <text x="72" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fbbf24" letter-spacing="1.5">UMRAH, HAJJ &amp; GROUP TOUR SUITE</text>
+  <text x="72" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Luxury Pilgrim &amp; Group Booking Portal</text>
+  <rect x="72" y="152" width="205" height="270" rx="14" fill="#17224b" stroke="#fbbf24" stroke-opacity="0.35" />
+  <text x="92" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fbbf24">ECONOMY UMRAH</text>
+  <text x="92" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#ffffff">14 Days</text>
+  <text x="92" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ Direct Return Flight</text>
+  <text x="92" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ 3-Star Makkah Hotel</text>
+  <text x="92" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ Ziyarah &amp; Transport</text>
+  <rect x="92" y="354" width="165" height="40" rx="9" fill="#fbbf24" />
+  <text x="174" y="379" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#091021" text-anchor="middle">Reserve Package</text>
+  <rect x="298" y="152" width="205" height="270" rx="14" fill="#1d2b5e" stroke="#ea1e24" stroke-opacity="0.55" />
+  <text x="318" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ff6b75">VIP 5-STAR UMRAH</text>
+  <text x="318" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#ffffff">10 Days</text>
+  <text x="318" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ Clock Tower View Hotel</text>
+  <text x="318" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ Saudia Non-Stop Flight</text>
+  <text x="318" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ Private GMC Transfers</text>
+  <rect x="318" y="354" width="165" height="40" rx="9" fill="#ea1e24" />
+  <text x="400" y="379" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">Book VIP Now</text>
+  <rect x="524" y="152" width="205" height="270" rx="14" fill="#17224b" stroke="#38bdf8" stroke-opacity="0.35" />
+  <text x="544" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#38bdf8">CORPORATE GROUP</text>
+  <text x="544" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#ffffff">Custom</text>
+  <text x="544" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ Group Ticketing Desk</text>
+  <text x="544" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ Hotel Block Booking</text>
+  <text x="544" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">✓ 24/7 Tour Coordinator</text>
+  <rect x="544" y="354" width="165" height="40" rx="9" fill="#38bdf8" />
+  <text x="626" y="379" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#091021" text-anchor="middle">Request Quote</text>
+</svg>

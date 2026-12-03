@@ -207,8 +207,17 @@
     b.addEventListener('click', function () {
       $$('.filters [data-filter]').forEach(function (x) { x.classList.remove('on'); });
       b.classList.add('on');
-      var f = b.getAttribute('data-filter');
-      $$('#pf .project').forEach(function (c) { c.classList.toggle('hide', f !== '*' && c.getAttribute('data-cat') !== f); });
+      var f = (b.getAttribute('data-filter') || '*').toLowerCase();
+      $$('#pf .project').forEach(function (c) {
+        var cat = (c.getAttribute('data-cat') || '').toLowerCase();
+        var hide = f !== '*' && cat !== f;
+        c.classList.toggle('hide', hide);
+        if (!hide) c.classList.add('in');
+      });
+      if (window.history && window.history.replaceState) {
+        var nextUrl = f === '*' ? '/portfolio' : '/portfolio?cat=' + encodeURIComponent(b.getAttribute('data-filter'));
+        window.history.replaceState(null, '', nextUrl);
+      }
     });
   });
 
