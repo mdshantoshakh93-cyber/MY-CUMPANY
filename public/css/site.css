@@ -2175,6 +2175,248 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   }
 }
 
+/* ==========================================================
+   Interactive 3D Tech & Capability Constellation (Home Only)
+   ========================================================== */
+.constellation-sec {
+  padding: clamp(52px, 6vw, 84px) 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.055) 1.1px, transparent 1.1px),
+    radial-gradient(circle at 50% 62%, rgba(216, 195, 162, 0.11), transparent 54%),
+    radial-gradient(circle at 82% 22%, rgba(234, 30, 36, 0.16), transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(30, 58, 138, 0.24), transparent 50%);
+}
+.constellation-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 12px;
+}
+.constellation-head h2 {
+  margin: 0 0 18px;
+  line-height: 1.05;
+}
+.constellation-head .ch-main {
+  display: block;
+  font-size: clamp(2.15rem, 4.6vw, 3.65rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.constellation-head .ch-serif {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.9vw, 3.9rem);
+  letter-spacing: -0.02em;
+  color: #d8c3a2;
+  margin-top: 2px;
+}
+.constellation-head .ch-sub {
+  font-size: 0.96rem;
+  color: #9fb0dc;
+  line-height: 1.6;
+  margin: 0;
+}
+.constellation-stage {
+  position: relative;
+  width: min(860px, 100%);
+  height: clamp(390px, 48vw, 500px);
+  margin: 10px auto 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.constellation-stage.dragging {
+  cursor: grabbing;
+}
+.constellation-stage:focus-visible {
+  outline: 2px solid rgba(216, 195, 162, 0.55);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+.constellation-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 560px;
+  max-height: 560px;
+  margin: auto;
+  pointer-events: none;
+}
+.constellation-rings circle,
+.constellation-rings ellipse {
+  fill: none;
+  stroke: rgba(216, 195, 162, 0.2);
+  stroke-width: 1;
+}
+.constellation-rings .ring-soft {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-dasharray: 4 7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .constellation-rings {
+    animation: constellationRingsSpin 48s linear infinite;
+  }
+  .constellation-stage.is-paused .constellation-rings {
+    animation-play-state: paused;
+  }
+}
+@keyframes constellationRingsSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.constellation-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.constellation-center .cc-mark {
+  display: block;
+  font-size: clamp(3.2rem, 7vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.12);
+}
+.constellation-center .cc-name {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: rgba(216, 195, 162, 0.44);
+  margin-top: 8px;
+  white-space: nowrap;
+}
+.constellation-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.constellation-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  pointer-events: auto;
+  will-change: transform, opacity;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.constellation-node.tone-dark {
+  background: linear-gradient(155deg, rgba(22, 27, 42, 0.97) 0%, rgba(10, 13, 22, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+}
+.constellation-node.tone-gold {
+  background: linear-gradient(155deg, #d1c2ab 0%, #b5a48b 100%);
+  border: 1px solid rgba(255, 248, 232, 0.5);
+  box-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.82), 0 0 28px rgba(216, 195, 162, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+  color: #14161f;
+}
+.constellation-node:hover {
+  border-color: rgba(234, 30, 36, 0.78);
+  box-shadow: 0 24px 52px -10px rgba(0, 0, 0, 0.92), 0 0 24px rgba(234, 30, 36, 0.26);
+}
+.constellation-node.tone-gold:hover {
+  border-color: #ffffff;
+  box-shadow: 0 24px 52px -10px rgba(0, 0, 0, 0.9), 0 0 30px rgba(216, 195, 162, 0.44);
+}
+.constellation-node:focus-visible {
+  outline: 2px solid #ea1e24;
+  outline-offset: 3px;
+}
+.constellation-node .cn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  opacity: 0.9;
+}
+.constellation-node.tone-dark .cn-icon {
+  color: #d8c3a2;
+}
+.constellation-node.tone-gold .cn-icon {
+  color: #181a24;
+}
+.constellation-node .cn-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.constellation-node .cn-tag {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+.constellation-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.constellation-toggle {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.constellation-toggle:hover {
+  background: rgba(216, 195, 162, 0.14);
+  border-color: rgba(216, 195, 162, 0.45);
+  color: #ffffff;
+}
+.constellation-toggle:focus-visible {
+  outline: 2px solid #d8c3a2;
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .constellation-stage {
+    height: 360px;
+  }
+  .constellation-node {
+    width: 118px;
+    padding: 12px 13px;
+    border-radius: 10px;
+  }
+  .constellation-node .cn-icon {
+    margin-bottom: 10px;
+  }
+  .constellation-node .cn-name {
+    font-size: 0.84rem;
+  }
+  .constellation-node .cn-tag {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal,.js .celeb-card{opacity:1!important;transform:none!important;filter:none!important}

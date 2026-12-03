@@ -205,4 +205,164 @@
       $$('#pf .project').forEach(function (c) { c.classList.toggle('hide', f !== '*' && c.getAttribute('data-cat') !== f); });
     });
   });
+
+  /* interactive 3d rotating capability constellation (home page) */
+  var stage = $('[data-constellation]');
+  if (stage) {
+    var nodes = $$('.constellation-node', stage);
+    var toggleBtn = $('[data-constellation-toggle]');
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isPaused = reducedMotion;
+    var isHoveringNode = false;
+    var isDragging = false;
+    var dragDistance = 0;
+    var lastX = 0, lastY = 0;
+    var rotY = 0.35, rotX = 0.18;
+    var velY = 0, velX = 0;
+
+    // Distribute points evenly on a unit sphere via Fibonacci lattice
+    var countN = nodes.length;
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    var pts = nodes.map(function (el, i) {
+      var y = 1 - (i / (countN - 1)) * 2;
+      var r = Math.sqrt(Math.max(0, 1 - y * y));
+      var theta = golden * i;
+      return {
+        el: el,
+        x: Math.cos(theta) * r,
+        y: y * 0.88,
+        z: Math.sin(theta) * r
+      };
+    });
+
+    function updateToggleUi() {
+      stage.classList.toggle('is-paused', isPaused);
+      if (toggleBtn) {
+        toggleBtn.textContent = isPaused ? 'Play Orbit' : 'Pause Orbit';
+        toggleBtn.setAttribute('aria-label', isPaused ? 'Play rotating constellation' : 'Pause rotating constellation');
+      }
+    }
+    updateToggleUi();
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        isPaused = !isPaused;
+        updateToggleUi();
+      });
+    }
+
+    nodes.forEach(function (node) {
+      node.addEventListener('mouseenter', function () { isHoveringNode = true; });
+      node.addEventListener('mouseleave', function () { isHoveringNode = false; });
+      node.addEventListener('click', function (e) {
+        if (dragDistance > 6) e.preventDefault();
+      });
+    });
+
+    var capturedId = null;
+    stage.addEventListener('pointerdown', function (e) {
+      if ((e.button && e.button !== 0) || e.target.closest('button')) return;
+      isDragging = true;
+      dragDistance = 0;
+      capturedId = null;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velX = 0;
+      velY = 0;
+    });
+
+    stage.addEventListener('pointermove', function (e) {
+      if (!isDragging) return;
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      dragDistance += Math.abs(dx) + Math.abs(dy);
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (dragDistance > 6 && !capturedId) {
+        stage.classList.add('dragging');
+        if (stage.setPointerCapture) {
+          try { stage.setPointerCapture(e.pointerId); capturedId = e.pointerId; } catch (err) {}
+        }
+      }
+      velY = dx * 0.0055;
+      velX = -dy * 0.0045;
+      rotY += velY;
+      rotX += velX;
+    });
+
+    function stopDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      stage.classList.remove('dragging');
+      if (capturedId !== null && stage.releasePointerCapture) {
+        try { stage.releasePointerCapture(capturedId); } catch (err) {}
+      }
+      capturedId = null;
+      setTimeout(function () { dragDistance = 0; }, 40);
+    }
+    stage.addEventListener('pointerup', stopDrag);
+    stage.addEventListener('pointercancel', stopDrag);
+
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { rotY += 0.22; e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { rotY -= 0.22; e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { rotX -= 0.18; e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { rotX += 0.18; e.preventDefault(); }
+      renderConstellation();
+    });
+
+    function renderConstellation() {
+      var w = stage.clientWidth || 760;
+      var h = stage.clientHeight || 520;
+      var rx = Math.min(w * 0.36, 310);
+      var ry = Math.min(h * 0.34, 195);
+      var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var x1 = p.x * cosY - p.z * sinY;
+        var z1 = p.z * cosY + p.x * sinY;
+        var y2 = p.y * cosX - z1 * sinX;
+        var z2 = z1 * cosX + p.y * sinX;
+
+        // Perspective depth factor in [0, 1] from back (-1) to front (+1)
+        var depth = (z2 + 1) * 0.5;
+        var scale = 0.64 + depth * 0.46;
+        var opacity = 0.24 + Math.pow(depth, 1.35) * 0.76;
+        var px = x1 * rx;
+        var py = y2 * ry;
+        var zIdx = Math.round(depth * 100) + 10;
+
+        p.el.style.zIndex = zIdx;
+        p.el.style.opacity = opacity.toFixed(3);
+        p.el.style.transform = 'translate3d(calc(-50% + ' + px.toFixed(1) + 'px), calc(-50% + ' + py.toFixed(1) + 'px), 0) scale(' + scale.toFixed(3) + ')';
+      }
+    }
+
+    var lastTick = 0;
+    function tick(now) {
+      if (!lastTick) lastTick = now;
+      var dt = Math.min((now - lastTick) / 16.67, 2.5);
+      lastTick = now;
+
+      if (!isDragging) {
+        if (Math.abs(velY) > 0.0002 || Math.abs(velX) > 0.0002) {
+          rotY += velY * dt;
+          rotX += velX * dt;
+          velY *= 0.94;
+          velX *= 0.94;
+        }
+        if (!isPaused && !isHoveringNode) {
+          rotY += 0.0042 * dt;
+          rotX = Math.sin(now * 0.00045) * 0.16 + 0.12;
+        }
+      }
+      renderConstellation();
+      requestAnimationFrame(tick);
+    }
+
+    renderConstellation();
+    requestAnimationFrame(tick);
+  }
 })();
