@@ -5,8 +5,8 @@
     "logoImage": "/uploads/gis-logo-light.png",
     "favicon": "/uploads/gis-logo.png",
     "siteUrl": "",
-    "phone": "+8801999381162",
-    "whatsapp": "8801999381162",
+    "phone": "+8801999281162",
+    "whatsapp": "8801999281162",
     "email": "info@growthitsolution.com",
     "address": "Your office address, Dhaka, Bangladesh",
     "mapUrl": "",
@@ -474,9 +474,9 @@
       "published": true,
       "title": "Travel Agency Platform",
       "category": "Travel",
-      "image": "/uploads/demos/demo-travel-portal.svg",
-      "url": "https://travel.demo.growthitsolution.com",
-      "description": "End-to-end travel booking platform featuring real-time flight search, hotel reservations, and custom holiday package builder."
+      "image": "/uploads/1796305264963-455254c1.png",
+      "url": "https://gozayaan.com/",
+      "description": "GoZayaan is an online travel platform offering flight bookings, hotel reservations, tour packages, and convenient travel solutions."
     },
     {
       "id": "seed23",
@@ -484,9 +484,9 @@
       "published": true,
       "title": "Restaurant POS System",
       "category": "Software",
-      "image": "/uploads/1796286170684-85b8a957.png",
-      "url": "https://paharerbazar.com",
-      "description": "Paharer Bazar is an eCommerce platform offering authentic Pahari products, organic rice, natural spices, honey, traditional foods, handicrafts, and more from the beautiful hills of Bangladesh. Shop authentic hill products with convenient online ordering and delivery."
+      "image": "/uploads/1796304134668-6ae9cd1c.png",
+      "url": "https://www.agworld.com",
+      "description": "Advanced Farm Management Software Website featuring digital agriculture solutions, crop planning, farm operations management, and agricultural data analytics."
     },
     {
       "id": "seed22",
@@ -494,9 +494,9 @@
       "published": true,
       "title": "Hospital Information Website",
       "category": "Healthcare",
-      "image": "/uploads/demos/demo-app-health.jpg",
-      "url": "https://health.demo.growthitsolution.com",
-      "description": "Telehealth and hospital management portal with real-time doctor appointments, patient medical records, and digital prescriptions."
+      "image": "/uploads/1796304622463-74556211.png",
+      "url": "https://labaid.com.bd",
+      "description": "Labaid is a leading healthcare provider in Bangladesh, offering advanced medical services, diagnostic facilities, and patient-focused healthcare solutions."
     },
     {
       "id": "seed21",
@@ -504,9 +504,9 @@
       "published": true,
       "title": "Training Institute Portal",
       "category": "Education",
-      "image": "/uploads/demos/demo-school.jpg",
-      "url": "https://school.demo.growthitsolution.com",
-      "description": "Comprehensive education portal with student admissions, online course registration, and automated fee collection."
+      "image": "/uploads/1796304527041-4a322eb8.png",
+      "url": "https://www.bracu.ac.bd",
+      "description": "BRAC University is a leading private university in Bangladesh, offering quality higher education, modern learning facilities, and innovative academic programs."
     },
     {
       "id": "seed20",
@@ -514,9 +514,9 @@
       "published": true,
       "title": "Corporate Company Website",
       "category": "Corporate",
-      "image": "/uploads/demos/demo-corporate.jpg",
-      "url": "https://corporate.demo.growthitsolution.com",
-      "description": "Global corporate branding website with dynamic client portal, service showcase, and executive inquiry forms."
+      "image": "/uploads/1796304949633-1a7ce4de.png",
+      "url": "https://tkgroupbd.com/",
+      "description": "TK Group is a leading Bangladeshi business conglomerate involved in manufacturing, food products, commodities, and consumer goods."
     },
     {
       "id": "seed19",
@@ -525,7 +525,7 @@
       "title": "Furniture E-commerce Store",
       "category": "E-commerce",
       "image": "/uploads/1796286958009-f4e212f0.png",
-      "url": "https://ecommerce.demo.growthitsolution.com",
+      "url": "https://paharerbazar.com/",
       "description": "High-converting modern e-commerce storefront with live payment gateway, product inventory sync, and seamless cart checkout."
     },
     {
@@ -534,9 +534,9 @@
       "published": true,
       "title": "Global Visa & Passport Portal",
       "category": "Travel",
-      "image": "/uploads/demos/demo-travel-visa.svg",
-      "url": "https://visa.demo.growthitsolution.com",
-      "description": "Automated visa application intake, live passport tracking dashboard, document checklist portal, and SMS status alerts."
+      "image": "/uploads/1796304304189-f663df57.png",
+      "url": "https://www.bideshbridge.com/",
+      "description": "Professional Study Abroad & Immigration Consultancy Website featuring student admissions, visa assistance, and international education services."
     },
     {
       "id": "pf-travel-3",
@@ -544,9 +544,9 @@
       "published": true,
       "title": "Umrah, Hajj & Group Tour Website",
       "category": "Travel",
-      "image": "/uploads/demos/demo-travel-tours.svg",
-      "url": "https://tours.demo.growthitsolution.com",
-      "description": "Dynamic tour & pilgrim booking portal with tiered package comparisons, hotel distance maps, and online seat reservations."
+      "image": "/uploads/1796304772046-9378d344.png",
+      "url": "https://www.traveloka.com/en-en",
+      "description": "Traveloka is an online travel platform offering flight bookings, hotel reservations, and travel services for a seamless travel experience."
     },
     {
       "id": "pf-soft-2",
@@ -554,9 +554,9 @@
       "published": true,
       "title": "Enterprise Cloud ERP & Inventory",
       "category": "Software",
-      "image": "/uploads/demos/demo-erp.jpg",
-      "url": "https://erp.demo.growthitsolution.com",
-      "description": "Multi-warehouse supply chain ERP with GST/VAT invoicing, vendor ledger tracking, and real-time profit analytics."
+      "image": "/uploads/1796305494943-bd72868c.png",
+      "url": "https://tallysolutions.com/",
+      "description": "Tally Solutions is a business software provider offering accounting, inventory management, taxation, and business management solutions."
     },
     {
       "id": "pf-soft-3",
@@ -564,9 +564,9 @@
       "published": true,
       "title": "SaaS Marketing & ROAS Tracker",
       "category": "Software",
-      "image": "/uploads/demos/demo-marketing-roas.jpg",
-      "url": "https://analytics.demo.growthitsolution.com",
-      "description": "Custom agency SaaS platform aggregating Meta, Google, and TikTok ad spend with live attribution and automated client reports."
+      "image": "/uploads/1796305440581-00112448.png",
+      "url": "https://www.netsuite.com",
+      "description": "Oracle NetSuite is a cloud-based business management platform offering ERP, CRM, financial management, and business automation solutions."
     },
     {
       "id": "pf-health-2",
@@ -574,9 +574,9 @@
       "published": true,
       "title": "Diagnostic Lab & Report Portal",
       "category": "Healthcare",
-      "image": "/uploads/demos/demo-corp-portal.jpg",
-      "url": "https://diagnostics.demo.growthitsolution.com",
-      "description": "Online test booking, home sample collection scheduling, and encrypted PDF pathology report download portal."
+      "image": "/uploads/1796305804856-392461e1.png",
+      "url": "https://www.populardiagnostic.com/",
+      "description": "Popular Diagnostic Centre is a leading healthcare provider in Bangladesh, offering diagnostic testing, medical consultations, and advanced healthcare services."
     },
     {
       "id": "pf-health-3",
@@ -584,9 +584,9 @@
       "published": true,
       "title": "Online Pharmacy & Medicine App",
       "category": "Healthcare",
-      "image": "/uploads/demos/demo-app-food.jpg",
-      "url": "https://pharmacy.demo.growthitsolution.com",
-      "description": "Prescription upload, recurring medicine refill reminders, and express 45-minute delivery tracking web & mobile app."
+      "image": "/uploads/1796305888583-ab12981c.png",
+      "url": "https://www.teladochealth.com/",
+      "description": "Teladoc Health is a global virtual healthcare provider offering online medical consultations, telemedicine, and digital health solutions."
     },
     {
       "id": "pf-edu-2",
@@ -594,9 +594,9 @@
       "published": true,
       "title": "Interactive LMS & Live Class Portal",
       "category": "Education",
-      "image": "/uploads/demos/demo-corp-infra.jpg",
-      "url": "https://lms.demo.growthitsolution.com",
-      "description": "Full-featured learning management system with Zoom integration, automated MCQ exams, and verified digital certificates."
+      "image": "/uploads/1796305587523-16126731.png",
+      "url": "https://muktopaath.gov.bd/",
+      "description": "Muktopaath is a Bangladeshi e-learning platform offering online courses, skill development, and digital learning opportunities."
     },
     {
       "id": "pf-edu-3",
@@ -604,9 +604,9 @@
       "published": true,
       "title": "University Admission & Consultancy Hub",
       "category": "Education",
-      "image": "/uploads/demos/demo-marketing-seo.jpg",
-      "url": "https://studyabroad.demo.growthitsolution.com",
-      "description": "Global study abroad agency platform with university finder filters, IELTS mock test portal, and student CRM pipeline."
+      "image": "/uploads/1796305687811-24001b81.png",
+      "url": "https://www.ewubd.edu/",
+      "description": "East West University (EWU) is a reputed private university in Bangladesh, offering quality education, academic excellence, and research opportunities."
     },
     {
       "id": "pf-corp-2",
@@ -614,9 +614,9 @@
       "published": true,
       "title": "Enterprise Cloud Infrastructure HQ",
       "category": "Corporate",
-      "image": "/uploads/demos/demo-corp-email.jpg",
-      "url": "https://cloud.demo.growthitsolution.com",
-      "description": "Corporate IT systems showcase with SLA uptime monitors, B2B tender inquiry forms, and investor relations documentation."
+      "image": "/uploads/1796306000779-19092ca4.png",
+      "url": "https://jamunagroup.com.bd/",
+      "description": "Jamuna Group is a leading Bangladeshi conglomerate involved in manufacturing, real estate, electronics, textiles, and consumer products."
     },
     {
       "id": "pf-corp-3",
@@ -624,9 +624,9 @@
       "published": true,
       "title": "Executive Brand Identity & Digital Hub",
       "category": "Corporate",
-      "image": "/uploads/demos/demo-brand-identity.jpg",
-      "url": "https://brand.demo.growthitsolution.com",
-      "description": "Bespoke multinational group website with multi-subsidiary navigation, press kit downloads, and career portal."
+      "image": "/uploads/1796306107015-150cc73d.png",
+      "url": "https://www.bain.com/",
+      "description": "Bain & Company is a global management consulting firm providing business strategy, digital transformation, and organizational consulting services."
     },
     {
       "id": "pf-ecom-2",
@@ -634,9 +634,9 @@
       "published": true,
       "title": "Luxury Fashion & Apparel Boutique",
       "category": "E-commerce",
-      "image": "/uploads/demos/demo-fashion.jpg",
-      "url": "https://fashion.demo.growthitsolution.com",
-      "description": "Editorial luxury storefront with quick-size lookbooks, wishlist sync, bKash/Nagad/SSLCommerz checkout, and courier tracking."
+      "image": "/uploads/1796305063297-ff44460b.png",
+      "url": "https://www.khaasfood.com/",
+      "description": "Khaas Food is a Bangladeshi online grocery brand offering quality food products, natural ingredients, and everyday essentials."
     },
     {
       "id": "pf-ecom-3",
@@ -644,9 +644,9 @@
       "published": true,
       "title": "Mobile Flash-Sale Marketplace App",
       "category": "E-commerce",
-      "image": "/uploads/demos/demo-app-ecommerce.jpg",
-      "url": "https://mart.demo.growthitsolution.com",
-      "description": "High-speed multi-vendor marketplace with 3D product previews, live flash deals, and omnichannel order management."
+      "image": "/uploads/1796305159729-5cd48475.png",
+      "url": "https://www.startech.com.bd/",
+      "description": "Star Tech is a leading technology retailer in Bangladesh, offering computers, laptops, gadgets, accessories, and IT solutions."
     }
   ],
   "caseStudies": [
@@ -1156,19 +1156,7 @@
       "applyEmail": "career@growthitsolution.com"
     }
   ],
-  "leads": [
-    {
-      "id": "9140cdf185",
-      "createdAt": "2026-11-08T04:50:06.071Z",
-      "status": "contacted",
-      "type": "quote",
-      "name": "Jane Doe",
-      "phone": "01711111111",
-      "email": "jane@example.com",
-      "service": "Web Development",
-      "message": "I want a modern business website"
-    }
-  ],
+  "leads": [],
   "admin": {
     "username": "admin",
     "hash": "$2b$10$RAls6jVNK5oIRAHXlyfxAeqeyltFuMsUcKcJuvQhe26d6cwehBGtG",
@@ -1180,72 +1168,51 @@
       "id": "celeb1",
       "order": 1,
       "published": true,
-      "name": "Samiha Akter (Riana)",
+      "name": "Samanta Parveg",
       "role": "Top Fashion & Commercial Model",
-      "budget": "৳10,000",
+      "budget": "",
       "image": "/uploads/celebrity-1.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "850K+ Followers",
       "bio": "Specializes in high-fashion apparel, luxury cosmetic brand endorsements, and dynamic digital commercial shoots.",
       "originalBudget": "৳50,000",
-      "discountBadge": "10% OFF"
-    },
-    {
-      "id": "celeb2",
-      "order": 2,
-      "published": true,
-      "name": "Tanvir Hossen",
-      "role": "Viral Digital Influencer & Actor",
-      "budget": "৳25,000",
-      "image": "/uploads/celebrity-2.jpg",
-      "videoUrl": "/uploads/1796288699020-89dc59b1.mp4",
-      "followers": "1.4M+ Followers",
-      "bio": "Engaging youth icon with millions of views across Facebook and TikTok, perfect for tech gadgets, food, and e-commerce campaigns.",
-      "originalBudget": "৳35,000",
-      "discountBadge": "28% OFF"
-    },
-    {
-      "id": "celeb3",
-      "order": 3,
-      "published": true,
-      "name": "Kazi Asaduzzaman",
-      "role": "Senior Drama Actor & Brand Ambassador",
-      "budget": "৳80,000",
-      "image": "/uploads/celebrity-3.jpg",
-      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      "followers": "Trusted National Icon",
-      "bio": "Over 20 years in television drama and cinema. Best suited for corporate trust, financial institutions, real estate, and healthcare brands.",
-      "originalBudget": "৳50,000",
       "discountBadge": ""
     },
     {
-      "id": "celeb4",
-      "order": 4,
+      "id": "1ec5237234",
+      "createdAt": "2026-12-03T12:47:54.345Z",
       "published": true,
-      "name": "Mehnaz Kabir",
-      "role": "Prime TV Actress & Event Showstopper",
-      "budget": "৳45,000",
-      "image": "/uploads/celebrity-4.jpg",
-      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      "followers": "2.1M+ Reach",
-      "bio": "Nationally renowned television actress and presenter. Delivers high credibility and mass appeal for brand launch TVCs and social commercials.",
-      "originalBudget": "৳60,000",
-      "discountBadge": "25% OFF"
+      "name": "Rocky Khan",
+      "budget": "৳22,000",
+      "originalBudget": "",
+      "discountBadge": "",
+      "image": "/uploads/1796302065512-6f127541.jpg",
+      "videoUrl": "/uploads/1796302237261-4c434264.mp4",
+      "order": 2
     },
     {
-      "id": "9e6dc09206",
-      "createdAt": "2026-11-09T10:28:32.658Z",
+      "id": "76fdc79565",
+      "createdAt": "2026-12-03T13:00:40.106Z",
       "published": true,
-      "name": "shanto rohoman",
-      "role": "Viral Digital Influencer & Actor",
-      "budget": "21,000",
-      "image": "/uploads/1794220058299-122a0f56.jpg",
-      "videoUrl": "https://www.youtube.com/watch?v=_kLL3DBeLUM",
-      "followers": "2.1m",
-      "bio": "",
-      "order": 5,
-      "originalBudget": "৳30,000",
-      "discountBadge": "30% OFF"
+      "name": "Kazi Hayat",
+      "budget": "৳27,000",
+      "originalBudget": "",
+      "discountBadge": "",
+      "image": "/uploads/1796302787434-30c6c827.png",
+      "videoUrl": "/uploads/1796302797585-c2709ac7.mp4",
+      "order": 3
+    },
+    {
+      "id": "87ba81c338",
+      "createdAt": "2026-12-03T13:05:01.872Z",
+      "published": true,
+      "name": "Abdullah Rana ",
+      "budget": "৳25,000",
+      "originalBudget": "",
+      "discountBadge": "",
+      "image": "/uploads/1796302988953-101bdec0.webp",
+      "videoUrl": "/uploads/1796303098121-ec3fbfd7.mp4",
+      "order": 4
     }
   ]
 }
