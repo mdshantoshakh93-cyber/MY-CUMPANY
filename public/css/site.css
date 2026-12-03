@@ -346,6 +346,11 @@ figure.card, .quote{margin:0!important;}
   flex-shrink:0;
   opacity:.92;
 }
+.sec.dark .project{padding:20px 22px 24px}
+.project-cat-bar{display:flex;align-items:center;margin-bottom:12px;min-height:26px}
+.sec.dark .project .project-cat-pill{position:static;display:inline-flex;align-items:center;background:linear-gradient(135deg,#ea1e24,#d9161c);color:#fff;font-weight:700;font-size:.74rem;padding:5px 13px;border-radius:99px;box-shadow:0 4px 12px rgba(234,30,36,.35)}
+.project .thumb{border-radius:12px;overflow:hidden}
+.project .pbody{padding:18px 2px 0}
 .sec.dark .project .badge{background:#ea1e24;color:#fff}
 .sec.dark .btn-dark{background:#fff;color:#050819}
 .sec.dark .btn-dark:hover{background:#ea1e24;color:#fff}
@@ -1219,7 +1224,19 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   /* 3. Portfolio Cards */
   .portfolio-grid .project,
   .grid:has(>.project) .project{
-    padding:0!important;
+    padding:10px 10px 12px!important;
+  }
+  .portfolio-grid .project-cat-bar,
+  .grid:has(>.project) .project-cat-bar{
+    margin-bottom:8px!important;
+    min-height:20px!important;
+  }
+  .portfolio-grid .project-cat-pill,
+  .grid:has(>.project) .project-cat-pill{
+    font-size:.64rem!important;
+    padding:3px 9px!important;
+    border-radius:99px!important;
+    position:static!important;
   }
   .portfolio-grid .thumb,
   .grid:has(>.project) .thumb{
@@ -1227,6 +1244,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
     width:100%!important;
     overflow:hidden!important;
     position:relative!important;
+    border-radius:10px!important;
   }
   .portfolio-grid .thumb img,
   .grid:has(>.project) .thumb img{
@@ -1234,18 +1252,9 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
     height:100%!important;
     object-fit:cover!important;
   }
-  .portfolio-grid .thumb .badge,
-  .grid:has(>.project) .thumb .badge{
-    font-size:.62rem!important;
-    padding:2px 6px!important;
-    top:6px!important;
-    left:6px!important;
-    border-radius:6px!important;
-    position:absolute!important;
-  }
   .portfolio-grid .pbody,
   .grid:has(>.project) .pbody{
-    padding:10px 10px 12px!important;
+    padding:10px 0 0!important;
     display:flex!important;
     flex-direction:column!important;
     flex:1!important;
@@ -1477,7 +1486,9 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   .testimonials-grid .quote{
     padding:10px 8px 8px!important;
   }
-  .portfolio-grid .pbody,
+  .portfolio-grid .pbody{
+    padding:8px 0 0!important;
+  }
   .blog-grid .pbody{
     padding:8px 8px 10px!important;
   }
