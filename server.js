@@ -18,7 +18,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '6mb' }));
 
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -39,9 +39,9 @@ setInterval(() => hits.clear(), 60 * 60 * 1000).unref();
 
 const slugify = (s) => String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'item';
 const clean = (v) => {
-  if (typeof v === 'string') return v.slice(0, 20000);
+  if (typeof v === 'string') return v.slice(0, 1500000);
   if (typeof v === 'number' || typeof v === 'boolean') return v;
-  return v == null ? '' : String(v).slice(0, 20000);
+  return v == null ? '' : String(v).slice(0, 1500000);
 };
 const cleanObj = (o) => { const r = {}; for (const k of Object.keys(o || {})) { if (['id', 'createdAt'].includes(k)) continue; r[k] = clean(o[k]); } return r; };
 
@@ -136,13 +136,10 @@ app.get('/api/admin/all', auth, (req, res) => {
 });
 
 app.get('/api/admin/backup', auth, (req, res) => {
-  const dbFile = path.join(__dirname, 'data', 'db.json');
-  if (fs.existsSync(dbFile)) {
-    const dateStr = new Date().toISOString().slice(0, 10);
-    res.download(dbFile, `growth-it-db-backup-${dateStr}.json`);
-  } else {
-    res.status(404).json({ error: 'Database file not found' });
-  }
+  const dateStr = new Date().toISOString().slice(0, 10);
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="growth-it-db-backup-${dateStr}.json"`);
+  res.send(JSON.stringify(db(), null, 2));
 });
 
 app.get('/api/admin/download-code', auth, (req, res) => {
@@ -232,10 +229,7 @@ const UP = path.join(__dirname, 'public', 'uploads');
 try { fs.mkdirSync(UP, { recursive: true }); } catch (e) {}
 const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'application/pdf': '.pdf' };
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: UP,
-    filename: (req, file, cb) => cb(null, Date.now() + '-' + crypto.randomBytes(4).toString('hex') + ALLOWED[file.mimetype])
-  }),
+  storage: multer.memoryStorage(),
   limits: { fileSize: 8 * 1024 * 1024 },
   fileFilter: (req, file, cb) => (ALLOWED[file.mimetype] ? cb(null, true) : cb(new Error('Only JPG, PNG, WEBP, GIF or PDF files are allowed')))
 });
@@ -244,24 +238,57 @@ app.post('/api/admin/upload', auth, (req, res) => {
     if (err) return res.status(400).json({ error: err.message });
     if (!req.file) return res.status(400).json({ error: 'No file' });
 
-    // Optimize images (JPG, PNG, WEBP) to max 1600px width/height
-    const filePath = req.file.path;
     const mime = req.file.mimetype;
-    if (['image/jpeg', 'image/png', 'image/webp'].includes(mime)) {
+    const isRasterImg = ['image/jpeg', 'image/png', 'image/webp'].includes(mime);
+    let outBuffer = req.file.buffer;
+
+    // Optimize images (JPG, PNG, WEBP) to max 1600px (1000px WebP on serverless)
+    if (isRasterImg) {
       try {
-        const tmpOpt = filePath + '.opt';
-        await sharp(filePath)
-          .rotate()
-          .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
-          .toFile(tmpOpt);
-        fs.unlinkSync(filePath);
-        fs.renameSync(tmpOpt, filePath);
+        if (process.env.VERCEL) {
+          outBuffer = await sharp(req.file.buffer)
+            .rotate()
+            .resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true })
+            .webp({ quality: 80 })
+            .toBuffer();
+        } else {
+          outBuffer = await sharp(req.file.buffer)
+            .rotate()
+            .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+            .toBuffer();
+        }
       } catch (optErr) {
         console.warn('Image optimization skipped:', optErr.message);
       }
     }
 
-    res.json({ url: '/uploads/' + req.file.filename });
+    // Try saving locally to public/uploads when writable; fall back to inline Data URL on read-only hosts (Vercel)
+    if (!process.env.VERCEL) {
+      try {
+        fs.mkdirSync(UP, { recursive: true });
+        const filename = Date.now() + '-' + crypto.randomBytes(4).toString('hex') + ALLOWED[mime];
+        fs.writeFileSync(path.join(UP, filename), outBuffer);
+        return res.json({ url: '/uploads/' + filename });
+      } catch (writeErr) {
+        console.warn('Local upload write failed, falling back to inline data URL:', writeErr.message);
+      }
+    }
+
+    // Read-only / Vercel fallback: compress raster image to compact WebP Data URL if not already
+    if (isRasterImg && !process.env.VERCEL) {
+      try {
+        outBuffer = await sharp(req.file.buffer)
+          .rotate()
+          .resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true })
+          .webp({ quality: 80 })
+          .toBuffer();
+      } catch (e) {}
+    }
+    const outMime = isRasterImg ? 'image/webp' : mime;
+    if (outBuffer.length > 1000000) {
+      return res.status(400).json({ error: 'File is too large for serverless inline upload (max 1 MB after compression).' });
+    }
+    res.json({ url: `data:${outMime};base64,${outBuffer.toString('base64')}`, serverless: true });
   });
 });
 
