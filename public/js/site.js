@@ -103,7 +103,9 @@
   }
   function closeModals() {
     $$('.modal.open').forEach(function (m) {
-      m.querySelectorAll('video').forEach(function (vid) { try { vid.pause(); } catch (err) {} });
+      m.querySelectorAll('video').forEach(function (vid) {
+        try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (err) {}
+      });
       m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
       if (m.classList.contains('dyn')) setTimeout(function () { m.remove(); }, 300);
     });
@@ -131,8 +133,9 @@
     /* video popup */
     var v = e.target.closest('[data-video]');
     if (v) {
-      var id = v.getAttribute('data-video') || '';
+      var id = (v.getAttribute('data-video') || '').trim();
       var vtype = v.getAttribute('data-video-type') || '';
+      if (!id) return;
       lastActiveElement = d.activeElement;
       var m2 = d.createElement('div');
       m2.className = 'modal dyn';
@@ -148,14 +151,25 @@
       closeBtn.setAttribute('aria-label', 'Close video');
       closeBtn.textContent = '×';
       box.appendChild(closeBtn);
-      if (vtype === 'file' || !/^[A-Za-z0-9_-]{11}$/.test(id)) {
-        var videoEl = d.createElement('video');
+      var isFile = vtype === 'file' || !/^[A-Za-z0-9_-]{11}$/.test(id);
+      var videoEl = null;
+      if (isFile) {
+        videoEl = d.createElement('video');
         videoEl.src = id;
         videoEl.controls = true;
         videoEl.autoplay = true;
         videoEl.playsInline = true;
         videoEl.setAttribute('playsinline', '');
+        videoEl.setAttribute('controlsList', 'nodownload');
         videoEl.preload = 'auto';
+        videoEl.addEventListener('error', function () {
+          if (box.querySelector('.video-err')) return;
+          var err = d.createElement('div');
+          err.className = 'video-err';
+          err.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#f8fafc;background:rgba(5,8,25,.92);font-size:.95rem;';
+          err.innerHTML = '<div><p style="margin:0 0 10px;color:#fca5a5;font-weight:700;">Video could not be loaded cleanly in this browser.</p><a class="btn btn-primary" href="' + encodeURI(id) + '" target="_blank" rel="noopener">Open / Download Video ↗</a></div>';
+          box.appendChild(err);
+        });
         box.appendChild(videoEl);
       } else {
         var iframe = d.createElement('iframe');
@@ -166,7 +180,20 @@
         box.appendChild(iframe);
       }
       m2.appendChild(box);
-      d.body.appendChild(m2); requestAnimationFrame(function () { m2.classList.add('open'); }); d.body.style.overflow = 'hidden';
+      d.body.appendChild(m2);
+      d.body.style.overflow = 'hidden';
+      requestAnimationFrame(function () {
+        m2.classList.add('open');
+        if (videoEl) {
+          var p = videoEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {
+              videoEl.muted = true;
+              videoEl.play().catch(function () {});
+            });
+          }
+        }
+      });
       return;
     }
 

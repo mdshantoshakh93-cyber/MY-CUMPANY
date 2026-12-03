@@ -1182,13 +1182,13 @@
       "published": true,
       "name": "Samiha Akter (Riana)",
       "role": "Top Fashion & Commercial Model",
-      "budget": "৳35,000",
+      "budget": "৳30,000",
       "image": "/uploads/celebrity-1.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "850K+ Followers",
       "bio": "Specializes in high-fashion apparel, luxury cosmetic brand endorsements, and dynamic digital commercial shoots.",
       "originalBudget": "৳50,000",
-      "discountBadge": "30% OFF"
+      "discountBadge": "10% OFF"
     },
     {
       "id": "celeb2",
@@ -1198,7 +1198,7 @@
       "role": "Viral Digital Influencer & Actor",
       "budget": "৳25,000",
       "image": "/uploads/celebrity-2.jpg",
-      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "videoUrl": "/uploads/1796288699020-89dc59b1.mp4",
       "followers": "1.4M+ Followers",
       "bio": "Engaging youth icon with millions of views across Facebook and TikTok, perfect for tech gadgets, food, and e-commerce campaigns.",
       "originalBudget": "৳35,000",
@@ -1210,7 +1210,7 @@
       "published": true,
       "name": "Kazi Asaduzzaman",
       "role": "Senior Drama Actor & Brand Ambassador",
-      "budget": "৳60,000",
+      "budget": "",
       "image": "/uploads/celebrity-3.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "followers": "Trusted National Icon",
