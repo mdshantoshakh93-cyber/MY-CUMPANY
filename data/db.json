@@ -8,7 +8,7 @@
     "phone": "+8801999281162",
     "whatsapp": "8801999281162",
     "email": "info@growthitsolution.com",
-    "address": "Dhaka, Bangladesh (Global Remote Delivery Worldwide)",
+    "address": "Global Remote Engineering Studio · Serving Worldwide",
     "mapUrl": "",
     "mapEmbed": "",
     "facebook": "https://www.facebook.com/growthitsolution",
@@ -17,7 +17,7 @@
     "twitter": "",
     "companyProfileUrl": "",
     "careerUrl": "",
-    "footerAbout": "Growth IT Solution is a full-service international IT & digital solutions company serving clients across the United States, United Kingdom, Canada, Australia, Europe, the Middle East, and Bangladesh.",
+    "footerAbout": "Growth IT Solution is a full-service international IT & digital solutions company serving businesses across North America, Europe, the UK, Australia, the Middle East, and worldwide.",
     "primaryColor": "#ea1e24",
     "accentColor": "#f97316",
     "darkColor": "#050819",
@@ -311,38 +311,6 @@
       ]
     },
     {
-      "id": "seed-celebrity-ad",
-      "order": 8,
-      "published": false,
-      "title": "Celebrity Model Ad",
-      "slug": "celebrity-model-ad",
-      "short": "Premium promotional video and photoshoot campaigns featuring top celebrities, influencers, and professional models.",
-      "description": "Elevate your brand authority and skyrocket consumer trust with professional celebrity endorsements and high-end model ad campaigns.\n\nFrom celebrity casting, scriptwriting, professional 4K cinema studio and outdoor video production, to high-fashion commercial photoshoots—Growth IT Solution handles the complete production cycle to deliver commercial ads that convert viewers into loyal customers.",
-      "features": "Top celebrity & popular influencer casting\nProfessional male & female commercial models\nFull scriptwriting & creative storyboard\nCinema-grade 4K video shoot & post-production\nHigh-fashion studio & outdoor photoshoots\nUsage rights & commercial licensing management",
-      "items": "Celebrity Video Endorsement\nTop Influencer Review & Unboxing\nProfessional Model Photoshoot\nTVC & Digital Commercial Video\nFashion & Apparel Brand Shoots\nHero Social Media Commercials",
-      "heroImage": "/uploads/celebrity-model-ad-hero.jpg",
-      "demos": [
-        {
-          "id": "demo-celeb-1",
-          "name": "Luxury Brand Cinema 4K TVC Commercial",
-          "url": "https://celebrity-tvc.demo.growthitsolution.com",
-          "preview": "/uploads/demos/demo-celeb-tvc.jpg"
-        },
-        {
-          "id": "demo-celeb-2",
-          "name": "Celebrity Tech & Brand Ambassador Endorsement",
-          "url": "https://brand-ambassador.demo.growthitsolution.com",
-          "preview": "/uploads/demos/demo-celeb-tech.jpg"
-        },
-        {
-          "id": "demo-celeb-3",
-          "name": "Fashion & Beauty Model Commercial Studio",
-          "url": "https://fashion-model.demo.growthitsolution.com",
-          "preview": "/uploads/demos/demo-celeb-cosmetics.jpg"
-        }
-      ]
-    },
-    {
       "id": "seed-google-ads-recovery",
       "order": 9,
       "published": true,
@@ -499,7 +467,7 @@
       "category": "Healthcare",
       "image": "/uploads/1796304622463-74556211.png",
       "url": "https://labaid.com.bd",
-      "description": "Labaid is a leading healthcare provider in Bangladesh, offering advanced medical services, diagnostic facilities, and patient-focused healthcare solutions."
+      "description": "Labaid is a modern multi-specialty healthcare provider, offering advanced medical services, diagnostic facilities, and patient-focused healthcare solutions."
     },
     {
       "id": "seed21",
@@ -509,7 +477,7 @@
       "category": "Education",
       "image": "/uploads/1796304527041-4a322eb8.png",
       "url": "https://www.bracu.ac.bd",
-      "description": "BRAC University is a leading private university in Bangladesh, offering quality higher education, modern learning facilities, and innovative academic programs."
+      "description": "BRAC University is a modern research and higher-education institution, offering quality higher education, modern learning facilities, and innovative academic programs."
     },
     {
       "id": "seed20",
@@ -519,7 +487,7 @@
       "category": "Corporate",
       "image": "/uploads/1796304949633-1a7ce4de.png",
       "url": "https://tkgroupbd.com/",
-      "description": "TK Group is a leading Bangladeshi business conglomerate involved in manufacturing, food products, commodities, and consumer goods."
+      "description": "TK Group is a diversified industrial and enterprise conglomerate involved in manufacturing, food products, commodities, and consumer goods."
     },
     {
       "id": "seed19",
@@ -579,7 +547,7 @@
       "category": "Healthcare",
       "image": "/uploads/1796305804856-392461e1.png",
       "url": "https://www.populardiagnostic.com/",
-      "description": "Popular Diagnostic Centre is a leading healthcare provider in Bangladesh, offering diagnostic testing, medical consultations, and advanced healthcare services."
+      "description": "Popular Diagnostic Centre is a modern multi-specialty healthcare provider, offering diagnostic testing, medical consultations, and advanced healthcare services."
     },
     {
       "id": "pf-health-3",
@@ -599,7 +567,7 @@
       "category": "Education",
       "image": "/uploads/1796305587523-16126731.png",
       "url": "https://muktopaath.gov.bd/",
-      "description": "Muktopaath is a Bangladeshi e-learning platform offering online courses, skill development, and digital learning opportunities."
+      "description": "Muktopaath is a scalable cloud e-learning platform offering online courses, skill development, and digital learning opportunities."
     },
     {
       "id": "pf-edu-3",
@@ -609,7 +577,7 @@
       "category": "Education",
       "image": "/uploads/1796305687811-24001b81.png",
       "url": "https://www.ewubd.edu/",
-      "description": "East West University (EWU) is a reputed private university in Bangladesh, offering quality education, academic excellence, and research opportunities."
+      "description": "East West University (EWU) is an accredited higher-education institution, offering quality education, academic excellence, and research opportunities."
     },
     {
       "id": "pf-corp-2",
@@ -619,7 +587,7 @@
       "category": "Corporate",
       "image": "/uploads/1796306000779-19092ca4.png",
       "url": "https://jamunagroup.com.bd/",
-      "description": "Jamuna Group is a leading Bangladeshi conglomerate involved in manufacturing, real estate, electronics, textiles, and consumer products."
+      "description": "Jamuna Group is an international multi-sector industrial conglomerate involved in manufacturing, real estate, electronics, textiles, and consumer products."
     },
     {
       "id": "pf-corp-3",
@@ -639,7 +607,7 @@
       "category": "E-commerce",
       "image": "/uploads/1796305063297-ff44460b.png",
       "url": "https://www.khaasfood.com/",
-      "description": "Khaas Food is a Bangladeshi online grocery brand offering quality food products, natural ingredients, and everyday essentials."
+      "description": "Khaas Food is a fast-growing direct-to-consumer grocery & wellness brand offering quality food products, natural ingredients, and everyday essentials."
     },
     {
       "id": "pf-ecom-3",
@@ -649,7 +617,7 @@
       "category": "E-commerce",
       "image": "/uploads/1796305159729-5cd48475.png",
       "url": "https://www.startech.com.bd/",
-      "description": "Star Tech is a leading technology retailer in Bangladesh, offering computers, laptops, gadgets, accessories, and IT solutions."
+      "description": "Star Tech is a leading multi-channel technology and hardware retailer, offering computers, laptops, gadgets, accessories, and IT solutions."
     }
   ],
   "caseStudies": [
@@ -1009,11 +977,11 @@
       "order": 3,
       "published": true,
       "type": "newsroom",
-      "title": "Growth IT Solution Unveils Exclusive 4K TVC & Celebrity Ambassador Studio",
+      "title": "Growth IT Solution Launches Enterprise Cloud & SaaS Automation Practice",
       "date": "2026-10-05",
-      "image": "/uploads/demos/demo-celeb-tvc.jpg",
-      "url": "https://growthitsolution.com/celebrity-model-ad",
-      "description": "Partnering with top commercial actors, fashion models, and mega-influencers to offer cinema-grade promotional TVCs, outdoor billboard campaigns, and high-conversion social ad productions."
+      "image": "/uploads/demos/demo-erp.jpg",
+      "url": "https://growthitsolution.com/services/software-development",
+      "description": "Expanding custom cloud engineering, API integrations, and automated business workflow systems for international clients."
     },
     {
       "id": "media-photo-1",
@@ -1031,11 +999,11 @@
       "order": 2,
       "published": true,
       "type": "photo-gallery",
-      "title": "Cinema Commercial Production On-Set Shoot",
+      "title": "International Enterprise UI/UX & Conversion Architecture Sprint",
       "date": "2026-10-18",
-      "image": "/uploads/demos/demo-celeb-cosmetics.jpg",
+      "image": "/uploads/demos/demo-corp-portal.jpg",
       "url": "",
-      "description": "Behind the scenes of our 4K video shoot featuring leading commercial models."
+      "description": "Collaborative engineering and product design workshop delivering high-speed, responsive web platforms."
     },
     {
       "id": "media-photo-3",
@@ -1075,11 +1043,11 @@
       "order": 3,
       "published": true,
       "type": "video-gallery",
-      "title": "Behind The Scenes: Luxury Brand 4K Commercial Shoot",
+      "title": "Google Ads Suspension Diagnostics & Technical Policy Compliance Guide",
       "date": "2026-09-30",
-      "image": "/uploads/demos/demo-celeb-tech.jpg",
+      "image": "/uploads/demos/demo-marketing-seo.jpg",
       "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      "description": "Exclusive backstage access to our cinema studio setup, lighting rigs, and director cuts."
+      "description": "Walkthrough of how our certified policy specialists resolve Circumventing Systems and Merchant Center flags globally."
     },
     {
       "id": "media-event-1",
@@ -1124,8 +1092,8 @@
       "department": "Engineering",
       "experience": "3+ Years Exp",
       "jobType": "Full-time · Hybrid",
-      "location": "Dhanmondi, Dhaka",
-      "salary": "৳ 70,000 – ৳ 120,000 / mo",
+      "location": "Remote Worldwide · Hybrid",
+      "salary": "Competitive USD ($) Package + Performance Bonus",
       "tags": "Node.js, React, PostgreSQL, Docker, AWS",
       "description": "Lead backend API development and scalable microservices. Build modern full-stack architectures for high-traffic enterprise platforms and SaaS products.",
       "applyEmail": "career@growthitsolution.com"
@@ -1138,8 +1106,8 @@
       "department": "Marketing",
       "experience": "2+ Years Exp",
       "jobType": "Full-time · On-site",
-      "location": "Dhanmondi, Dhaka",
-      "salary": "৳ 45,000 – ৳ 85,000 / mo + Commission",
+      "location": "Remote Worldwide · Hybrid",
+      "salary": "Competitive USD ($) Package + Performance Bonus",
       "tags": "Meta Ads, Google Ads, TikTok Ads, CAPI, ROAS Scaling",
       "description": "Manage high-budget client campaigns on Meta, Google and TikTok. Optimize funnel conversions, lead generation, and ROAS with data-driven analytics.",
       "applyEmail": "career@growthitsolution.com"
@@ -1152,8 +1120,8 @@
       "department": "Creative Studio",
       "experience": "2+ Years Exp",
       "jobType": "Full-time · On-site",
-      "location": "Dhanmondi, Dhaka",
-      "salary": "৳ 50,000 – ৳ 90,000 / mo",
+      "location": "Remote Worldwide · Hybrid",
+      "salary": "Competitive USD ($) Package + Performance Bonus",
       "tags": "Figma, Design Systems, Wireframing, 3D Assets, Prototyping",
       "description": "Create intuitive UI architectures, design systems, and responsive user flows for enterprise clients and digital consumer applications.",
       "applyEmail": "career@growthitsolution.com"
@@ -1166,58 +1134,6 @@
     "secret": "19519f0ff51129847d6a81f7b27ffc602a56edbb203d3a9e4aa3d450a1a1a17c",
     "mustChange": true
   },
-  "celebrities": [
-    {
-      "id": "celeb1",
-      "order": 1,
-      "published": true,
-      "name": "Samanta Parveg",
-      "role": "Top Fashion & Commercial Model",
-      "budget": "৳45,000",
-      "image": "/uploads/celebrity-1.jpg",
-      "videoUrl": "/uploads/1796306842323-8541350f.mp4",
-      "followers": "850K+ Followers",
-      "bio": "Specializes in high-fashion apparel, luxury cosmetic brand endorsements, and dynamic digital commercial shoots.",
-      "originalBudget": "",
-      "discountBadge": ""
-    },
-    {
-      "id": "1ec5237234",
-      "createdAt": "2026-12-03T12:47:54.345Z",
-      "published": true,
-      "name": "Rocky Khan",
-      "budget": "৳22,000",
-      "originalBudget": "",
-      "discountBadge": "",
-      "image": "/uploads/1796302065512-6f127541.jpg",
-      "videoUrl": "/uploads/1796302237261-4c434264.mp4",
-      "order": 2
-    },
-    {
-      "id": "76fdc79565",
-      "createdAt": "2026-12-03T13:00:40.106Z",
-      "published": true,
-      "name": "Kazi Hayat",
-      "budget": "৳27,000",
-      "originalBudget": "",
-      "discountBadge": "",
-      "image": "/uploads/1796302787434-30c6c827.png",
-      "videoUrl": "/uploads/1796302797585-c2709ac7.mp4",
-      "order": 3
-    },
-    {
-      "id": "87ba81c338",
-      "createdAt": "2026-12-03T13:05:01.872Z",
-      "published": true,
-      "name": "Abdullah Rana ",
-      "budget": "৳25,000",
-      "originalBudget": "",
-      "discountBadge": "",
-      "image": "/uploads/1796302988953-101bdec0.webp",
-      "videoUrl": "/uploads/1796303098121-ec3fbfd7.mp4",
-      "order": 4
-    }
-  ],
   "subscriptions": [
     {
       "id": "seed48",

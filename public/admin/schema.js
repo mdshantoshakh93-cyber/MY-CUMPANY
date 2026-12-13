@@ -15,8 +15,8 @@ window.SCHEMA = {
     F('primaryColor', 'Main colour', 'color'), F('accentColor', 'Accent colour', 'color'), F('darkColor', 'Dark background colour', 'color'),
     F('defaultCurrency', 'Default price currency', 'select', { options: ['USD', 'BDT'] }),
     F('autoFxConvert', 'Enable live USD -> BDT exchange-rate conversion (no invented fallback rates)', 'checkbox'),
-    F('bkashNumber', 'bKash payment number (Bangladesh BDT orders)'),
-    F('nagadNumber', 'Nagad payment number (Bangladesh BDT orders)'),
+    F('bkashNumber', 'Optional bKash payment number (regional BDT orders)'),
+    F('nagadNumber', 'Optional Nagad payment number (regional BDT orders)'),
     F('siteUrl', 'Website address (e.g. https://growthitsolution.com)'),
     F('metaTitle', 'SEO title (home page)'), F('metaDescription', 'SEO description', 'textarea'), F('ogImage', 'Social share image', 'image')
   ] },
@@ -27,15 +27,6 @@ window.SCHEMA = {
   about: { label: 'About Page', icon: 'ℹ', singleton: true, help: 'Text used on the home page and the About page.', fields: [
     F('whoTitle', 'Page title'), F('title', 'Heading'), F('text', 'Description (blank line = new paragraph)', 'textarea', { rows: 8 }),
     F('bullets', 'Bullet points (one per line)', 'lines'), F('image', 'Image', 'image'), F('mission', 'Mission', 'textarea'), F('vision', 'Vision', 'textarea')
-  ] },
-  celebrities: { label: 'Celebrity Models', icon: '🌟', title: 'name', sub: 'budget', image: 'image', help: 'Celebrities, models and influencers available for promotional video ads and photoshoot campaigns.', fields: [
-    F('name', 'Celebrity Name'),
-    F('budget', 'Offer / Current Price', 'text', { hint: 'e.g. ৳30,000 — Price shown boldly on website (what client pays right now)' }),
-    F('originalBudget', 'Regular Price Before Discount (Leave blank = No Offer)', 'text', { hint: 'e.g. ৳50,000 — Crossed out only when different from Current Price' }),
-    F('discountBadge', 'Discount Badge / % (Leave blank = No Badge)', 'text', { hint: 'e.g. 10% OFF or SPECIAL OFFER — Clear this to hide the offer badge' }),
-    F('image', 'Celebrity Photo', 'image'),
-    F('videoUrl', 'Demo Video (Upload HD Video or Paste Link)', 'video', { hint: 'Upload an HD MP4/WebM/MOV video directly or paste a YouTube / MP4 link' }),
-    PUB
   ] },
   team: { label: 'Team Members', icon: '👥', title: 'name', sub: 'role', image: 'image', help: 'Your company team members, their photos and the services they provide.', fields: [
     F('department', 'Department / Category', 'text', { hint: 'e.g. MANAGEMENT, DEVELOPMENT' }),
