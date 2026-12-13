@@ -20,6 +20,11 @@
     if (nav && nav.classList.contains('open')) {
       nav.classList.remove('open');
       if (burger) burger.setAttribute('aria-expanded', 'false');
+      $$('.has-dd.open').forEach(function (x) {
+        x.classList.remove('open');
+        var trigger = $('a', x);
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
       d.body.style.overflow = '';
     }
   }
@@ -31,17 +36,21 @@
     });
   }
   $$('.has-dd > a').forEach(function (a) {
+    a.setAttribute('aria-expanded', 'false');
     a.addEventListener('click', function (e) {
-      if (window.matchMedia('(max-width:1280px)').matches) {
+      if (window.matchMedia('(max-width:1240px)').matches) {
         var li = a.parentNode;
-        if (!li.classList.contains('open')) {
-          e.preventDefault();
-          $$('.has-dd.open').forEach(function (x) { if (x !== li) x.classList.remove('open'); });
-          li.classList.add('open');
-        } else {
-          e.preventDefault();
-          li.classList.remove('open');
-        }
+        e.preventDefault();
+        var willOpen = !li.classList.contains('open');
+        $$('.has-dd.open').forEach(function (x) {
+          if (x !== li) {
+            x.classList.remove('open');
+            var t = $('a', x);
+            if (t) t.setAttribute('aria-expanded', 'false');
+          }
+        });
+        li.classList.toggle('open', willOpen);
+        a.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
       }
     });
   });
