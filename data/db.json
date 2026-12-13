@@ -1,14 +1,14 @@
 {
   "settings": {
     "siteName": "Growth IT Solution",
-    "tagline": "Engineering digital products that scale and convert",
+    "tagline": "Global Software Engineering, Cloud Systems & Digital Growth",
     "logoImage": "/uploads/gis-logo-light.png",
     "favicon": "/uploads/gis-logo.png",
     "siteUrl": "",
     "phone": "+8801999281162",
     "whatsapp": "8801999281162",
     "email": "info@growthitsolution.com",
-    "address": "Your office address, Dhaka, Bangladesh",
+    "address": "Dhaka, Bangladesh (Global Remote Delivery Worldwide)",
     "mapUrl": "",
     "mapEmbed": "",
     "facebook": "https://www.facebook.com/growthitsolution",
@@ -17,14 +17,14 @@
     "twitter": "",
     "companyProfileUrl": "",
     "careerUrl": "",
-    "footerAbout": "Growth IT Solution is a full-service IT company. We design, build and market digital products that help businesses grow.",
+    "footerAbout": "Growth IT Solution is a full-service international IT & digital solutions company serving clients across the United States, United Kingdom, Canada, Australia, Europe, the Middle East, and Bangladesh.",
     "primaryColor": "#ea1e24",
     "accentColor": "#f97316",
     "darkColor": "#050819",
     "defaultCurrency": "USD",
     "showWhatsApp": true,
-    "metaTitle": "Growth IT Solution | Web, Software & Digital Marketing Company",
-    "metaDescription": "Growth IT Solution builds professional websites, e-commerce stores, custom software, mobile apps and digital marketing campaigns for growing businesses.",
+    "metaTitle": "Growth IT Solution | Global Web, Software & Digital Solutions Company",
+    "metaDescription": "Growth IT Solution engineers custom websites, enterprise software, SaaS products, mobile apps, and digital growth campaigns for businesses worldwide.",
     "ogImage": "",
     "messenger": "https://m.me/growthitsolution",
     "autoFxConvert": true,
@@ -32,9 +32,9 @@
     "nagadNumber": "+8801999281162"
   },
   "hero": {
-    "eyebrow": "Digital Products & Professional IT Services",
-    "title": "Helping Global Brands With Digital Products & Professional IT Services",
-    "subtitle": "From a single landing page to enterprise software, one team handles design, development, launch and growth.",
+    "eyebrow": "Global IT & Digital Solutions Partner",
+    "title": "Helping Global Brands With Digital Products & Enterprise IT Services",
+    "subtitle": "From custom web platforms and SaaS applications to mobile engineering and measurable growth — built for organizations across the US, UK, Canada, Australia, Europe, the Middle East, and worldwide.",
     "primaryBtn": "Request a Quote →",
     "secondaryBtn": "Free Consultation"
   },
@@ -313,7 +313,7 @@
     {
       "id": "seed-celebrity-ad",
       "order": 8,
-      "published": true,
+      "published": false,
       "title": "Celebrity Model Ad",
       "slug": "celebrity-model-ad",
       "short": "Premium promotional video and photoshoot campaigns featuring top celebrities, influencers, and professional models.",
@@ -820,7 +820,7 @@
       "platform": "Facebook",
       "category": "E-Commerce & Branding",
       "rating": 5,
-      "text": "Growth IT Solution built our complete multi-vendor e-commerce platform and corporate branding. Their celebrity influencer campaign delivered a 320% increase in sales within the first month. Exceptional team!"
+      "text": "Growth IT Solution built our complete multi-vendor e-commerce platform and corporate branding. Their conversion funnel and speed engineering delivered a 320% increase in online revenue within the first month. Exceptional team!"
     },
     {
       "id": "test-2",
@@ -829,9 +829,9 @@
       "name": "Farzana Rahman",
       "role": "Marketing Head, SilkRoute Fashion",
       "platform": "Google",
-      "category": "Celebrity Model Ad & TVC",
+      "category": "Video Boost & Performance Creative",
       "rating": 5,
-      "text": "The celebrity model ad campaign and 4K cinema commercial they produced exceeded all our expectations. Samiha Akter's promo ad brought massive engagement across Facebook and Instagram."
+      "text": "Their high-impact digital video campaign and conversion creative production exceeded every ROAS benchmark across our target markets."
     },
     {
       "id": "test-3",
@@ -864,7 +864,7 @@
       "platform": "Facebook",
       "category": "Video Boost & Meta Ads",
       "rating": 5,
-      "text": "Best agency in Bangladesh for high-ROAS video boosting! They set up our Meta CAPI tracking properly and cut our cost per purchase in half while scaling daily orders."
+      "text": "Outstanding international team for high-ROAS video boosting! They set up our Meta CAPI, YouTube funnel tracking, and conversion ads seamlessly."
     },
     {
       "id": "test-6",

@@ -73,12 +73,14 @@ async function notifyNewLead(lead) {
       from: `"Growth IT Solution" <${user}>`,
       to,
       subject: `New Lead: [${String(lead.type || 'contact').toUpperCase()}] ${lead.name}`,
-      text: `New lead received on ${lead.createdAt}\n\nType: ${lead.type}\nName: ${lead.name}\nPhone: ${lead.phone || 'N/A'}\nEmail: ${lead.email || 'N/A'}\nService: ${lead.service || 'N/A'}\n\nMessage:\n${lead.message || 'None'}\n`,
+      text: `New lead received on ${lead.createdAt}\n\nType: ${lead.type}\nName: ${lead.name}\nPhone: ${lead.phone || 'N/A'}\nEmail: ${lead.email || 'N/A'}\nCountry: ${lead.country || 'N/A'}\nCurrency: ${lead.currency || 'USD'}\nService: ${lead.service || 'N/A'}\n\nMessage:\n${lead.message || 'None'}\n`,
       html: `<h3>New Lead Received on Growth IT Solution</h3>
         <p><b>Type:</b> ${escHtml(lead.type)}</p>
         <p><b>Name:</b> ${escHtml(lead.name)}</p>
         <p><b>Phone:</b> ${escHtml(lead.phone || 'N/A')}</p>
         <p><b>Email:</b> ${escHtml(lead.email || 'N/A')}</p>
+        <p><b>Country / Region:</b> ${escHtml(lead.country || 'N/A')}</p>
+        <p><b>Preferred Currency:</b> ${escHtml(lead.currency || 'USD')}</p>
         <p><b>Service:</b> ${escHtml(lead.service || 'N/A')}</p>
         <p><b>Message:</b></p>
         <blockquote style="background:#f4f4f5;padding:12px;border-left:4px solid #2563eb">${escHtml(lead.message || '').replace(/\n/g, '<br>')}</blockquote>`
@@ -352,11 +354,13 @@ app.post('/api/lead', async (req, res) => {
   if (!name || (!phone && !email)) return res.status(400).json({ error: 'Please enter your name and a phone number or email.' });
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
 
+  const country = String(b.country || '').trim().slice(0, 80);
+  const currency = ['USD', 'BDT'].includes(String(b.currency || '').toUpperCase()) ? String(b.currency).toUpperCase() : 'USD';
   await store.sync();
   const newLead = {
     id: store.id(), createdAt: new Date().toISOString(), status: 'new',
     type: ['quote', 'consultation', 'contact', 'message', 'review'].includes(b.type) ? b.type : 'contact',
-    name, phone, email, service: String(b.service || '').slice(0, 100), message: String(b.message || '').slice(0, 3000)
+    name, phone, email, country, currency, service: String(b.service || '').slice(0, 100), message: String(b.message || '').slice(0, 3000)
   };
   db().leads.unshift(newLead);
   db().leads = db().leads.slice(0, 2000);
@@ -646,9 +650,10 @@ app.get('/google-ads-account-recovery', (req, res) => res.redirect(301, '/google
 app.get('/services/google-ads-account-recovery', (req, res) => res.redirect(301, '/google-ads-recovery'));
 app.get('/services/google-ads-recovery', (req, res) => res.redirect(301, '/google-ads-recovery'));
 app.get('/video-boost', (req, res) => { req.params.slug = 'video-boost'; page(R.serviceDetail)(req, res); });
-app.get('/celebrity-model-ad', (req, res) => { req.params.slug = 'celebrity-model-ad'; page(R.serviceDetail)(req, res); });
+app.get('/celebrity-model-ad', (req, res) => res.redirect(301, '/services'));
+app.get('/services/celebrity-model-ad', (req, res) => res.redirect(301, '/services'));
 app.get('/premium-services', page(R.premiumServicesPage));
-app.get('/celebrities', (req, res) => res.redirect('/celebrity-model-ad'));
+app.get('/celebrities', (req, res) => res.redirect(301, '/services'));
 app.get('/services/:slug', page(R.serviceDetail));
 app.get('/portfolio', page(R.portfolioPage));
 app.get('/portfolio/:cat', page(R.portfolioPage));

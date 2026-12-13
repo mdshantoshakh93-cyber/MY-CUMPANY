@@ -278,7 +278,10 @@
   /* ---------- leads ---------- */
   function leadHtml(l) {
     var when = new Date(l.createdAt).toLocaleString();
-    return '<div class="lead" data-lid="' + l.id + '"><div class="h"><div><b>' + esc(l.name) + '</b> <span class="pill ' + esc(l.status) + '">' + esc(l.status) + '</span> <span class="pill off">' + esc(l.type) + '</span></div><span class="hint">' + esc(when) + '</span></div>' +
+    return '<div class="lead" data-lid="' + l.id + '"><div class="h"><div><b>' + esc(l.name) + '</b> <span class="pill ' + esc(l.status) + '">' + esc(l.status) + '</span> <span class="pill off">' + esc(l.type) + '</span>' +
+      (l.country ? ' <span class="pill off">' + esc(l.country) + '</span>' : '') +
+      (l.currency ? ' <span class="pill off">' + esc(l.currency) + '</span>' : '') +
+      '</div><span class="hint">' + esc(when) + '</span></div>' +
       '<div class="m">' + (l.phone ? '<a href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a>' : '') + (l.email ? '<a href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a>' : '') + (l.service ? '<span>Service: ' + esc(l.service) + '</span>' : '') + '</div>' +
       (l.message ? '<p>' + esc(l.message) + '</p>' : '') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><select data-status style="width:auto"><option value="new"' + (l.status === 'new' ? ' selected' : '') + '>New</option><option value="contacted"' + (l.status === 'contacted' ? ' selected' : '') + '>Contacted</option><option value="closed"' + (l.status === 'closed' ? ' selected' : '') + '>Closed</option></select><button class="btn danger sm" type="button" data-ldel>Delete</button></div></div>';
@@ -300,7 +303,7 @@
     };
     document.getElementById('csv').onclick = function () {
       var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
-      var csv = ['Date,Type,Status,Name,Phone,Email,Service,Message'].concat(L.map(function (l) { return [l.createdAt, l.type, l.status, l.name, l.phone, l.email, l.service, l.message].map(q).join(','); })).join('\n');
+      var csv = ['Date,Type,Status,Country,Currency,Name,Phone,Email,Service,Message'].concat(L.map(function (l) { return [l.createdAt, l.type, l.status, l.country || '', l.currency || '', l.name, l.phone, l.email, l.service, l.message].map(q).join(','); })).join('\n');
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'leads.csv'; a.click();
     };
   }

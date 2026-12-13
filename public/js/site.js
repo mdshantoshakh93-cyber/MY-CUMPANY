@@ -253,6 +253,8 @@
                   + 'Name: ' + (data.name || '') + '\n'
                   + (data.phone ? 'Phone: ' + data.phone + '\n' : '')
                   + (data.email ? 'Email: ' + data.email + '\n' : '')
+                  + (data.country ? 'Country: ' + data.country + '\n' : '')
+                  + (data.currency ? 'Currency: ' + data.currency + '\n' : '')
                   + (data.service ? 'Service: ' + data.service + '\n' : '')
                   + (data.message ? 'Details: ' + data.message : '');
                 var link = d.createElement('a');

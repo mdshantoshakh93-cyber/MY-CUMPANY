@@ -944,7 +944,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .form-msg.ok{color:#22c55e}.form-msg.err{color:#ef4444}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(5,11,36,.75);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.25s;overflow:auto}
 .modal.open{opacity:1;visibility:visible}
-.modal-box{position:relative;background:linear-gradient(145deg,rgba(15,24,55,.96),rgba(7,12,30,.98));border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:24px;padding:34px;width:min(520px,100%);max-height:94vh;overflow:auto;transform:translateY(20px) scale(.97);transition:.3s;box-shadow:0 25px 60px rgba(0,0,0,.9),0 0 40px rgba(234,30,36,.2)}
+.modal-box{position:relative;background:linear-gradient(145deg,rgba(15,24,55,.96),rgba(7,12,30,.98));border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:24px;padding:32px;width:min(580px,100%);max-height:94dvh;overflow:auto;transform:translateY(20px) scale(.97);transition:.3s;box-shadow:0 25px 60px rgba(0,0,0,.9),0 0 40px rgba(234,30,36,.2)}
 .modal.open .modal-box{transform:none}
 .modal-box.video{width:min(900px,100%);padding:0;background:#000;aspect-ratio:16/9;overflow:hidden}
 .modal-box.video iframe,.modal-box.video video{width:100%;height:100%;border:0;border-radius:24px;display:block;object-fit:contain;background:#000}
@@ -3149,12 +3149,83 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   .sub-cur-wrap{margin-left:0;justify-content:space-between}
   .sub-cur-toggle button,.sub-cat-filters button{min-height:44px;padding:10px 14px}
   .sub-fx-pill{white-space:normal;line-height:1.35}
-  .sub-grid,.sub-compliance-grid{grid-template-columns:1fr;gap:16px}
-  .sub-card{padding:20px 18px}
+  .sub-grid,.sub-compliance-grid,.global-regions-grid{grid-template-columns:1fr;gap:16px}
+  .sub-card,.region-card{padding:20px 18px}
   .sub-dur-pill{min-height:44px;padding:8px 14px;font-size:.82rem}
   .sub-checkout-box{padding:22px 16px;border-radius:18px}
-  .sub-checkout-form input,.sub-checkout-form select{font-size:16px;min-height:44px}
+  .sub-checkout-form input,.sub-checkout-form select,.lead-form input,.lead-form select,.lead-form textarea{font-size:16px;min-height:44px}
   .sub-co-summary{flex-direction:column;align-items:flex-start}
   .sub-conf-actions{flex-direction:column}
   .sub-conf-actions .btn{width:100%;justify-content:center}
+}
+
+/* =========================================================
+   GLOBAL REGIONS & WORLDWIDE DELIVERY SECTION
+   ========================================================= */
+.global-regions-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+.region-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:24px;
+}
+.region-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.region-flag{
+  display:inline-flex;
+  align-items:center;
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  color:#fecaca;
+  background:rgba(234,30,36,.2);
+  border:1px solid rgba(234,30,36,.45);
+  padding:5px 11px;
+  border-radius:8px;
+  line-height:1;
+}
+.region-tz{
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:#cbd5e1;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  padding:4px 10px;
+  border-radius:99px;
+}
+.region-card h3{
+  margin:4px 0 0;
+  font-size:1.14rem;
+  font-weight:800;
+  color:#fff;
+}
+.region-card p{
+  margin:0;
+  font-size:.89rem;
+  line-height:1.58;
+  color:#9fb0dc;
+}
+.footer-pay-note{
+  margin:10px 0 12px;
+  font-size:.82rem;
+  line-height:1.5;
+  color:#9fb0dc;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;
+  padding:10px 12px;
+}
+.footer-pay-note strong{color:#fff}
+@media (max-width:1024px){
+  .global-regions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
