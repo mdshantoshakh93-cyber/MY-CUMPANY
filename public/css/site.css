@@ -2926,6 +2926,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   font-size:.9rem;
   line-height:1.58;
   color:#cbd5e1;
+  flex:1;
 }
 .sub-dur-group{
   display:flex;
@@ -3141,24 +3142,6 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .sub-conf-receipt strong{color:#fff;word-break:break-word}
 .sub-conf-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 
-@media (max-width:1024px){
-  .sub-grid,.sub-compliance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:640px){
-  .sub-toolbar{flex-direction:column;align-items:stretch;gap:12px}
-  .sub-cur-wrap{margin-left:0;justify-content:space-between}
-  .sub-cur-toggle button,.sub-cat-filters button{min-height:44px;padding:10px 14px}
-  .sub-fx-pill{white-space:normal;line-height:1.35}
-  .sub-grid,.sub-compliance-grid,.global-regions-grid{grid-template-columns:1fr;gap:16px}
-  .sub-card,.region-card{padding:20px 18px}
-  .sub-dur-pill{min-height:44px;padding:8px 14px;font-size:.82rem}
-  .sub-checkout-box{padding:22px 16px;border-radius:18px}
-  .sub-checkout-form input,.sub-checkout-form select,.lead-form input,.lead-form select,.lead-form textarea{font-size:16px;min-height:44px}
-  .sub-co-summary{flex-direction:column;align-items:flex-start}
-  .sub-conf-actions{flex-direction:column}
-  .sub-conf-actions .btn{width:100%;justify-content:center}
-}
-
 /* =========================================================
    GLOBAL REGIONS & WORLDWIDE DELIVERY SECTION
    ========================================================= */
@@ -3226,6 +3209,130 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   padding:10px 12px;
 }
 .footer-pay-note strong{color:#fff}
+
 @media (max-width:1024px){
-  .global-regions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sub-grid,.sub-compliance-grid,.global-regions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Unified 2-Column Mobile Card Grid matching Services, Portfolio & Features cards */
+@media (max-width:768px){
+  .sub-toolbar{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:18px}
+  .sub-cur-wrap{margin-left:0;justify-content:space-between;gap:8px}
+  .sub-cur-toggle button,.sub-cat-filters button{min-height:44px;padding:9px 12px;font-size:.78rem}
+  .sub-fx-pill{white-space:normal;line-height:1.35;font-size:.72rem;padding:7px 11px}
+
+  .grid.sub-grid,
+  .sub-grid,
+  .grid.global-regions-grid,
+  .global-regions-grid,
+  .sub-compliance-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+    align-items:stretch!important;
+  }
+  .sub-compliance-grid>:last-child{grid-column:1/-1}
+
+  .sub-card{
+    padding:12px 10px!important;
+    gap:6px!important;
+    border-radius:16px!important;
+    min-height:100%!important;
+  }
+  .sub-card-top{gap:6px!important;align-items:flex-start}
+  .sub-logo-box{width:38px;height:38px;border-radius:10px;padding:6px}
+  .sub-badges-col{gap:3px}
+  .sub-pill{font-size:.54rem;padding:2px 6px;letter-spacing:.02em;text-align:center}
+  .sub-cat-tag{font-size:.56rem;padding:2px 6px}
+  .sub-title{
+    font-size:.88rem!important;
+    line-height:1.22!important;
+    margin:2px 0 0!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    min-height:2.4em!important;
+  }
+  .sub-avail-line{font-size:.64rem!important;gap:4px!important;line-height:1.25}
+  .sub-avail-dot{width:6px;height:6px}
+  .sub-desc{
+    font-size:.70rem!important;
+    line-height:1.34!important;
+    color:#9fb0dc!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    flex:0 0 auto!important;
+    min-height:2.65em!important;
+  }
+  .sub-dur-group{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:4px!important;
+    margin-top:2px!important;
+  }
+  .sub-dur-pill{
+    min-height:44px!important;
+    padding:4px 3px!important;
+    font-size:.62rem!important;
+    line-height:1.15!important;
+    border-radius:8px!important;
+    white-space:normal!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    min-width:0!important;
+  }
+  .sub-price-box{
+    padding:8px 9px!important;
+    gap:4px!important;
+    border-radius:10px!important;
+    margin-top:2px!important;
+    flex-wrap:wrap!important;
+  }
+  .sub-price-val{font-size:1.12rem!important}
+  .sub-price-val.is-unavail{font-size:.76rem!important}
+  .sub-price-period{font-size:.68rem!important}
+  .sub-terms-micro{
+    font-size:.64rem!important;
+    line-height:1.3!important;
+    padding-left:7px!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:3!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+    margin-top:auto!important;
+  }
+  .sub-card-actions{padding-top:4px!important;margin-top:4px!important}
+  .sub-card-actions .btn{
+    min-height:44px!important;
+    padding:8px 10px!important;
+    font-size:.76rem!important;
+    border-radius:10px!important;
+  }
+
+  .region-card{
+    padding:12px 10px!important;
+    gap:6px!important;
+    border-radius:16px!important;
+    min-height:100%!important;
+  }
+  .region-top{gap:4px!important}
+  .region-flag{font-size:.58rem!important;padding:3px 7px!important;border-radius:6px!important}
+  .region-tz{font-size:.58rem!important;padding:2px 6px!important;line-height:1.25}
+  .region-card h3{font-size:.86rem!important;line-height:1.2!important;margin:2px 0 0!important}
+  .region-card p{font-size:.70rem!important;line-height:1.35!important}
+
+  .sub-checkout-box{padding:22px 16px;border-radius:18px}
+  .sub-checkout-form input,.sub-checkout-form select,.lead-form input,.lead-form select,.lead-form textarea{font-size:16px;min-height:44px}
+  .sub-co-summary{flex-direction:column;align-items:flex-start}
+  .sub-conf-actions{flex-direction:column}
+  .sub-conf-actions .btn{width:100%;justify-content:center}
+}
+@media (max-width:359px){
+  .sub-dur-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sub-dur-pill{font-size:.60rem!important}
 }
