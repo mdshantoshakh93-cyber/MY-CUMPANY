@@ -3077,6 +3077,7 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
   font-weight:500!important;
   transition:border-color .16s,background .16s;
 }
+.sub-pay-opt[hidden],.sub-proof-wrap[hidden],.sub-proof-preview-wrap[hidden],.sub-order-confirm[hidden]{display:none!important}
 .sub-pay-opt:has(input:checked){
   border-color:rgba(234,30,36,.7);
   background:rgba(234,30,36,.12);
@@ -3141,6 +3142,46 @@ a:hover>.more b,.more:hover b{transform:translateX(5px)}
 .sub-conf-receipt span{color:#94a3b8}
 .sub-conf-receipt strong{color:#fff;word-break:break-word}
 .sub-conf-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.sub-proof-wrap{display:grid;gap:12px}
+.sub-proof-upload-box{
+  padding:14px;
+  border-radius:14px;
+  border:1.5px dashed rgba(234,30,36,.45);
+  background:rgba(15,23,42,.55);
+  display:grid;
+  gap:8px;
+}
+.sub-proof-lbl{font-size:.84rem;font-weight:700;color:#fff;margin:0}
+.sub-proof-upload-box input[type=file]{
+  width:100%;
+  font-size:.86rem;
+  color:#cbd5e1;
+  padding:8px 10px;
+  min-height:44px;
+  border-radius:10px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  cursor:pointer;
+}
+.sub-proof-status{margin:0;font-size:.78rem;color:#94a3b8;font-weight:600}
+.sub-proof-status.ok{color:#4ade80}
+.sub-proof-status.err{color:#f87171}
+.sub-proof-preview-wrap{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-top:6px;
+}
+.sub-proof-preview-wrap img{
+  width:84px;
+  height:84px;
+  object-fit:cover;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.18);
+  background:#0b1220;
+}
+.sub-proof-clear{min-height:40px;padding:8px 12px;font-size:.78rem}
 
 /* =========================================================
    GLOBAL REGIONS & WORLDWIDE DELIVERY SECTION

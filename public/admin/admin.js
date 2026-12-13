@@ -305,9 +305,10 @@
       '<div class="h"><div><b>' + esc(o.customerName) + '</b> <span class="pill ' + esc(o.paymentStatus) + '">Pay: ' + esc(o.paymentStatus) + '</span> <span class="pill ' + esc(o.orderStatus) + '">Order: ' + esc(o.orderStatus) + '</span> <span class="pill off">' + esc(o.orderNumber || ('#' + o.id)) + '</span></div><span class="hint">' + esc(when) + '</span></div>' +
       '<div class="m">' +
         '<span><b>Product:</b> ' + esc(o.productName) + ' (' + esc(o.duration) + ')</span>' +
-        '<span><b>Amount:</b> ' + esc(o.formattedAmount || (o.finalAmount != null ? o.finalAmount : o.amount)) + ' ' + esc(o.currency) + (o.fxRateUsed ? ' (FX ' + esc(Number(o.fxRateUsed).toFixed(2)) + ')' : '') + '</span>' +
-        '<span><b>Method:</b> ' + esc(String(o.paymentMethod || '').toUpperCase()) + (o.paymentReference ? ' · Ref: ' + esc(o.paymentReference) : '') + '</span>' +
+        '<span><b>Amount:</b> ' + esc(o.formattedAmount || (o.finalAmount != null ? ('$' + o.finalAmount) : o.amount)) + ' USD</span>' +
+        '<span><b>Method:</b> ' + esc(String(o.paymentMethod || '').toUpperCase().replace(/_/g, ' ')) + (o.paymentReference ? ' · Ref: ' + esc(o.paymentReference) : '') + '</span>' +
       '</div>' +
+      (o.proofImage ? '<div class="proof-row"><img class="proof-mini" src="' + esc(o.proofImage) + '" alt="Payment proof"><button type="button" class="btn sec sm" data-view-proof="' + esc(o.proofImage) + '">🖼 View Payment Proof</button></div>' : '') +
       '<div class="m" style="margin-top:4px">' +
         (o.email ? '<a href="mailto:' + esc(o.email) + '">✉ ' + esc(o.email) + '</a>' : '') +
         (o.whatsapp ? '<a href="https://wa.me/' + esc(waClean) + '" target="_blank" rel="noopener">💬 ' + esc(o.whatsapp) + '</a>' : '') +
@@ -334,6 +335,17 @@
       el.querySelector('[data-odel]').onclick = function () {
         if (confirm('Delete subscription order #' + id + '?')) api('DELETE', '/api/admin/orders/' + id).then(load).then(render).then(function () { toast('Order deleted'); }).catch(function (er) { toast(er.message, true); });
       };
+      var vp = el.querySelector('[data-view-proof]');
+      if (vp) {
+        vp.onclick = function () {
+          var src = vp.getAttribute('data-view-proof');
+          var bg = document.createElement('div'); bg.className = 'drawer-bg proof-modal-bg';
+          bg.style.cssText = 'justify-content:center;align-items:center;padding:20px';
+          bg.innerHTML = '<div style="background:#fff;padding:16px;border-radius:16px;max-width:min(760px,95vw);max-height:90vh;overflow:auto;text-align:center"><img src="' + esc(src) + '" alt="Payment proof" style="max-width:100%;max-height:76vh;border-radius:10px;display:block;margin:0 auto 12px"><button type="button" class="btn sec">Close</button></div>';
+          bg.onclick = function (ev) { if (ev.target === bg || ev.target.tagName === 'BUTTON') bg.remove(); };
+          document.body.appendChild(bg);
+        };
+      }
     });
   }
   function orders() {

@@ -80,7 +80,7 @@ async function notifyNewLead(lead) {
         <p><b>Phone:</b> ${escHtml(lead.phone || 'N/A')}</p>
         <p><b>Email:</b> ${escHtml(lead.email || 'N/A')}</p>
         <p><b>Country / Region:</b> ${escHtml(lead.country || 'N/A')}</p>
-        <p><b>Preferred Currency:</b> ${escHtml(lead.currency || 'USD')}</p>
+        <p><b>Currency:</b> USD ($)</p>
         <p><b>Service:</b> ${escHtml(lead.service || 'N/A')}</p>
         <p><b>Message:</b></p>
         <blockquote style="background:#f4f4f5;padding:12px;border-left:4px solid #2563eb">${escHtml(lead.message || '').replace(/\n/g, '<br>')}</blockquote>`
@@ -355,7 +355,7 @@ app.post('/api/lead', async (req, res) => {
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
 
   const country = String(b.country || '').trim().slice(0, 80);
-  const currency = ['USD', 'BDT'].includes(String(b.currency || '').toUpperCase()) ? String(b.currency).toUpperCase() : 'USD';
+  const currency = 'USD';
   await store.sync();
   const newLead = {
     id: store.id(), createdAt: new Date().toISOString(), status: 'new',
@@ -370,88 +370,108 @@ app.post('/api/lead', async (req, res) => {
   res.json({ ok: true });
 });
 
-/* ---------------- live USD -> BDT exchange rate & subscription store checkout ---------------- */
-let fxCache = null; // { rate, source, updatedAt, fetchedAtMs }
-async function getUsdToBdtRate() {
-  const s = (db() && db().settings) || {};
-  if (s.autoFxConvert === false) {
-    return { ok: false, disabled: true, error: 'Live exchange-rate conversion is disabled.' };
-  }
-  const now = Date.now();
-  if (fxCache && (now - fxCache.fetchedAtMs) < 60 * 60 * 1000) {
-    return { ok: true, rate: fxCache.rate, source: fxCache.source, updatedAt: fxCache.updatedAt };
-  }
-  const providers = [
-    {
-      name: 'open.er-api.com',
-      url: 'https://open.er-api.com/v6/latest/USD',
-      extract: (j) => (j && j.result === 'success' && j.rates ? Number(j.rates.BDT) : null),
-      updated: (j) => (j && j.time_last_update_utc) || new Date().toISOString()
-    },
-    {
-      name: 'fawazahmed0/currency-api',
-      url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',
-      extract: (j) => (j && j.usd ? Number(j.usd.bdt) : null),
-      updated: (j) => (j && j.date) || new Date().toISOString()
-    }
-  ];
-  for (const p of providers) {
-    try {
-      const r = await fetch(p.url, { signal: AbortSignal.timeout(4500) });
-      if (!r.ok) continue;
-      const json = await r.json();
-      const rate = p.extract(json);
-      if (Number.isFinite(rate) && rate > 0) {
-        fxCache = { rate, source: p.name, updatedAt: String(p.updated(json)), fetchedAtMs: now };
-        return { ok: true, rate: fxCache.rate, source: fxCache.source, updatedAt: fxCache.updatedAt };
-      }
-    } catch (err) {}
-  }
-  return { ok: false, error: 'Live exchange-rate feed temporarily unavailable. Please pay in USD or use an explicit BDT plan.' };
-}
+/* ---------------- public payment proof upload + USD subscription store checkout ---------------- */
+const PROOF_MIMES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
+const proofUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 8 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => (PROOF_MIMES[file.mimetype] ? cb(null, true) : cb(new Error('Only JPG, PNG, or WEBP payment proof images are allowed.')))
+});
 
-app.get('/api/fx/usd-bdt', async (req, res) => {
-  await store.sync();
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-  const fx = await getUsdToBdtRate();
-  res.json(fx);
+app.post('/api/subscriptions/upload-proof', (req, res) => {
+  if (limited('proofup:' + req.ip, 20, 10 * 60 * 1000)) {
+    return res.status(429).json({ error: 'Too many proof uploads. Please wait a few minutes and try again.' });
+  }
+  proofUpload.single('file')(req, res, async (err) => {
+    if (err) return res.status(400).json({ error: err.message });
+    if (!req.file) return res.status(400).json({ error: 'Please select a payment screenshot or receipt image.' });
+
+    let outBuffer = req.file.buffer;
+    try {
+      outBuffer = await sharp(req.file.buffer)
+        .rotate()
+        .resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 80 })
+        .toBuffer();
+    } catch (e) {
+      return res.status(400).json({ error: 'Invalid or corrupted image file. Please upload a valid JPG, PNG, or WEBP image.' });
+    }
+
+    const filename = 'proof-' + Date.now() + '-' + crypto.randomBytes(4).toString('hex') + '.webp';
+
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      try {
+        const blobRes = await fetch(`https://blob.vercel-storage.com/proofs/${filename}`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}`,
+            'x-content-type': 'image/webp',
+            'x-api-version': '7'
+          },
+          body: outBuffer
+        });
+        if (blobRes.ok) {
+          const blobData = await blobRes.json();
+          return res.json({ ok: true, url: blobData.url });
+        }
+      } catch (e) {}
+    }
+
+    if (!process.env.VERCEL) {
+      try {
+        const proofDir = path.join(UP, 'proofs');
+        fs.mkdirSync(proofDir, { recursive: true });
+        fs.writeFileSync(path.join(proofDir, filename), outBuffer);
+        return res.json({ ok: true, url: '/uploads/proofs/' + filename });
+      } catch (e) {}
+    }
+
+    if (outBuffer.length > 900000) {
+      return res.status(400).json({ error: 'Compressed proof image exceeds 900 KB limit. Please crop or upload a smaller screenshot.' });
+    }
+    res.json({ ok: true, url: `data:image/webp;base64,${outBuffer.toString('base64')}` });
+  });
 });
 
 app.get('/api/subscriptions/config', async (req, res) => {
   await store.sync();
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   const s = db().settings || {};
-  const fx = await getUsdToBdtRate();
   res.json({
     stripeConfigured: Boolean(process.env.STRIPE_SECRET_KEY),
-    bkashNumber: String(s.bkashNumber || '').trim(),
-    nagadNumber: String(s.nagadNumber || '').trim(),
-    defaultCurrency: s.defaultCurrency || 'USD',
-    autoFxConvert: s.autoFxConvert !== false,
-    fx
+    whatsappNumber: String(s.phone || s.whatsapp || '+8801999281162').trim(),
+    defaultCurrency: 'USD',
+    usdPaymentNote: String(s.usdPaymentNote || 'Pay in USD ($) via International Card / Stripe, USD Bank Wire, or Wise and upload your payment screenshot as proof.').trim()
   });
 });
 
 app.post('/api/subscriptions/checkout', async (req, res) => {
   const b = req.body || {};
   if (b.website) return res.json({ ok: true }); // honeypot
-  if (limited('suborder:' + req.ip, 10, 10 * 60 * 1000)) return res.status(429).json({ error: 'Too many checkout attempts. Please try again later.' });
+  if (limited('suborder:' + req.ip, 12, 10 * 60 * 1000)) return res.status(429).json({ error: 'Too many checkout attempts. Please try again later.' });
 
   const customerName = String(b.customerName || '').trim().slice(0, 100);
   const email = String(b.email || '').trim().slice(0, 120);
   const whatsapp = String(b.whatsapp || '').trim().slice(0, 40);
   const productId = String(b.productId || '').trim();
   const durationLabel = String(b.duration || '').trim().slice(0, 80);
-  const currency = b.currency === 'BDT' ? 'BDT' : 'USD';
-  const paymentMethod = ['stripe', 'bkash', 'nagad'].includes(b.paymentMethod) ? b.paymentMethod : '';
+  const currency = 'USD';
+  if (b.currency && String(b.currency).toUpperCase() !== 'USD') {
+    return res.status(400).json({ error: 'Only USD ($) international payments are accepted.' });
+  }
+  const paymentMethod = ['stripe', 'usd_proof'].includes(b.paymentMethod) ? b.paymentMethod : 'usd_proof';
   const paymentReference = String(b.paymentReference || '').trim().slice(0, 120);
+  const rawProof = String(b.proofImage || '').trim();
+  const proofImage = (/^(\/uploads\/proofs\/|https:\/\/|data:image\/webp;base64,)/.test(rawProof) && rawProof.length <= 1300000) ? rawProof : '';
   const termsAccepted = b.termsAccepted === true || b.termsAccepted === 'true';
 
   if (!customerName || !email || !whatsapp) return res.status(400).json({ error: 'Please fill in your name, email address, and WhatsApp number.' });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email address for subscription activation.' });
   if (whatsapp.replace(/\D/g, '').length < 6) return res.status(400).json({ error: 'Please enter a valid WhatsApp number with country code.' });
-  if (!paymentMethod) return res.status(400).json({ error: 'Please choose a supported payment method.' });
   if (!termsAccepted) return res.status(400).json({ error: 'Please accept the subscription plan terms and eligibility disclosure before checkout.' });
+  if (paymentMethod === 'usd_proof' && !proofImage) {
+    return res.status(400).json({ error: 'Please upload a payment proof image / screenshot before submitting your order.' });
+  }
 
   await store.sync();
   const s = db().settings || {};
@@ -461,31 +481,14 @@ app.post('/api/subscriptions/checkout', async (req, res) => {
   const durations = subUtils.parseDurations(product);
   const selectedOpt = durations.find((o) => o.label === durationLabel) || durations[0];
 
-  if (paymentMethod === 'stripe' && currency !== 'USD') {
-    return res.status(400).json({ error: 'International Stripe card checkout processes in USD ($). Please switch currency to USD or choose a local BDT payment method.' });
-  }
-  if ((paymentMethod === 'bkash' || paymentMethod === 'nagad') && currency !== 'BDT') {
-    return res.status(400).json({ error: 'bKash and Nagad payments must be placed in BDT (৳).' });
-  }
-  if (paymentMethod === 'bkash' && !String(s.bkashNumber || '').trim()) {
-    return res.status(400).json({ error: 'bKash payment is not configured at this time.' });
-  }
-  if (paymentMethod === 'nagad' && !String(s.nagadNumber || '').trim()) {
-    return res.status(400).json({ error: 'Nagad payment is not configured at this time.' });
-  }
-
-  let fx = null;
-  if (currency === 'BDT' && selectedOpt.priceBDT == null) {
-    fx = await getUsdToBdtRate();
-  }
   const priceInfo = subUtils.computePrice({
     option: selectedOpt,
     sub: product,
-    currency,
-    fxRate: fx && fx.ok ? fx.rate : null
+    currency: 'USD',
+    fxRate: null
   });
   if (!priceInfo.ok || !(priceInfo.amount > 0)) {
-    return res.status(400).json({ error: 'Reliable pricing for the selected currency/duration is unavailable. Please switch to USD ($) checkout.' });
+    return res.status(400).json({ error: 'USD pricing for the selected duration is unavailable.' });
   }
 
   const orderId = store.id();
@@ -500,15 +503,16 @@ app.post('/api/subscriptions/checkout', async (req, res) => {
     productId: product.id,
     productName: product.name,
     duration: selectedOpt.label,
-    currency: priceInfo.currency,
+    currency: 'USD',
     unitPriceUSD: priceInfo.unitPriceUSD,
     finalAmount: priceInfo.amount,
     formattedAmount: priceInfo.formatted,
-    fxRateUsed: priceInfo.fxApplied ? priceInfo.fxRate : null,
-    fxSource: priceInfo.fxApplied && fx ? fx.source : null,
+    fxRateUsed: null,
+    fxSource: null,
     paymentMethod,
     paymentReference,
-    paymentStatus: (paymentMethod === 'bkash' || paymentMethod === 'nagad') && paymentReference ? 'awaiting_verification' : 'pending',
+    proofImage,
+    paymentStatus: proofImage ? 'awaiting_verification' : 'pending',
     orderStatus: 'pending',
     termsAccepted: true,
     notes: ''

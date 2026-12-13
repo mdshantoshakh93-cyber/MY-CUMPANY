@@ -13,10 +13,7 @@ window.SCHEMA = {
     F('companyProfileUrl', 'Company profile PDF', 'file'), F('careerUrl', 'External career link (optional)'),
     F('footerAbout', 'Footer description', 'textarea'),
     F('primaryColor', 'Main colour', 'color'), F('accentColor', 'Accent colour', 'color'), F('darkColor', 'Dark background colour', 'color'),
-    F('defaultCurrency', 'Default price currency', 'select', { options: ['USD', 'BDT'] }),
-    F('autoFxConvert', 'Enable live USD -> BDT exchange-rate conversion (no invented fallback rates)', 'checkbox'),
-    F('bkashNumber', 'Optional bKash payment number (regional BDT orders)'),
-    F('nagadNumber', 'Optional Nagad payment number (regional BDT orders)'),
+    F('usdPaymentNote', 'USD ($) payment instructions shown in Subscription Checkout'),
     F('siteUrl', 'Website address (e.g. https://growthitsolution.com)'),
     F('metaTitle', 'SEO title (home page)'), F('metaDescription', 'SEO description', 'textarea'), F('ogImage', 'Social share image', 'image')
   ] },
@@ -57,22 +54,21 @@ window.SCHEMA = {
     F('challenge', 'Challenge', 'textarea'), F('solution', 'Solution', 'textarea'), F('result', 'Result', 'textarea'), PUB
   ] },
   clients: { label: 'Clients', icon: '☺', title: 'name', image: 'image', help: 'Add a logo, or just the name.', fields: [F('name', 'Client name'), F('image', 'Logo', 'image'), PUB] },
-  pricing: { label: 'Pricing', icon: '$', title: 'name', sub: 'priceUSD', help: 'Packages shown on the Pricing page. Both USD and BDT prices are supported.', fields: [
-    F('name', 'Package name'), F('tag', 'Short tagline'), F('priceUSD', 'Price in USD (e.g. $149)'), F('priceBDT', 'Price in BDT (e.g. ৳14,999)'),
+  pricing: { label: 'Pricing', icon: '$', title: 'name', sub: 'priceUSD', help: 'Packages shown on the Pricing page (USD $).', fields: [
+    F('name', 'Package name'), F('tag', 'Short tagline'), F('priceUSD', 'Price in USD (e.g. $149)'),
     F('period', 'Period (one-time / month / year / quote)'), F('features', 'Features (one per line)', 'lines'), F('cta', 'Button text'), F('popular', 'Highlight as most popular', 'checkbox'), PUB
   ] },
   subscriptions: {
     label: 'Subscriptions', icon: '💎', title: 'name', sub: 'priceUSD', image: 'logo',
-    help: 'Authorized AI & Software subscriptions displayed on the Homepage and /premium-services store. Upload logos, set USD and optional BDT prices, durations, and transparent terms.',
+    help: 'Authorized AI & Software subscriptions displayed on the Homepage and /premium-services store (USD $ international pricing only). Upload logos, set USD prices, durations, and transparent terms.',
     fields: [
       F('name', 'Product Name (e.g. ChatGPT Pro)'),
       F('category', 'Category', 'select', { options: ['AI Assistants', 'Video & Creative', 'Design & Publishing', 'Developer Tools', 'Other Software'] }),
       F('badge', 'Badge Text (e.g. Most Popular, AI Pro)'),
       F('logo', 'Product Logo (PNG / SVG / WebP)', 'image'),
       F('priceUSD', 'Default Price in USD (e.g. 20 or $20)'),
-      F('priceBDT', 'Optional Explicit BDT Price (leave blank for live exchange-rate conversion)'),
       F('duration', 'Default Duration (e.g. 1 Month)'),
-      F('durationOptions', 'Duration Tiers (one per line: Label | USD | Optional BDT)', 'lines'),
+      F('durationOptions', 'Duration Tiers (one per line: Label | USD, e.g. "1 Month | 20")', 'lines'),
       F('availability', 'Availability Status (e.g. Available · Authorized Activation)'),
       F('description', 'Description', 'textarea'),
       F('terms', 'Authorized Fulfillment Terms & Renewal Disclosure', 'textarea'),
