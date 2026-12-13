@@ -11,6 +11,7 @@ const nodemailer = require('nodemailer');
 const store = require('./lib/db');
 const R = require('./lib/render');
 const { createZipBuffer } = require('./lib/zip');
+const subUtils = require('./lib/sub-utils');
 
 store.init();
 const db = () => store.get();
@@ -45,7 +46,7 @@ const clean = (v) => {
 };
 const cleanObj = (o) => { const r = {}; for (const k of Object.keys(o || {})) { if (['id', 'createdAt'].includes(k)) continue; r[k] = clean(o[k]); } return r; };
 
-const COLLECTIONS = ['services', 'celebrities', 'team', 'features', 'stats', 'portfolio', 'caseStudies', 'clients', 'pricing', 'testimonials', 'faqs', 'posts', 'media', 'jobs'];
+const COLLECTIONS = ['services', 'subscriptions', 'celebrities', 'team', 'features', 'stats', 'portfolio', 'caseStudies', 'clients', 'pricing', 'testimonials', 'faqs', 'posts', 'media', 'jobs'];
 const SINGLETONS = ['settings', 'hero', 'about', 'terms'];
 const SLUG_COLS = { services: 'title', posts: 'title' };
 
@@ -134,7 +135,7 @@ app.post('/api/admin/account', auth, async (req, res) => {
 /* ---------------- admin data API ---------------- */
 app.get('/api/admin/all', auth, (req, res) => {
   const d = db(); const out = {};
-  [...COLLECTIONS, ...SINGLETONS, 'leads'].forEach((k) => { out[k] = d[k]; });
+  [...COLLECTIONS, ...SINGLETONS, 'leads', 'subscriptionOrders'].forEach((k) => { out[k] = d[k] || []; });
   res.json(out);
 });
 
@@ -224,6 +225,26 @@ app.patch('/api/admin/leads/:id', auth, async (req, res) => {
 });
 app.delete('/api/admin/leads/:id', auth, async (req, res) => {
   db().leads = db().leads.filter((x) => x.id !== req.params.id);
+  await store.save(); res.json({ ok: true });
+});
+
+/* ---------------- admin subscription orders ---------------- */
+const VALID_PAY_STATUS = ['pending', 'awaiting_verification', 'paid', 'failed', 'refunded'];
+const VALID_ORD_STATUS = ['pending', 'processing', 'delivered', 'cancelled'];
+app.patch('/api/admin/orders/:id', auth, async (req, res) => {
+  const orders = db().subscriptionOrders || (db().subscriptionOrders = []);
+  const ord = orders.find((x) => x.id === req.params.id);
+  if (!ord) return res.status(404).json({ error: 'Order not found' });
+  const { paymentStatus, orderStatus, notes } = req.body || {};
+  if (paymentStatus && VALID_PAY_STATUS.includes(paymentStatus)) ord.paymentStatus = paymentStatus;
+  if (orderStatus && VALID_ORD_STATUS.includes(orderStatus)) ord.orderStatus = orderStatus;
+  if (notes !== undefined) ord.notes = String(notes || '').slice(0, 1000);
+  ord.updatedAt = new Date().toISOString();
+  await store.save();
+  res.json(ord);
+});
+app.delete('/api/admin/orders/:id', auth, async (req, res) => {
+  db().subscriptionOrders = (db().subscriptionOrders || []).filter((x) => x.id !== req.params.id);
   await store.save(); res.json({ ok: true });
 });
 
@@ -345,6 +366,245 @@ app.post('/api/lead', async (req, res) => {
   res.json({ ok: true });
 });
 
+/* ---------------- live USD -> BDT exchange rate & subscription store checkout ---------------- */
+let fxCache = null; // { rate, source, updatedAt, fetchedAtMs }
+async function getUsdToBdtRate() {
+  const s = (db() && db().settings) || {};
+  if (s.autoFxConvert === false) {
+    return { ok: false, disabled: true, error: 'Live exchange-rate conversion is disabled.' };
+  }
+  const now = Date.now();
+  if (fxCache && (now - fxCache.fetchedAtMs) < 60 * 60 * 1000) {
+    return { ok: true, rate: fxCache.rate, source: fxCache.source, updatedAt: fxCache.updatedAt };
+  }
+  const providers = [
+    {
+      name: 'open.er-api.com',
+      url: 'https://open.er-api.com/v6/latest/USD',
+      extract: (j) => (j && j.result === 'success' && j.rates ? Number(j.rates.BDT) : null),
+      updated: (j) => (j && j.time_last_update_utc) || new Date().toISOString()
+    },
+    {
+      name: 'fawazahmed0/currency-api',
+      url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',
+      extract: (j) => (j && j.usd ? Number(j.usd.bdt) : null),
+      updated: (j) => (j && j.date) || new Date().toISOString()
+    }
+  ];
+  for (const p of providers) {
+    try {
+      const r = await fetch(p.url, { signal: AbortSignal.timeout(4500) });
+      if (!r.ok) continue;
+      const json = await r.json();
+      const rate = p.extract(json);
+      if (Number.isFinite(rate) && rate > 0) {
+        fxCache = { rate, source: p.name, updatedAt: String(p.updated(json)), fetchedAtMs: now };
+        return { ok: true, rate: fxCache.rate, source: fxCache.source, updatedAt: fxCache.updatedAt };
+      }
+    } catch (err) {}
+  }
+  return { ok: false, error: 'Live exchange-rate feed temporarily unavailable. Please pay in USD or use an explicit BDT plan.' };
+}
+
+app.get('/api/fx/usd-bdt', async (req, res) => {
+  await store.sync();
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  const fx = await getUsdToBdtRate();
+  res.json(fx);
+});
+
+app.get('/api/subscriptions/config', async (req, res) => {
+  await store.sync();
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  const s = db().settings || {};
+  const fx = await getUsdToBdtRate();
+  res.json({
+    stripeConfigured: Boolean(process.env.STRIPE_SECRET_KEY),
+    bkashNumber: String(s.bkashNumber || '').trim(),
+    nagadNumber: String(s.nagadNumber || '').trim(),
+    defaultCurrency: s.defaultCurrency || 'USD',
+    autoFxConvert: s.autoFxConvert !== false,
+    fx
+  });
+});
+
+app.post('/api/subscriptions/checkout', async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true }); // honeypot
+  if (limited('suborder:' + req.ip, 10, 10 * 60 * 1000)) return res.status(429).json({ error: 'Too many checkout attempts. Please try again later.' });
+
+  const customerName = String(b.customerName || '').trim().slice(0, 100);
+  const email = String(b.email || '').trim().slice(0, 120);
+  const whatsapp = String(b.whatsapp || '').trim().slice(0, 40);
+  const productId = String(b.productId || '').trim();
+  const durationLabel = String(b.duration || '').trim().slice(0, 80);
+  const currency = b.currency === 'BDT' ? 'BDT' : 'USD';
+  const paymentMethod = ['stripe', 'bkash', 'nagad'].includes(b.paymentMethod) ? b.paymentMethod : '';
+  const paymentReference = String(b.paymentReference || '').trim().slice(0, 120);
+  const termsAccepted = b.termsAccepted === true || b.termsAccepted === 'true';
+
+  if (!customerName || !email || !whatsapp) return res.status(400).json({ error: 'Please fill in your name, email address, and WhatsApp number.' });
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email address for subscription activation.' });
+  if (whatsapp.replace(/\D/g, '').length < 6) return res.status(400).json({ error: 'Please enter a valid WhatsApp number with country code.' });
+  if (!paymentMethod) return res.status(400).json({ error: 'Please choose a supported payment method.' });
+  if (!termsAccepted) return res.status(400).json({ error: 'Please accept the subscription plan terms and eligibility disclosure before checkout.' });
+
+  await store.sync();
+  const s = db().settings || {};
+  const product = (db().subscriptions || []).find((x) => x.id === productId && x.published !== false);
+  if (!product) return res.status(404).json({ error: 'Selected subscription product is not currently available.' });
+
+  const durations = subUtils.parseDurations(product);
+  const selectedOpt = durations.find((o) => o.label === durationLabel) || durations[0];
+
+  if (paymentMethod === 'stripe' && currency !== 'USD') {
+    return res.status(400).json({ error: 'International Stripe card checkout processes in USD ($). Please switch currency to USD or choose a local BDT payment method.' });
+  }
+  if ((paymentMethod === 'bkash' || paymentMethod === 'nagad') && currency !== 'BDT') {
+    return res.status(400).json({ error: 'bKash and Nagad payments must be placed in BDT (৳).' });
+  }
+  if (paymentMethod === 'bkash' && !String(s.bkashNumber || '').trim()) {
+    return res.status(400).json({ error: 'bKash payment is not configured at this time.' });
+  }
+  if (paymentMethod === 'nagad' && !String(s.nagadNumber || '').trim()) {
+    return res.status(400).json({ error: 'Nagad payment is not configured at this time.' });
+  }
+
+  let fx = null;
+  if (currency === 'BDT' && selectedOpt.priceBDT == null) {
+    fx = await getUsdToBdtRate();
+  }
+  const priceInfo = subUtils.computePrice({
+    option: selectedOpt,
+    sub: product,
+    currency,
+    fxRate: fx && fx.ok ? fx.rate : null
+  });
+  if (!priceInfo.ok || !(priceInfo.amount > 0)) {
+    return res.status(400).json({ error: 'Reliable pricing for the selected currency/duration is unavailable. Please switch to USD ($) checkout.' });
+  }
+
+  const orderId = store.id();
+  const orderNumber = 'GIS-SUB-' + Date.now().toString().slice(-6) + '-' + crypto.randomBytes(2).toString('hex').toUpperCase();
+  const order = {
+    id: orderId,
+    orderNumber,
+    createdAt: new Date().toISOString(),
+    customerName,
+    email,
+    whatsapp,
+    productId: product.id,
+    productName: product.name,
+    duration: selectedOpt.label,
+    currency: priceInfo.currency,
+    unitPriceUSD: priceInfo.unitPriceUSD,
+    finalAmount: priceInfo.amount,
+    formattedAmount: priceInfo.formatted,
+    fxRateUsed: priceInfo.fxApplied ? priceInfo.fxRate : null,
+    fxSource: priceInfo.fxApplied && fx ? fx.source : null,
+    paymentMethod,
+    paymentReference,
+    paymentStatus: (paymentMethod === 'bkash' || paymentMethod === 'nagad') && paymentReference ? 'awaiting_verification' : 'pending',
+    orderStatus: 'pending',
+    termsAccepted: true,
+    notes: ''
+  };
+
+  if (paymentMethod === 'stripe' && process.env.STRIPE_SECRET_KEY) {
+    try {
+      const origin = (s.siteUrl || process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+      const params = new URLSearchParams();
+      params.set('mode', 'payment');
+      params.set('customer_email', email);
+      params.set('line_items[0][price_data][currency]', 'usd');
+      params.set('line_items[0][price_data][product_data][name]', `${product.name} (${selectedOpt.label})`);
+      params.set('line_items[0][price_data][product_data][description]', `Authorized subscription activation · Order ${orderNumber}`);
+      params.set('line_items[0][price_data][unit_amount]', String(Math.round(priceInfo.amount * 100)));
+      params.set('line_items[0][quantity]', '1');
+      params.set('metadata[orderId]', orderId);
+      params.set('metadata[orderNumber]', orderNumber);
+      params.set('success_url', `${origin}/premium-services?order=${encodeURIComponent(orderNumber)}&session_id={CHECKOUT_SESSION_ID}`);
+      params.set('cancel_url', `${origin}/premium-services?cancelled=${encodeURIComponent(orderNumber)}`);
+
+      const stripeRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: params.toString(),
+        signal: AbortSignal.timeout(8000)
+      });
+      const session = await stripeRes.json();
+      if (!stripeRes.ok || !session.url) {
+        return res.status(502).json({ error: (session && session.error && session.error.message) || 'Could not initialize Stripe checkout session.' });
+      }
+      order.stripeSessionId = session.id;
+      const list = db().subscriptionOrders || (db().subscriptionOrders = []);
+      list.unshift(order);
+      db().subscriptionOrders = list.slice(0, 3000);
+      await store.save();
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      return res.json({ ok: true, order, checkoutUrl: session.url });
+    } catch (stripeErr) {
+      console.error('[Stripe Checkout Error]', stripeErr);
+      return res.status(502).json({ error: 'Stripe gateway connection failed. Please try again shortly.' });
+    }
+  }
+
+  const list = db().subscriptionOrders || (db().subscriptionOrders = []);
+  list.unshift(order);
+  db().subscriptionOrders = list.slice(0, 3000);
+  await store.save();
+  try {
+    await Promise.race([
+      notifyNewLead({
+        type: 'Subscription Order',
+        name: customerName,
+        phone: whatsapp,
+        email,
+        service: `${product.name} (${selectedOpt.label})`,
+        message: `Order: ${orderNumber} | Total: ${priceInfo.formatted} (${priceInfo.currency}) | Method: ${paymentMethod.toUpperCase()}${paymentReference ? ' | Ref: ' + paymentReference : ''}`
+      }),
+      new Promise((r) => setTimeout(r, 2500))
+    ]);
+  } catch (e) {}
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  res.json({
+    ok: true,
+    order,
+    stripePendingConfig: paymentMethod === 'stripe' && !process.env.STRIPE_SECRET_KEY
+  });
+});
+
+app.get('/api/subscriptions/verify-stripe', async (req, res) => {
+  const orderNumber = String(req.query.order || '').trim();
+  const sessionId = String(req.query.session_id || '').trim();
+  if (!orderNumber) return res.status(400).json({ error: 'Missing order reference' });
+  await store.sync();
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  const orders = db().subscriptionOrders || [];
+  const ord = orders.find((x) => x.orderNumber === orderNumber);
+  if (!ord) return res.status(404).json({ error: 'Order not found' });
+
+  if (sessionId && process.env.STRIPE_SECRET_KEY && ord.stripeSessionId === sessionId) {
+    try {
+      const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+        headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` },
+        signal: AbortSignal.timeout(6000)
+      });
+      const sess = await r.json();
+      if (r.ok && sess && sess.payment_status === 'paid' && ord.paymentStatus !== 'paid') {
+        ord.paymentStatus = 'paid';
+        ord.paymentReference = sess.payment_intent || sess.id;
+        ord.updatedAt = new Date().toISOString();
+        await store.save();
+      }
+    } catch (e) {}
+  }
+  res.json({ ok: true, order: ord });
+});
+
 /* ---------------- static + public pages ---------------- */
 app.use('/admin', express.static(path.join(__dirname, 'public', 'admin'), {
   index: 'index.html',
@@ -387,6 +647,7 @@ app.get('/services/google-ads-account-recovery', (req, res) => res.redirect(301,
 app.get('/services/google-ads-recovery', (req, res) => res.redirect(301, '/google-ads-recovery'));
 app.get('/video-boost', (req, res) => { req.params.slug = 'video-boost'; page(R.serviceDetail)(req, res); });
 app.get('/celebrity-model-ad', (req, res) => { req.params.slug = 'celebrity-model-ad'; page(R.serviceDetail)(req, res); });
+app.get('/premium-services', page(R.premiumServicesPage));
 app.get('/celebrities', (req, res) => res.redirect('/celebrity-model-ad'));
 app.get('/services/:slug', page(R.serviceDetail));
 app.get('/portfolio', page(R.portfolioPage));

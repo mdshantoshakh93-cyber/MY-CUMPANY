@@ -14,6 +14,9 @@ window.SCHEMA = {
     F('footerAbout', 'Footer description', 'textarea'),
     F('primaryColor', 'Main colour', 'color'), F('accentColor', 'Accent colour', 'color'), F('darkColor', 'Dark background colour', 'color'),
     F('defaultCurrency', 'Default price currency', 'select', { options: ['USD', 'BDT'] }),
+    F('autoFxConvert', 'Enable live USD -> BDT exchange-rate conversion (no invented fallback rates)', 'checkbox'),
+    F('bkashNumber', 'bKash payment number (Bangladesh BDT orders)'),
+    F('nagadNumber', 'Nagad payment number (Bangladesh BDT orders)'),
     F('siteUrl', 'Website address (e.g. https://growthitsolution.com)'),
     F('metaTitle', 'SEO title (home page)'), F('metaDescription', 'SEO description', 'textarea'), F('ogImage', 'Social share image', 'image')
   ] },
@@ -67,6 +70,25 @@ window.SCHEMA = {
     F('name', 'Package name'), F('tag', 'Short tagline'), F('priceUSD', 'Price in USD (e.g. $149)'), F('priceBDT', 'Price in BDT (e.g. ৳14,999)'),
     F('period', 'Period (one-time / month / year / quote)'), F('features', 'Features (one per line)', 'lines'), F('cta', 'Button text'), F('popular', 'Highlight as most popular', 'checkbox'), PUB
   ] },
+  subscriptions: {
+    label: 'Subscriptions', icon: '💎', title: 'name', sub: 'priceUSD', image: 'logo',
+    help: 'Authorized AI & Software subscriptions displayed on the Homepage and /premium-services store. Upload logos, set USD and optional BDT prices, durations, and transparent terms.',
+    fields: [
+      F('name', 'Product Name (e.g. ChatGPT Pro)'),
+      F('category', 'Category', 'select', { options: ['AI Assistants', 'Video & Creative', 'Design & Publishing', 'Developer Tools', 'Other Software'] }),
+      F('badge', 'Badge Text (e.g. Most Popular, AI Pro)'),
+      F('logo', 'Product Logo (PNG / SVG / WebP)', 'image'),
+      F('priceUSD', 'Default Price in USD (e.g. 20 or $20)'),
+      F('priceBDT', 'Optional Explicit BDT Price (leave blank for live exchange-rate conversion)'),
+      F('duration', 'Default Duration (e.g. 1 Month)'),
+      F('durationOptions', 'Duration Tiers (one per line: Label | USD | Optional BDT)', 'lines'),
+      F('availability', 'Availability Status (e.g. Available · Authorized Activation)'),
+      F('description', 'Description', 'textarea'),
+      F('terms', 'Authorized Fulfillment Terms & Renewal Disclosure', 'textarea'),
+      F('popular', 'Highlight on Storefront', 'checkbox'),
+      PUB
+    ]
+  },
   testimonials: { label: 'Testimonials', icon: '❝', title: 'name', sub: 'role', help: 'Shown only when at least one is published.', fields: [
     F('name', 'Client name'), F('role', 'Role / company'), F('rating', 'Rating (1-5)', 'number'), F('text', 'Testimonial', 'textarea'), PUB
   ] },
@@ -87,6 +109,7 @@ window.SCHEMA = {
 
 window.MENU = [
   ['dashboard', 'Dashboard', '⌂'], ['leads', 'Leads / Messages', '✉'],
+  ['_', 'Subscription Store'], ['subscriptions', 'Subscriptions', '💎'], ['orders', 'Subscription Orders', '🧾'],
   ['_', 'Website content'],
   ['settings'], ['hero'], ['about'], ['celebrities', 'Celebrity Models', '🌟'], ['team', 'Team Members', '👥'], ['stats'], ['services'], ['features'], ['portfolio'], ['caseStudies'], ['clients'], ['testimonials'], ['faqs'],
   ['_', 'Blog & Media'], ['posts'], ['media'], ['jobs'], ['terms'],

@@ -477,4 +477,416 @@
       revToggle.setAttribute('aria-label', revPaused ? 'Play scrolling client reviews' : 'Pause scrolling client reviews');
     });
   }
+
+  /* =========================================================
+     PREMIUM SUBSCRIPTION STORE & CHECKOUT
+     ========================================================= */
+  var subCatalogEl = $('#sub-catalog-data');
+  var subModal = $('#modal-sub-checkout');
+  var subBanner = $('#sub-return-banner');
+  if (subCatalogEl || subModal || subBanner) {
+    var subCatalog = [];
+    try { subCatalog = subCatalogEl ? JSON.parse(subCatalogEl.textContent || '[]') : []; } catch (e) { subCatalog = []; }
+    var subById = {};
+    subCatalog.forEach(function (item) { subById[item.id] = item; });
+
+    var escHtml = function (v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    };
+    var fmtUSD = function (n) {
+      var x = Number(n);
+      if (!isFinite(x)) return '';
+      return '$' + (Math.abs(x - Math.round(x)) < 0.005 ? String(Math.round(x)) : x.toFixed(2));
+    };
+    var fmtBDT = function (n) {
+      var x = Number(n);
+      if (!isFinite(x)) return '';
+      return '৳' + Math.round(x).toLocaleString('en-US');
+    };
+
+    var storeCurrency = 'USD'; // International default
+    var storeConfig = {
+      stripeConfigured: false,
+      bkashNumber: '+8801999281162',
+      nagadNumber: '+8801999281162',
+      defaultCurrency: 'USD',
+      autoFxConvert: true
+    };
+    var storeFx = { ok: false, rate: null, source: '', updatedAt: '', error: '' };
+
+    function computeSubPrice(item, durLabel, currency) {
+      if (!item || !item.durations || !item.durations.length) return { ok: false, formatted: 'Contact', note: '' };
+      var opt = item.durations.find(function (o) { return o.label === durLabel; }) || item.durations[0];
+      if (currency === 'BDT') {
+        if (opt.priceBDT != null && Number(opt.priceBDT) > 0) {
+          var b = Number(opt.priceBDT);
+          return { ok: true, amount: b, formatted: fmtBDT(b), note: 'Admin-set BDT price' };
+        }
+        if (storeConfig.autoFxConvert && storeFx.ok && storeFx.rate > 0 && opt.priceUSD != null && Number(opt.priceUSD) > 0) {
+          var conv = Math.round(Number(opt.priceUSD) * storeFx.rate);
+          return {
+            ok: true,
+            amount: conv,
+            formatted: fmtBDT(conv),
+            note: 'Live FX rate: 1 USD = ' + storeFx.rate.toFixed(2) + ' BDT' + (storeFx.source ? ' (' + storeFx.source + ')' : '')
+          };
+        }
+        return {
+          ok: false,
+          amount: null,
+          formatted: 'FX Unavailable',
+          note: 'Live BDT exchange rate is currently unavailable and no fixed BDT price is set. Switch to USD ($) to pay.'
+        };
+      }
+      if (opt.priceUSD != null && Number(opt.priceUSD) > 0) {
+        var u = Number(opt.priceUSD);
+        return { ok: true, amount: u, formatted: fmtUSD(u), note: 'International pricing in USD ($)' };
+      }
+      return { ok: false, amount: null, formatted: 'Contact', note: 'USD pricing unavailable for this tier.' };
+    }
+
+    function updateFxPill() {
+      $$('[data-fx-status]').forEach(function (el) {
+        if (storeCurrency === 'USD') {
+          el.textContent = storeFx.ok && storeFx.rate
+            ? 'Default: USD ($) · Live rate 1 USD ≈ ৳' + storeFx.rate.toFixed(2)
+            : 'Default: USD ($)';
+        } else if (storeFx.ok && storeFx.rate) {
+          el.textContent = 'Live FX: 1 USD = ৳' + storeFx.rate.toFixed(2) + (storeFx.source ? ' (' + storeFx.source + ')' : '');
+        } else {
+          el.textContent = storeConfig.autoFxConvert
+            ? 'Live FX unavailable (using Admin BDT prices where set)'
+            : 'Using Admin-set BDT prices';
+        }
+      });
+    }
+
+    function refreshSubCard(card) {
+      if (!card) return;
+      var pid = card.getAttribute('data-sub-card');
+      var item = subById[pid];
+      if (!item) return;
+      var activePill = $('.sub-dur-pill.on', card) || $('.sub-dur-pill', card);
+      var dur = activePill ? activePill.getAttribute('data-sub-dur') : (item.durations[0] && item.durations[0].label) || '1 Month';
+      var calc = computeSubPrice(item, dur, storeCurrency);
+      var priceEl = $('[data-sub-price-display]', card);
+      var lblEl = $('[data-sub-dur-lbl]', card);
+      if (priceEl) {
+        priceEl.textContent = calc.ok ? calc.formatted : (storeCurrency === 'BDT' ? 'USD Only' : 'Contact');
+        priceEl.classList.toggle('is-unavail', !calc.ok);
+      }
+      if (lblEl) lblEl.textContent = '/ ' + dur;
+    }
+
+    function refreshAllSubCards() {
+      $$('[data-sub-card]').forEach(refreshSubCard);
+      updateFxPill();
+    }
+
+    function updateConfigUI() {
+      var bkEl = $('#sub-bkash-num');
+      var ngEl = $('#sub-nagad-num');
+      var stEl = $('#sub-stripe-status');
+      if (bkEl) bkEl.textContent = 'Send BDT ৳ to bKash Merchant/Personal: ' + (storeConfig.bkashNumber || '+8801999281162');
+      if (ngEl) ngEl.textContent = 'Send BDT ৳ to Nagad Wallet: ' + (storeConfig.nagadNumber || '+8801999281162');
+      if (stEl) {
+        stEl.textContent = storeConfig.stripeConfigured
+          ? 'Redirects securely to Stripe Hosted Checkout (USD). Card numbers are never handled by our server.'
+          : 'International USD Stripe checkout (creates an order invoice when merchant Stripe checkout is pending activation).';
+      }
+    }
+
+    if (subCatalogEl || subModal) {
+      fetch('/api/subscriptions/config')
+        .then(function (r) { return r.json(); })
+        .then(function (cfg) {
+          if (!cfg) return;
+          storeConfig = Object.assign(storeConfig, cfg);
+          if (cfg.fx) storeFx = cfg.fx;
+          updateConfigUI();
+          refreshAllSubCards();
+          if (subModal && subModal.classList.contains('open')) syncCheckoutModalState();
+        })
+        .catch(function () { refreshAllSubCards(); });
+    }
+
+    /* Filter pills & currency switchers */
+    d.addEventListener('click', function (e) {
+      var filt = e.target.closest('[data-sub-filter]');
+      if (filt) {
+        var wrap = filt.closest('[data-sub-store]');
+        var cat = filt.getAttribute('data-sub-filter');
+        $$('[data-sub-filter]', wrap).forEach(function (b) { b.classList.toggle('on', b === filt); });
+        $$('[data-sub-card]', wrap).forEach(function (c) {
+          c.classList.toggle('hide', cat !== '*' && c.getAttribute('data-sub-cat') !== cat);
+        });
+        return;
+      }
+
+      var curBtn = e.target.closest('[data-sub-cur]');
+      if (curBtn) {
+        var nextCur = curBtn.getAttribute('data-sub-cur') === 'BDT' ? 'BDT' : 'USD';
+        storeCurrency = nextCur;
+        $$('[data-sub-cur]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-sub-cur') === nextCur);
+        });
+        refreshAllSubCards();
+        return;
+      }
+
+      var durBtn = e.target.closest('[data-sub-dur]');
+      if (durBtn) {
+        var card = durBtn.closest('[data-sub-card]');
+        if (!card) return;
+        $$('.sub-dur-pill', card).forEach(function (p) { p.classList.toggle('on', p === durBtn); });
+        refreshSubCard(card);
+        return;
+      }
+
+      var orderBtn = e.target.closest('[data-sub-order]');
+      if (orderBtn) {
+        e.preventDefault();
+        closeNav();
+        var pid = orderBtn.getAttribute('data-sub-order');
+        var item = subById[pid];
+        if (!item) return;
+        var card = orderBtn.closest('[data-sub-card]');
+        var activePill = card ? $('.sub-dur-pill.on', card) : null;
+        var selDur = activePill ? activePill.getAttribute('data-sub-dur') : (item.durations[0] && item.durations[0].label);
+        openSubCheckoutModal(item, selDur, storeCurrency);
+      }
+    });
+
+    var coFormWrap = $('#sub-checkout-form-wrap');
+    var coForm = $('#sub-checkout-form');
+    var coConfirm = $('#sub-order-confirm');
+    var coPid = $('#sub-co-pid');
+    var coDur = $('#sub-co-duration');
+    var coCur = $('#sub-co-currency');
+    var coAmt = $('#sub-co-final-amt');
+    var coFxNote = $('#sub-co-fx-note');
+    var coTermsBox = $('#sub-co-terms-box');
+    var coRefWrap = $('#sub-local-ref-wrap');
+    var coSubmit = $('#sub-co-submit');
+    var coMsg = $('#sub-co-msg');
+
+    function syncCheckoutModalState() {
+      if (!coForm || !coPid || !coPid.value) return;
+      var item = subById[coPid.value];
+      if (!item) return;
+      var cur = coCur ? coCur.value : 'USD';
+      var dur = coDur ? coDur.value : (item.durations[0] && item.durations[0].label);
+      var calc = computeSubPrice(item, dur, cur);
+
+      if (coAmt) {
+        coAmt.textContent = calc.ok ? calc.formatted : 'Unavailable in BDT';
+        coAmt.classList.toggle('is-unavail', !calc.ok);
+      }
+      if (coFxNote) coFxNote.textContent = calc.note || '';
+
+      var stripeRadio = $('input[name="paymentMethod"][value="stripe"]', coForm);
+      var bdRadios = $$('input[name="paymentMethod"][value="bkash"], input[name="paymentMethod"][value="nagad"]', coForm);
+      var checkedRadio = $('input[name="paymentMethod"]:checked', coForm);
+      var method = checkedRadio ? checkedRadio.value : 'stripe';
+
+      if (cur === 'USD' && method !== 'stripe' && stripeRadio) {
+        stripeRadio.checked = true;
+        method = 'stripe';
+      } else if (cur === 'BDT' && method === 'stripe' && bdRadios[0]) {
+        bdRadios[0].checked = true;
+        method = bdRadios[0].value;
+      }
+
+      if (stripeRadio) {
+        stripeRadio.disabled = (cur !== 'USD');
+        stripeRadio.closest('.sub-pay-opt').classList.toggle('is-disabled', cur !== 'USD');
+      }
+      bdRadios.forEach(function (r) {
+        var dis = (cur !== 'BDT');
+        r.disabled = dis;
+        r.closest('.sub-pay-opt').classList.toggle('is-disabled', dis);
+      });
+
+      if (coRefWrap) coRefWrap.hidden = (method === 'stripe');
+      if (coSubmit) {
+        coSubmit.disabled = !calc.ok;
+        if (!calc.ok) {
+          coSubmit.textContent = 'Select USD ($) to Checkout';
+        } else if (method === 'stripe' && storeConfig.stripeConfigured) {
+          coSubmit.textContent = 'Continue to Stripe (' + calc.formatted + ') →';
+        } else {
+          coSubmit.textContent = 'Place Authorized Order (' + calc.formatted + ') →';
+        }
+      }
+    }
+
+    function openSubCheckoutModal(item, preDur, preCur) {
+      if (!subModal || !coForm) return;
+      if (coFormWrap) coFormWrap.hidden = false;
+      if (coConfirm) coConfirm.hidden = true;
+      if (coMsg) { coMsg.textContent = ''; coMsg.className = 'form-msg'; }
+      if (coPid) coPid.value = item.id;
+
+      var h = $('#sub-checkout-h'); if (h) h.textContent = 'Order ' + item.name;
+      var av = $('#sub-co-avail'); if (av) av.textContent = item.availability || 'Authorized Fulfillment';
+      var logoBox = $('#sub-co-logo');
+      if (logoBox) {
+        logoBox.innerHTML = item.logo
+          ? '<img src="' + escHtml(item.logo) + '" alt="' + escHtml(item.name) + '">'
+          : '<span>' + escHtml(String(item.name || 'S').slice(0, 2).toUpperCase()) + '</span>';
+      }
+      if (coDur) {
+        coDur.innerHTML = (item.durations || []).map(function (opt) {
+          var sel = opt.label === preDur ? ' selected' : '';
+          return '<option value="' + escHtml(opt.label) + '"' + sel + '>' + escHtml(opt.label) + '</option>';
+        }).join('');
+      }
+      if (coCur) {
+        var tryBdt = computeSubPrice(item, preDur, 'BDT');
+        coCur.value = (preCur === 'BDT' && tryBdt.ok) ? 'BDT' : 'USD';
+      }
+      if (coTermsBox) {
+        coTermsBox.innerHTML = '<b>Plan Terms &amp; Eligibility:</b> ' + escHtml(item.terms || 'Activated via authorized methods on customer-owned email. No shared accounts.');
+      }
+      updateConfigUI();
+      syncCheckoutModalState();
+      openModal('sub-checkout');
+    }
+
+    if (coForm) {
+      if (coDur) coDur.addEventListener('change', syncCheckoutModalState);
+      if (coCur) coCur.addEventListener('change', syncCheckoutModalState);
+      $$('input[name="paymentMethod"]', coForm).forEach(function (r) {
+        r.addEventListener('change', function () {
+          if (r.value === 'stripe' && coCur) coCur.value = 'USD';
+          if ((r.value === 'bkash' || r.value === 'nagad') && coCur) coCur.value = 'BDT';
+          syncCheckoutModalState();
+        });
+      });
+
+      coForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!coMsg || !coSubmit) return;
+        var fd = new FormData(coForm);
+        var payload = {
+          productId: fd.get('productId'),
+          duration: fd.get('duration'),
+          currency: fd.get('currency'),
+          customerName: String(fd.get('customerName') || '').trim(),
+          email: String(fd.get('email') || '').trim(),
+          whatsapp: String(fd.get('whatsapp') || '').trim(),
+          paymentMethod: fd.get('paymentMethod'),
+          paymentReference: String(fd.get('paymentReference') || '').trim(),
+          termsAccepted: $('#sub-co-agree-cb', coForm) && $('#sub-co-agree-cb', coForm).checked,
+          website: String(fd.get('website') || '')
+        };
+
+        if (!payload.customerName || !payload.email || !payload.whatsapp) {
+          coMsg.textContent = 'Please enter your name, activation email, and WhatsApp number.';
+          coMsg.className = 'form-msg err';
+          return;
+        }
+        if (!payload.termsAccepted) {
+          coMsg.textContent = 'Please accept the authorized subscription terms before confirming.';
+          coMsg.className = 'form-msg err';
+          return;
+        }
+
+        var prevBtn = coSubmit.textContent;
+        coSubmit.disabled = true;
+        coSubmit.textContent = 'Processing Order...';
+        coMsg.textContent = '';
+        coMsg.className = 'form-msg';
+
+        fetch('/api/subscriptions/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
+          .then(function (res) {
+            if (!res.ok || !res.data.ok) {
+              coSubmit.disabled = false;
+              coSubmit.textContent = prevBtn;
+              coMsg.textContent = (res.data && res.data.error) || 'Could not process checkout. Please try again.';
+              coMsg.className = 'form-msg err';
+              return;
+            }
+            if (res.data.checkoutUrl) {
+              window.location.href = res.data.checkoutUrl;
+              return;
+            }
+            var ord = res.data.order;
+            if (coFormWrap) coFormWrap.hidden = true;
+            if (coConfirm) coConfirm.hidden = false;
+            coForm.reset();
+            var subLine = $('#sub-conf-sub');
+            if (subLine) {
+              subLine.textContent = res.data.stripePendingConfig
+                ? 'Your USD order has been logged. Stripe online payment will be sent or confirmed by our billing desk shortly.'
+                : 'Your subscription order is logged and queued for authorized activation.';
+            }
+            var rec = $('#sub-conf-receipt');
+            if (rec && ord) {
+              var amtVal = ord.finalAmount != null ? ord.finalAmount : ord.amount;
+              var amtStr = ord.formattedAmount || (ord.currency === 'BDT' ? fmtBDT(amtVal) : fmtUSD(amtVal));
+              var ordRef = ord.orderNumber || ord.id;
+              rec.innerHTML =
+                '<div><span>Order ID</span><strong>' + escHtml(ordRef) + '</strong></div>' +
+                '<div><span>Product</span><strong>' + escHtml(ord.productName) + ' (' + escHtml(ord.duration) + ')</strong></div>' +
+                '<div><span>Activation Email</span><strong>' + escHtml(ord.email) + '</strong></div>' +
+                '<div><span>Payment Method</span><strong>' + escHtml(String(ord.paymentMethod || '').toUpperCase()) + '</strong></div>' +
+                '<div><span>Final Amount</span><strong>' + escHtml(amtStr + ' ' + ord.currency) + '</strong></div>' +
+                '<div><span>Payment Status</span><strong>' + escHtml(ord.paymentStatus) + '</strong></div>' +
+                '<div><span>Order Status</span><strong>' + escHtml(ord.orderStatus) + '</strong></div>';
+            }
+            var waBtn = $('#sub-conf-wa');
+            if (waBtn && ord) {
+              var waDigits = String(storeConfig.bkashNumber || '8801999281162').replace(/\D/g, '');
+              var ordRef2 = ord.orderNumber || ord.id;
+              var amtStr2 = ord.formattedAmount || (ord.currency === 'BDT' ? fmtBDT(ord.finalAmount) : fmtUSD(ord.finalAmount));
+              var waTxt = 'Hello Growth IT Solution, I placed Subscription Order #' + ordRef2 + ' for ' + ord.productName + ' (' + ord.duration + ') — ' + amtStr2 + ' ' + ord.currency + '. Email: ' + ord.email;
+              waBtn.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(waTxt);
+            }
+          })
+          .catch(function () {
+            coSubmit.disabled = false;
+            coSubmit.textContent = prevBtn;
+            coMsg.textContent = 'Network error. Please try again.';
+            coMsg.className = 'form-msg err';
+          });
+      });
+    }
+
+    /* Handle Stripe redirect back to /premium-services */
+    if (subBanner) {
+      var sp = new URLSearchParams(window.location.search);
+      var ordId = sp.get('order');
+      var sessId = sp.get('session_id');
+      var cancelled = sp.get('cancelled');
+      if (sessId && ordId) {
+        subBanner.hidden = false;
+        subBanner.innerHTML = '<p style="margin:0">Verifying your Stripe payment status for order <strong>' + escHtml(ordId) + '</strong>...</p>';
+        fetch('/api/subscriptions/verify-stripe?order=' + encodeURIComponent(ordId) + '&session_id=' + encodeURIComponent(sessId))
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.ok && res.order) {
+              var o = res.order;
+              var oRef = o.orderNumber || o.id;
+              var oAmt = o.formattedAmount || fmtUSD(o.finalAmount);
+              subBanner.className = 'sub-return-banner ' + (o.paymentStatus === 'paid' ? 'is-paid' : 'is-pending');
+              subBanner.innerHTML = '<div><strong>' + (o.paymentStatus === 'paid' ? 'Payment Verified & Order Confirmed!' : 'Order Logged (' + escHtml(o.paymentStatus) + ')') + '</strong>' +
+                '<p style="margin:4px 0 0">Order #' + escHtml(oRef) + ' · ' + escHtml(o.productName) + ' (' + escHtml(o.duration) + ') · ' + escHtml(oAmt) + ' ' + escHtml(o.currency) + ' · Activation email: ' + escHtml(o.email) + '</p></div>';
+            }
+          })
+          .catch(function () {});
+      } else if (cancelled) {
+        subBanner.hidden = false;
+        subBanner.className = 'sub-return-banner is-cancelled';
+        subBanner.innerHTML = '<div><strong>Stripe Checkout Cancelled</strong><p style="margin:4px 0 0">No payment was charged for order #' + escHtml(cancelled) + '. You can select any product below to try again.</p></div>';
+      }
+    }
+  }
 })();
