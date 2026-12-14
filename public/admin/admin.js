@@ -37,15 +37,13 @@
 
   /* ---------- shell ---------- */
   function newLeads() { return (state.all.leads || []).filter(function (l) { return l.status === 'new'; }).length; }
-  function newOrders() { return (state.all.subscriptionOrders || []).filter(function (o) { return o.orderStatus === 'pending' || o.paymentStatus === 'awaiting_verification'; }).length; }
   function sidebar() {
     var h = '<div class="brand"><i>G</i>Growth IT Admin</div>';
     window.MENU.forEach(function (m) {
       if (m[0] === '_') { h += '<h6>' + esc(m[1]) + '</h6>'; return; }
       var key = m[0], label = m[1] || (S[key] && S[key].label), icon = m[2] || (S[key] && S[key].icon) || '•';
       h += '<a data-go="' + key + '" class="' + (state.view === key ? 'on' : '') + '"><b>' + icon + '</b>' + esc(label) +
-        (key === 'leads' && newLeads() ? '<span class="badge">' + newLeads() + '</span>' : '') +
-        (key === 'orders' && newOrders() ? '<span class="badge">' + newOrders() + '</span>' : '') + '</a>';
+        (key === 'leads' && newLeads() ? '<span class="badge">' + newLeads() + '</span>' : '') + '</a>';
     });
     h += '<h6>Website</h6><a href="/" target="_blank"><b>↗</b>View website</a><a data-go="logout"><b>⎋</b>Log out</a>';
     return h;
@@ -63,7 +61,7 @@
       var v = g.getAttribute('data-go'); state.menuOpen = false;
       if (v === 'logout') { api('POST', '/api/admin/logout').then(function () { state.me = null; renderLogin(); }); return; }
       state.view = v;
-      if (v === 'leads' || v === 'orders' || v === 'dashboard') {
+      if (v === 'leads' || v === 'dashboard') {
         load().then(function () { render(); window.scrollTo(0, 0); }).catch(function () { render(); });
         return;
       }
@@ -77,7 +75,6 @@
     var v = state.view;
     if (v === 'dashboard') return dashboard();
     if (v === 'leads') return leads();
-    if (v === 'orders') return orders();
     if (v === 'account') return account();
     var sc = S[v]; if (!sc) return dashboard();
     return sc.singleton ? singleton(v) : collection(v);
@@ -85,10 +82,8 @@
 
   /* ---------- dashboard ---------- */
   function dashboard() {
-    var keys = ['subscriptions', 'services', 'portfolio', 'posts', 'pricing', 'clients', 'faqs'];
-    var ordersList = state.all.subscriptionOrders || [];
+    var keys = ['services', 'portfolio', 'posts', 'pricing', 'clients', 'faqs'];
     var cards = '<div class="stat" data-go="leads"><strong>' + state.all.leads.length + '</strong><span>Total leads (' + newLeads() + ' new)</span></div>' +
-      '<div class="stat" data-go="orders"><strong>' + ordersList.length + '</strong><span>Subscription orders (' + newOrders() + ' pending)</span></div>' +
       keys.map(function (k) { return '<div class="stat" data-go="' + k + '"><strong>' + (state.all[k] || []).length + '</strong><span>' + esc(S[k].label) + '</span></div>'; }).join('');
     var recent = state.all.leads.slice(0, 5).map(leadHtml).join('') || '<div class="empty">No leads yet. When someone fills a form on your website it appears here.</div>';
     shell('Dashboard', '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn" href="/api/admin/download-code" download>⬇ Download All Code (.zip)</a><a class="btn sec" href="/api/admin/backup" download>⬇ Backup Database</a><a class="btn sec" href="/" target="_blank">View website ↗</a></div>',
@@ -292,77 +287,6 @@
       var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
       var csv = ['Date,Type,Status,Country,Currency,Name,Phone,Email,Service,Message'].concat(L.map(function (l) { return [l.createdAt, l.type, l.status, l.country || '', l.currency || '', l.name, l.phone, l.email, l.service, l.message].map(q).join(','); })).join('\n');
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'leads.csv'; a.click();
-    };
-  }
-
-  /* ---------- subscription orders ---------- */
-  function orderHtml(o) {
-    var when = o.createdAt ? new Date(o.createdAt).toLocaleString() : '';
-    var waClean = String(o.whatsapp || '').replace(/\D/g, '');
-    var payOpts = ['pending', 'awaiting_verification', 'paid', 'failed', 'refunded'];
-    var ordOpts = ['pending', 'processing', 'delivered', 'cancelled'];
-    return '<div class="lead" data-oid="' + esc(o.id) + '">' +
-      '<div class="h"><div><b>' + esc(o.customerName) + '</b> <span class="pill ' + esc(o.paymentStatus) + '">Pay: ' + esc(o.paymentStatus) + '</span> <span class="pill ' + esc(o.orderStatus) + '">Order: ' + esc(o.orderStatus) + '</span> <span class="pill off">' + esc(o.orderNumber || ('#' + o.id)) + '</span></div><span class="hint">' + esc(when) + '</span></div>' +
-      '<div class="m">' +
-        '<span><b>Product:</b> ' + esc(o.productName) + ' (' + esc(o.duration) + ')</span>' +
-        '<span><b>Amount:</b> ' + esc(o.formattedAmount || (o.finalAmount != null ? ('$' + o.finalAmount) : o.amount)) + ' USD</span>' +
-        '<span><b>Method:</b> ' + esc(String(o.paymentMethod || '').toUpperCase().replace(/_/g, ' ')) + (o.paymentReference ? ' · Ref: ' + esc(o.paymentReference) : '') + '</span>' +
-      '</div>' +
-      (o.proofImage ? '<div class="proof-row"><img class="proof-mini" src="' + esc(o.proofImage) + '" alt="Payment proof"><button type="button" class="btn sec sm" data-view-proof="' + esc(o.proofImage) + '">🖼 View Payment Proof</button></div>' : '') +
-      '<div class="m" style="margin-top:4px">' +
-        (o.email ? '<a href="mailto:' + esc(o.email) + '">✉ ' + esc(o.email) + '</a>' : '') +
-        (o.whatsapp ? '<a href="https://wa.me/' + esc(waClean) + '" target="_blank" rel="noopener">💬 ' + esc(o.whatsapp) + '</a>' : '') +
-      '</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">' +
-        '<label style="display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700">Payment:<select data-pay-status style="width:auto">' +
-          payOpts.map(function (s) { return '<option value="' + s + '"' + (o.paymentStatus === s ? ' selected' : '') + '>' + s.replace(/_/g, ' ') + '</option>'; }).join('') +
-        '</select></label>' +
-        '<label style="display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700">Delivery:<select data-ord-status style="width:auto">' +
-          ordOpts.map(function (s) { return '<option value="' + s + '"' + (o.orderStatus === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
-        '</select></label>' +
-        '<button class="btn danger sm" type="button" data-odel>Delete</button>' +
-      '</div></div>';
-  }
-  function bindOrders() {
-    app.querySelectorAll('[data-oid]').forEach(function (el) {
-      var id = el.getAttribute('data-oid');
-      el.querySelector('[data-pay-status]').onchange = function (e) {
-        api('PATCH', '/api/admin/orders/' + id, { paymentStatus: e.target.value }).then(load).then(render).then(function () { toast('Payment status updated'); }).catch(function (er) { toast(er.message, true); });
-      };
-      el.querySelector('[data-ord-status]').onchange = function (e) {
-        api('PATCH', '/api/admin/orders/' + id, { orderStatus: e.target.value }).then(load).then(render).then(function () { toast('Delivery status updated'); }).catch(function (er) { toast(er.message, true); });
-      };
-      el.querySelector('[data-odel]').onclick = function () {
-        if (confirm('Delete subscription order #' + id + '?')) api('DELETE', '/api/admin/orders/' + id).then(load).then(render).then(function () { toast('Order deleted'); }).catch(function (er) { toast(er.message, true); });
-      };
-      var vp = el.querySelector('[data-view-proof]');
-      if (vp) {
-        vp.onclick = function () {
-          var src = vp.getAttribute('data-view-proof');
-          var bg = document.createElement('div'); bg.className = 'drawer-bg proof-modal-bg';
-          bg.style.cssText = 'justify-content:center;align-items:center;padding:20px';
-          bg.innerHTML = '<div style="background:#fff;padding:16px;border-radius:16px;max-width:min(760px,95vw);max-height:90vh;overflow:auto;text-align:center"><img src="' + esc(src) + '" alt="Payment proof" style="max-width:100%;max-height:76vh;border-radius:10px;display:block;margin:0 auto 12px"><button type="button" class="btn sec">Close</button></div>';
-          bg.onclick = function (ev) { if (ev.target === bg || ev.target.tagName === 'BUTTON') bg.remove(); };
-          document.body.appendChild(bg);
-        };
-      }
-    });
-  }
-  function orders() {
-    var O = state.all.subscriptionOrders || [];
-    shell('Subscription Orders', '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="refresh-orders">↻ Refresh</button><button class="btn sec" type="button" id="orders-csv">Export CSV</button></div>',
-      O.length ? O.map(orderHtml).join('') : '<div class="empty">No subscription orders yet. Customer orders from the Homepage and /premium-services checkout will appear here.</div>');
-    bindOrders();
-    document.getElementById('refresh-orders').onclick = function () {
-      var b = this; b.disabled = true;
-      load().then(function () { render(); toast('Updated orders list'); }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
-    };
-    document.getElementById('orders-csv').onclick = function () {
-      var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
-      var csv = ['OrderNumber,CreatedAt,CustomerName,Email,WhatsApp,Product,Duration,Amount,Currency,PaymentMethod,PaymentRef,PaymentStatus,OrderStatus'].concat(O.map(function (o) {
-        return [o.orderNumber || o.id, o.createdAt, o.customerName, o.email, o.whatsapp, o.productName, o.duration, o.finalAmount != null ? o.finalAmount : o.amount, o.currency, o.paymentMethod, o.paymentReference, o.paymentStatus, o.orderStatus].map(q).join(',');
-      })).join('\n');
-      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'subscription-orders.csv'; a.click();
     };
   }
 

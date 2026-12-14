@@ -11,7 +11,6 @@ const nodemailer = require('nodemailer');
 const store = require('./lib/db');
 const R = require('./lib/render');
 const { createZipBuffer } = require('./lib/zip');
-const subUtils = require('./lib/sub-utils');
 
 store.init();
 const db = () => store.get();
@@ -46,7 +45,7 @@ const clean = (v) => {
 };
 const cleanObj = (o) => { const r = {}; for (const k of Object.keys(o || {})) { if (['id', 'createdAt'].includes(k)) continue; r[k] = clean(o[k]); } return r; };
 
-const COLLECTIONS = ['services', 'subscriptions', 'team', 'features', 'stats', 'portfolio', 'caseStudies', 'clients', 'pricing', 'testimonials', 'faqs', 'posts', 'media', 'jobs'];
+const COLLECTIONS = ['services', 'team', 'features', 'stats', 'portfolio', 'caseStudies', 'clients', 'pricing', 'testimonials', 'faqs', 'posts', 'media', 'jobs'];
 const SINGLETONS = ['settings', 'hero', 'about', 'terms'];
 const SLUG_COLS = { services: 'title', posts: 'title' };
 
@@ -137,7 +136,7 @@ app.post('/api/admin/account', auth, async (req, res) => {
 /* ---------------- admin data API ---------------- */
 app.get('/api/admin/all', auth, (req, res) => {
   const d = db(); const out = {};
-  [...COLLECTIONS, ...SINGLETONS, 'leads', 'subscriptionOrders'].forEach((k) => { out[k] = d[k] || []; });
+  [...COLLECTIONS, ...SINGLETONS, 'leads'].forEach((k) => { out[k] = d[k] || []; });
   res.json(out);
 });
 
@@ -227,26 +226,6 @@ app.patch('/api/admin/leads/:id', auth, async (req, res) => {
 });
 app.delete('/api/admin/leads/:id', auth, async (req, res) => {
   db().leads = db().leads.filter((x) => x.id !== req.params.id);
-  await store.save(); res.json({ ok: true });
-});
-
-/* ---------------- admin subscription orders ---------------- */
-const VALID_PAY_STATUS = ['pending', 'awaiting_verification', 'paid', 'failed', 'refunded'];
-const VALID_ORD_STATUS = ['pending', 'processing', 'delivered', 'cancelled'];
-app.patch('/api/admin/orders/:id', auth, async (req, res) => {
-  const orders = db().subscriptionOrders || (db().subscriptionOrders = []);
-  const ord = orders.find((x) => x.id === req.params.id);
-  if (!ord) return res.status(404).json({ error: 'Order not found' });
-  const { paymentStatus, orderStatus, notes } = req.body || {};
-  if (paymentStatus && VALID_PAY_STATUS.includes(paymentStatus)) ord.paymentStatus = paymentStatus;
-  if (orderStatus && VALID_ORD_STATUS.includes(orderStatus)) ord.orderStatus = orderStatus;
-  if (notes !== undefined) ord.notes = String(notes || '').slice(0, 1000);
-  ord.updatedAt = new Date().toISOString();
-  await store.save();
-  res.json(ord);
-});
-app.delete('/api/admin/orders/:id', auth, async (req, res) => {
-  db().subscriptionOrders = (db().subscriptionOrders || []).filter((x) => x.id !== req.params.id);
   await store.save(); res.json({ ok: true });
 });
 
@@ -370,249 +349,6 @@ app.post('/api/lead', async (req, res) => {
   res.json({ ok: true });
 });
 
-/* ---------------- public payment proof upload + USD subscription store checkout ---------------- */
-const PROOF_MIMES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
-const proofUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 8 * 1024 * 1024 },
-  fileFilter: (req, file, cb) => (PROOF_MIMES[file.mimetype] ? cb(null, true) : cb(new Error('Only JPG, PNG, or WEBP payment proof images are allowed.')))
-});
-
-app.post('/api/subscriptions/upload-proof', (req, res) => {
-  if (limited('proofup:' + req.ip, 20, 10 * 60 * 1000)) {
-    return res.status(429).json({ error: 'Too many proof uploads. Please wait a few minutes and try again.' });
-  }
-  proofUpload.single('file')(req, res, async (err) => {
-    if (err) return res.status(400).json({ error: err.message });
-    if (!req.file) return res.status(400).json({ error: 'Please select a payment screenshot or receipt image.' });
-
-    let outBuffer = req.file.buffer;
-    try {
-      outBuffer = await sharp(req.file.buffer)
-        .rotate()
-        .resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
-        .webp({ quality: 80 })
-        .toBuffer();
-    } catch (e) {
-      return res.status(400).json({ error: 'Invalid or corrupted image file. Please upload a valid JPG, PNG, or WEBP image.' });
-    }
-
-    const filename = 'proof-' + Date.now() + '-' + crypto.randomBytes(4).toString('hex') + '.webp';
-
-    if (process.env.BLOB_READ_WRITE_TOKEN) {
-      try {
-        const blobRes = await fetch(`https://blob.vercel-storage.com/proofs/${filename}`, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}`,
-            'x-content-type': 'image/webp',
-            'x-api-version': '7'
-          },
-          body: outBuffer
-        });
-        if (blobRes.ok) {
-          const blobData = await blobRes.json();
-          return res.json({ ok: true, url: blobData.url });
-        }
-      } catch (e) {}
-    }
-
-    if (!process.env.VERCEL) {
-      try {
-        const proofDir = path.join(UP, 'proofs');
-        fs.mkdirSync(proofDir, { recursive: true });
-        fs.writeFileSync(path.join(proofDir, filename), outBuffer);
-        return res.json({ ok: true, url: '/uploads/proofs/' + filename });
-      } catch (e) {}
-    }
-
-    if (outBuffer.length > 900000) {
-      return res.status(400).json({ error: 'Compressed proof image exceeds 900 KB limit. Please crop or upload a smaller screenshot.' });
-    }
-    res.json({ ok: true, url: `data:image/webp;base64,${outBuffer.toString('base64')}` });
-  });
-});
-
-app.get('/api/subscriptions/config', async (req, res) => {
-  await store.sync();
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-  const s = db().settings || {};
-  res.json({
-    stripeConfigured: Boolean(process.env.STRIPE_SECRET_KEY),
-    whatsappNumber: String(s.phone || s.whatsapp || '+8801999281162').trim(),
-    defaultCurrency: 'USD',
-    usdPaymentNote: String(s.usdPaymentNote || 'Pay in USD ($) via International Card / Stripe, USD Bank Wire, or Wise and upload your payment screenshot as proof.').trim()
-  });
-});
-
-app.post('/api/subscriptions/checkout', async (req, res) => {
-  const b = req.body || {};
-  if (b.website) return res.json({ ok: true }); // honeypot
-  if (limited('suborder:' + req.ip, 12, 10 * 60 * 1000)) return res.status(429).json({ error: 'Too many checkout attempts. Please try again later.' });
-
-  const customerName = String(b.customerName || '').trim().slice(0, 100);
-  const email = String(b.email || '').trim().slice(0, 120);
-  const whatsapp = String(b.whatsapp || '').trim().slice(0, 40);
-  const productId = String(b.productId || '').trim();
-  const durationLabel = String(b.duration || '').trim().slice(0, 80);
-  const currency = 'USD';
-  if (b.currency && String(b.currency).toUpperCase() !== 'USD') {
-    return res.status(400).json({ error: 'Only USD ($) international payments are accepted.' });
-  }
-  const paymentMethod = ['stripe', 'usd_proof'].includes(b.paymentMethod) ? b.paymentMethod : 'usd_proof';
-  const paymentReference = String(b.paymentReference || '').trim().slice(0, 120);
-  const rawProof = String(b.proofImage || '').trim();
-  const proofImage = (/^(\/uploads\/proofs\/|https:\/\/|data:image\/webp;base64,)/.test(rawProof) && rawProof.length <= 1300000) ? rawProof : '';
-  const termsAccepted = b.termsAccepted === true || b.termsAccepted === 'true';
-
-  if (!customerName || !email || !whatsapp) return res.status(400).json({ error: 'Please fill in your name, email address, and WhatsApp number.' });
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email address for subscription activation.' });
-  if (whatsapp.replace(/\D/g, '').length < 6) return res.status(400).json({ error: 'Please enter a valid WhatsApp number with country code.' });
-  if (!termsAccepted) return res.status(400).json({ error: 'Please accept the subscription plan terms and eligibility disclosure before checkout.' });
-  if (paymentMethod === 'usd_proof' && !proofImage) {
-    return res.status(400).json({ error: 'Please upload a payment proof image / screenshot before submitting your order.' });
-  }
-
-  await store.sync();
-  const s = db().settings || {};
-  const product = (db().subscriptions || []).find((x) => x.id === productId && x.published !== false);
-  if (!product) return res.status(404).json({ error: 'Selected subscription product is not currently available.' });
-
-  const durations = subUtils.parseDurations(product);
-  const selectedOpt = durations.find((o) => o.label === durationLabel) || durations[0];
-
-  const priceInfo = subUtils.computePrice({
-    option: selectedOpt,
-    sub: product,
-    currency: 'USD',
-    fxRate: null
-  });
-  if (!priceInfo.ok || !(priceInfo.amount > 0)) {
-    return res.status(400).json({ error: 'USD pricing for the selected duration is unavailable.' });
-  }
-
-  const orderId = store.id();
-  const orderNumber = 'GIS-SUB-' + Date.now().toString().slice(-6) + '-' + crypto.randomBytes(2).toString('hex').toUpperCase();
-  const order = {
-    id: orderId,
-    orderNumber,
-    createdAt: new Date().toISOString(),
-    customerName,
-    email,
-    whatsapp,
-    productId: product.id,
-    productName: product.name,
-    duration: selectedOpt.label,
-    currency: 'USD',
-    unitPriceUSD: priceInfo.unitPriceUSD,
-    finalAmount: priceInfo.amount,
-    formattedAmount: priceInfo.formatted,
-    fxRateUsed: null,
-    fxSource: null,
-    paymentMethod,
-    paymentReference,
-    proofImage,
-    paymentStatus: proofImage ? 'awaiting_verification' : 'pending',
-    orderStatus: 'pending',
-    termsAccepted: true,
-    notes: ''
-  };
-
-  if (paymentMethod === 'stripe' && process.env.STRIPE_SECRET_KEY) {
-    try {
-      const origin = (s.siteUrl || process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
-      const params = new URLSearchParams();
-      params.set('mode', 'payment');
-      params.set('customer_email', email);
-      params.set('line_items[0][price_data][currency]', 'usd');
-      params.set('line_items[0][price_data][product_data][name]', `${product.name} (${selectedOpt.label})`);
-      params.set('line_items[0][price_data][product_data][description]', `Authorized subscription activation · Order ${orderNumber}`);
-      params.set('line_items[0][price_data][unit_amount]', String(Math.round(priceInfo.amount * 100)));
-      params.set('line_items[0][quantity]', '1');
-      params.set('metadata[orderId]', orderId);
-      params.set('metadata[orderNumber]', orderNumber);
-      params.set('success_url', `${origin}/premium-services?order=${encodeURIComponent(orderNumber)}&session_id={CHECKOUT_SESSION_ID}`);
-      params.set('cancel_url', `${origin}/premium-services?cancelled=${encodeURIComponent(orderNumber)}`);
-
-      const stripeRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`,
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: params.toString(),
-        signal: AbortSignal.timeout(8000)
-      });
-      const session = await stripeRes.json();
-      if (!stripeRes.ok || !session.url) {
-        return res.status(502).json({ error: (session && session.error && session.error.message) || 'Could not initialize Stripe checkout session.' });
-      }
-      order.stripeSessionId = session.id;
-      const list = db().subscriptionOrders || (db().subscriptionOrders = []);
-      list.unshift(order);
-      db().subscriptionOrders = list.slice(0, 3000);
-      await store.save();
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      return res.json({ ok: true, order, checkoutUrl: session.url });
-    } catch (stripeErr) {
-      console.error('[Stripe Checkout Error]', stripeErr);
-      return res.status(502).json({ error: 'Stripe gateway connection failed. Please try again shortly.' });
-    }
-  }
-
-  const list = db().subscriptionOrders || (db().subscriptionOrders = []);
-  list.unshift(order);
-  db().subscriptionOrders = list.slice(0, 3000);
-  await store.save();
-  try {
-    await Promise.race([
-      notifyNewLead({
-        type: 'Subscription Order',
-        name: customerName,
-        phone: whatsapp,
-        email,
-        service: `${product.name} (${selectedOpt.label})`,
-        message: `Order: ${orderNumber} | Total: ${priceInfo.formatted} (${priceInfo.currency}) | Method: ${paymentMethod.toUpperCase()}${paymentReference ? ' | Ref: ' + paymentReference : ''}`
-      }),
-      new Promise((r) => setTimeout(r, 2500))
-    ]);
-  } catch (e) {}
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-  res.json({
-    ok: true,
-    order,
-    stripePendingConfig: paymentMethod === 'stripe' && !process.env.STRIPE_SECRET_KEY
-  });
-});
-
-app.get('/api/subscriptions/verify-stripe', async (req, res) => {
-  const orderNumber = String(req.query.order || '').trim();
-  const sessionId = String(req.query.session_id || '').trim();
-  if (!orderNumber) return res.status(400).json({ error: 'Missing order reference' });
-  await store.sync();
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-  const orders = db().subscriptionOrders || [];
-  const ord = orders.find((x) => x.orderNumber === orderNumber);
-  if (!ord) return res.status(404).json({ error: 'Order not found' });
-
-  if (sessionId && process.env.STRIPE_SECRET_KEY && ord.stripeSessionId === sessionId) {
-    try {
-      const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-        headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` },
-        signal: AbortSignal.timeout(6000)
-      });
-      const sess = await r.json();
-      if (r.ok && sess && sess.payment_status === 'paid' && ord.paymentStatus !== 'paid') {
-        ord.paymentStatus = 'paid';
-        ord.paymentReference = sess.payment_intent || sess.id;
-        ord.updatedAt = new Date().toISOString();
-        await store.save();
-      }
-    } catch (e) {}
-  }
-  res.json({ ok: true, order: ord });
-});
-
 /* ---------------- static + public pages ---------------- */
 app.use('/admin', express.static(path.join(__dirname, 'public', 'admin'), {
   index: 'index.html',
@@ -654,8 +390,6 @@ app.get('/google-ads-account-recovery', (req, res) => res.redirect(301, '/google
 app.get('/services/google-ads-account-recovery', (req, res) => res.redirect(301, '/google-ads-recovery'));
 app.get('/services/google-ads-recovery', (req, res) => res.redirect(301, '/google-ads-recovery'));
 app.get('/video-boost', (req, res) => { req.params.slug = 'video-boost'; page(R.serviceDetail)(req, res); });
-app.get('/premium-services', page(R.premiumServicesPage));
-app.get('/services/celebrity-model-ad', (req, res, next) => next());
 app.get('/services/:slug', page(R.serviceDetail));
 app.get('/portfolio', page(R.portfolioPage));
 app.get('/portfolio/:cat', page(R.portfolioPage));
